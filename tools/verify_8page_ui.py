@@ -112,6 +112,8 @@ def main() -> int:
         DOCS / "data" / "regime_strategy_matrix.json",
         DOCS / "data" / "demo_deployment_state.json",
         DOCS / "data" / "v5_pipeline_state.json",
+        DOCS / "data" / "xau_7y_colab_audit.json",
+        DOCS / "data" / "xau_7y_colab_backtest.json",
     ]
     json_errs = []
     for jf in json_files:

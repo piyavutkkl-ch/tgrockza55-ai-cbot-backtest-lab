@@ -74,6 +74,8 @@ CORE_FOLDER_MAP: dict[str, tuple[str, str, str]] = {
     "daystudy-XAUUSD.json": ("backtest_runs", "daystudy_xau_v1", "XAUUSD 774-day intraday session & weekday statistical edge breakdown"),
     "ha-examples.json": ("backtest_runs", "ha_signals_v1", "Heikin-Ashi microstructure entry & exit signal examples"),
     "experiment_registry.json": ("backtest_runs", "exp_registry_v4", "Experiment run ledger with immutable config SHA hashes & hypotheses"),
+    "xau_7y_colab_audit.json": ("live_telemetry", "gdrive_7y_audit", "Google Drive + Colab 7-Year XAUUSD Audit (2,440,629 M1 bars, real spread, 2019-2026)"),
+    "xau_7y_colab_backtest.json": ("backtest_runs", "colab_7y_stress", "Google Colab 7-Year Zero-Lookahead XAUUSD Baseline Stress-Test (2020-2026)"),
 
     # Strategy Registries (7)
     "strategy_registry.json": ("strategy_registries", "strategy_lib_v4", "Institutional Strategy Library STR-001..010 definitions & regimes"),
@@ -142,6 +144,7 @@ def extract_timestamp(obj: Any, fallback_mtime: float) -> str:
             "audited_at_utc",
             "audit_timestamp",
             "generated_at_utc",
+            "generated_utc",
             "generatedAt",
             "backup_created_at_utc",
             "arena_run_utc",
@@ -268,6 +271,14 @@ def infer_record_stats(filename: str, parsed: Any) -> tuple[int, str, list[str]]
         if filename == "daystudy-XAUUSD.json" and isinstance(parsed.get("rows"), list):
             n = len(parsed["rows"])
             return n, f"{n:,} days", list(parsed.keys())[:10]
+
+        if filename == "xau_7y_colab_audit.json":
+            n = int(parsed.get("total_m1_bars") or 0)
+            return n, f"{n:,} M1 bars", list(parsed.keys())
+
+        if filename == "xau_7y_colab_backtest.json" and isinstance(parsed.get("strategies"), dict):
+            n = sum(int(v.get("total_trades") or 0) for v in parsed["strategies"].values() if isinstance(v, dict))
+            return n, f"{n:,} trades", list(parsed.keys())
 
         # Generic dict: pick primary largest list if significant, else top key count
         best_list_len = 0
