@@ -1,14 +1,14 @@
 {
-  "matrix_version": "V5.0-REGIME-ADAPTIVE",
-  "updated_at_utc": "2026-11-16T16:00:00Z",
-  "paradigm": "Data & Market Sync -> Research & Matching -> Test & Anti-Overfit -> Learn & State Evolution",
+  "matrix_version": "V6.0-CLOUD-LAKE",
+  "updated_at_utc": "2026-11-28T12:15:00Z",
+  "paradigm": "Cloud Lake & Market Sync -> Research & Matching -> Test & Anti-Overfit -> Learn & State Evolution",
   "tier_1_immutable_hard_constraints": {
-    "authority": "CORE_TRUTH_AND_DEMO_ONLY_V5",
+    "authority": "CORE_TRUTH_AND_CLOUD_LAKE_V6",
     "ai_override_allowed": false,
     "rules": {
       "pure_live_and_ctrader_hybrid_data": {
-        "status": "ENFORCED",
-        "description": "Zero hallucinated metrics; merge cTrader historical OHLCV/sessions with 24/7 live-recorded L2 DOM, spreads, and order flow"
+        "status": "TRANSITIONED_TO_CLOUD_LAKE",
+        "description": "Zero hallucinated metrics; 100% real Pepperstone cTrader ticks (2019-2026, 271M ticks) on Google Drive + Colab; batch tick updates"
       },
       "prohibit_lookahead_bias": {
         "status": "ENFORCED",
@@ -19,14 +19,14 @@
         "description": "Strict separation between Train and Out-of-Sample (Unseen) datasets for anti-overfitting"
       },
       "permanent_demo_quarantine": {
-        "status": "ENFORCED",
-        "target": "Pepperstone Demo #5258778",
-        "description": "Permanent Demo-only sandbox; zero live-account switch condition permitted"
+        "status": "DECOMMISSIONED_BY_HUMAN_DIRECTIVE",
+        "target": "Pepperstone Demo #5258778 (placeOrders=false)",
+        "description": "Forward test bot permanently decommissioned; 100% cloud backtesting focus; zero live-account switch permitted"
       },
-      "demo_data_sanitization": {
+      "cloud_data_sanitization": {
         "status": "ENFORCED",
-        "stall_threshold_sec": 120,
-        "description": "Filter out corrupted/NaN bars during Demo modeling without halting collection; 120s watchdog recovery"
+        "stall_threshold_sec": 0,
+        "description": "Filter out corrupted/NaN bars during Cloud Parquet modeling; quarantine irregular ticks without halting workflow"
       },
       "pre_edit_rule_check_and_human_gate": {
         "status": "ENFORCED",
@@ -34,7 +34,7 @@
       },
       "audit_trail_and_rollback": {
         "status": "ENFORCED",
-        "description": "Autonomous Demo strategy changes require Version bump, benchmark comparison, and rollback capability"
+        "description": "Historical audit log preserved; forward testing suspended by human directive"
       }
     }
   },

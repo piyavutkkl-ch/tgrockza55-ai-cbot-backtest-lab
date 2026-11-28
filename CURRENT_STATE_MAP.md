@@ -1,4 +1,4 @@
-# 🗺️ CURRENT STATE MAP (`cbot-atgvt` — อัปเดต 22 พ.ย. 2026)
+# 🗺️ CURRENT STATE MAP (`cbot-atgvt` — อัปเดต 28 พ.ย. 2026: V6 Cloud-First)
 
 > เอกสารนี้คือ **"ภาพความจริง ณ ปัจจุบัน"** ที่บันทึกอยู่ใน Git Repo เพื่อใช้เป็นจุดตั้งต้นเดียวกันของ AI ทุกตัวและ Human (อ้างอิงกฎจาก [`GEMINI.md`](GEMINI.md))
 
@@ -7,41 +7,37 @@
 ## 1. สภาพแวดล้อมและบัญชีปฏิบัติการ (Execution & Automation)
 * **GitHub Repository หลัก:** `https://github.com/piyavutkkl-ch/tgrockza55-ai-cbot-backtest-lab` (`origin/main` · `gh` active account = `piyavutkkl-ch`)
 * **หน้าเว็บแดชบอร์ด (Live 8-Page Read-Only Portal):** `https://piyavutkkl-ch.github.io/tgrockza55-ai-cbot-backtest-lab/index.html`
-  * ยกเลิก Supabase Auth / Edge Function `lab` / Google Login / Google Drive แล้ว 100%
-  * ใช้ธีมมาตรฐานของ 8-Page Shell + `lightweight-charts` บนหน้า Data Center (ไม่บังคับ White Theme / `tv.js`)
-* **บัญชีเทรดที่ใช้ (ถาวร):** Pepperstone Demo `#5258778` (`Account.IsLive == false` เท่านั้น ไม่มีเงื่อนไขสวิตช์ไปบัญชีเงินจริง)
-* **cTrader Desktop MCP:** เชื่อมต่ออยู่ที่ `http://127.0.0.1:9876/mcp/` ([`.mcp.json`](.mcp.json) · ตรวจด้วย [`tools/test_ctrader_mcp.py`](tools/test_ctrader_mcp.py))
-* **Background Automation ที่รันอยู่:**
-  1. `research/live_recorder_daemon.py` — 24/7 Watchdog คุม cTrader CLI เก็บตลาดสด (ตั้ง Autostart บน Windows Task Scheduler ชื่อ `AntigravityLiveRecorderWatchdog`)
-  2. `research/live_status_sync.py --daemon` — รวมสถิติเทรด/ข้อมูลสด อัปเดต JSON ใน `docs/data/` และ Auto-commit/push ขึ้น GitHub Pages
+  * ใช้ธีมมาตรฐานของ 8-Page Shell + `lightweight-charts` แสดงผลการวิจัยแบบ Read-only
+* **บัญชีเทรด Demo (`#5258778`):** **DECOMMISSIONED ถาวร (`placeOrders: false`)** ตามคำสั่ง Human Directive (28 พ.ย. 2026) ยุติการ Forward Test บนบอทสด เพื่อทุ่มเท 100% ให้กับ Cloud Backtest Lab
+* **สถาปัตยกรรมคลาวด์ (100% Remote Access Cloud):**
+  * **Google Drive Data Lake (`cbot-atgvt-XAUUSD-Lab`):** เก็บ 7-Year Real Broker Ticks (`271,208,425` Ticks, `1.6 GB`), L2 DOM Archive (`29.9 MB`), และ Parquet Cache (`2,440,629` M1 bars)
+  * **Compute Engine:** Google Colab (`XAUUSD_7Y_Quant_Backtest_Lab.ipynb`) รัน Zero-Lookahead Backtest และ OOS Validation
+* **Background Automation:**
+  * **ยกเลิก 24/7 Local Live Recorder แล้ว 100%:** ยุติ `live_recorder_daemon.py` และ Windows Task Scheduler (ไม่ต้องเปิดคอมแช่ทิ้งไว้)
+  * **Batch Periodic Upload:** หากมีข้อมูลใหม่ในอนาคต ดาวน์โหลด Tick จาก cTrader หรือ API แล้วอัปโหลดขึ้น Drive เป็นรอบๆ
 
 ---
 
-## 2. คลังข้อมูลที่มีอยู่จริง (Data Asset Inventory)
+## 2. คลังข้อมูลที่มีอยู่จริง (Data Asset Inventory — V6 Cloud Lake)
 
-| ประเภทข้อมูล | ที่จัดเก็บ | ปริมาณข้อมูลปัจจุบัน (16 พ.ย. 2026) | แหล่ง & สถานะ |
+| ประเภทข้อมูล | ที่จัดเก็บ | ปริมาณข้อมูลปัจจุบัน (28 พ.ย. 2026) | แหล่ง & สถานะ |
 | :--- | :--- | :--- | :--- |
-| **Live L2 DOM 25 ชั้น, Tick, Real Spread, Order Flow, Trades** | `%LOCALAPPDATA%\BacktestLab\live\<SYMBOL>\` *(Local Only ~95+ MB)* | • **BTCUSD:** ~13,084 แท่ง M1<br/>• **ETHUSD:** ~13,012 แท่ง M1<br/>• **XAUUSD:** ~11,184 แท่ง M1<br/>• **GOLD-PERP:** 7,171 แท่ง (Standby) | อัดสดต่อเนื่อง 24/7 ด้วย `LiveRecorder.cs` (ไม่ขึ้น Git ไฟล์ใหญ่, ซิงก์สรุปเข้า `data/live/` และ `docs/data/dc_*.json`) |
-| **cTrader Historical Bars & Sessions** | ดึงผ่าน [`research/ctrader_mcp_client.py`](research/ctrader_mcp_client.py) + แคชใน `%LOCALAPPDATA%\BacktestLab\ctrader_cache\` | ย้อนหลัง M1 + Sessions จริง (`XAU 42,307` / `BTC 22,911` / `ETH 22,908` แท่งเมื่อ Merge แล้ว) | **เชื่อมต่อ Phase 1 แล้ว (`hybrid_data_merger.py`):** Merge บน UTC Timestamp + คัดกรองแถวเสีย/ซ้ำอัตโนมัติ (กรองแถวผี XAU `ticks=0` ออก 1,028 แถวแล้ว) |
-| **ตลาดทองย้อนหลัง (Historical CSV)** | [`data/XAUUSD_2022_2026_Minute.csv`](data/) *(Local Only ~96.5 MB)* | 2022–2026 M1 | เก็บไว้เป็น Reference เท่านั้น (ไม่มี L2 DOM/Real Spread) |
+| **7-Year Real Broker Ticks (XAUUSD 2019–2026)** | Google Drive (`cbot-atgvt-XAUUSD-Lab` · ID: `1BUbx2UV6q8VvPVuys6poKwrFNnxoIpbm`) | **271,208,425 Ticks** (2,526 วัน, 1.6 GB) | **100% Real Pepperstone cTrader Ticks** (ดาวน์โหลดและตรวจสอบความครบถ้วน 99.6% ตลอด 7 ปีแล้ว) |
+| **7-Year M1 Parquet Cloud Cache** | Google Drive (`cache/XAUUSD_m1_real_7y.parquet` · ID: `1xSo8d8uwA02P4O3h-Akswa38eOyGkEtX`) | **2,440,629 แท่ง M1** (พร้อม Real Spreads เฉลี่ย 0.174 USD/oz) | แปลงจาก Tick แท้ 271M แถวบน Colab พร้อมรัน Zero-Lookahead Backtest |
+| **Live L2 DOM 25 ชั้น (Historical Archive)** | Google Drive (`XAUUSD_live_L2_DOM.zip` · ID: `10NfTrjm_24elGsoJqUyC_Vq3xW6WV3EC`) | 29.9 MB (Snapshot L2 DOM, Order Flow CVD & Spreads) | สำรองขึ้นคลาวด์สำหรับศึกษาโครงสร้างจุลภาคย้อนหลัง (ปิดตัวอัดสดในเครื่องแล้ว) |
+| **Local Canonical Tick Cache** | `%APPDATA%\Spotware\Cache\...\XAUUSD\t1` | 2,526 files (1.6 GB) เชื่อม Directory Junction สู่ `pepperstone` | แคชต้นทางในเครื่อง (เหลือเฉพาะ XAUUSD ลบเหรียญอื่นเกลี้ยงแล้ว) |
 
 ### ตารางเปิด-ปิดตลาดจริงจาก cTrader (`get_symbol_sessions`)
 * **XAUUSD (EST UTC-5 / EDT UTC-4):** หน้าหนาวเปิด `23:01 UTC` – ปิด `21:59 UTC` (พักเบรก Rollover 1 ชม. ช่วง `22:00–23:00 UTC` และสเปรดจริงพุ่ง ~2x จาก `0.093` ➔ `0.173` หลัง `21:00 UTC`); หน้าร้อนเร็วขึ้น 1 ชม. (`22:01`–`20:59 UTC`)
-* **BTCUSD / ETHUSD:** เทรดต่อเนื่อง 24 ชม. มีพักระบบแค่ **2 นาที/วัน** (`21:59–22:01 UTC` หน้าหนาว)
 
 ---
 
-## 3. สถานะผลงานพอร์ต Demo & โค้ดกลยุทธ์ปัจจุบัน
-* **สถานะเทรดสดสะสม (`docs/data/truth_guard.json` ณ `19 Nov 2026 08:34 UTC`):**
-  * **จำนวนไม้ปิดจริง:** `N = 412` ไม้ (ชนะ 168 / แพ้ 244 · Win Rate **40.8%**)
-  * **Cumulative Net PnL / Balance:** Net **-\$129.26 USD** · Balance บัญชี cTrader จริง **\$115.67 USD** (Profit Factor **0.79**)
-* **cBot Strategy & A/B Evaluation บน Demo `#5258778`:**
-  * **Challenger `REGIME_ADAPTIVE_V5 v3`:** วิ่งทดสอบจริง 208 ไม้ (ชนะ 89 / แพ้ 119 · Net **-\$100.48 USD**, PF 0.68) ติด Emergency Bleed Guard ➔ **Auto-Rollback กลับไปใช้ Baseline `DOM_ABSORPTION v2` อัตโนมัติ** เรียบร้อยตามกฎ System Rules V5
-  * **Baseline `DOM_ABSORPTION v2`:** 109 ไม้ (ชนะ 45 / แพ้ 64 · Net **+\$4.70 USD**, PF **1.04**)
-* **บันทึกการตัดสินใจ & A/B Audit:** [`DECISION_LOG.md`](DECISION_LOG.md) + [`docs/data/v5_pipeline_state.json`](docs/data/v5_pipeline_state.json) + [`docs/data/demo_deployment_state.json`](docs/data/demo_deployment_state.json)
-* **ผลวิจัย XAUUSD ล่าสุดบนข้อมูลสด (`tools/backtest_dom_live_grid.py` บน 7,295 แท่ง):**
-  * `DOM_ABSORPTION_V2 + London/NY (08:00–21:00 UTC) + News Gate`: 78 ไม้ · WR 48.7% · PF **1.25** · Net **+\$35.48 USD** · Daily Win Rate **83.3%** (5/6 วัน)
-  * `QuantExtremeReversal` (แชมป์ข้อมูลย้อนหลังเก่า): แพ้บนข้อมูลสด (**-\$16.30 USD**, PF 0.32) — เป็นหลักฐานชัดเจนเรื่อง Overfitting ของข้อมูลสังเคราะห์
+## 3. สถานะผลงานพอร์ต Demo & โค้ดกลยุทธ์ปัจจุบัน (DECOMMISSIONED)
+* **สถานะบอทบน Demo (`#5258778`):** **DECOMMISSIONED อย่างถาวร** (บันทึก `placeOrders: false` ใน `live.json` และ `demo_deployment_state.json` ตามคำสั่ง Human Directive 28 พ.ย. 2026)
+* **ประวัติสถิติเดิมสะสม (`docs/data/truth_guard.json` บันทึกความจริงในอดีต):**
+  * จำนวนไม้ปิดจริงในอดีต: `N = 475` ไม้ (Net -\$77.85 USD, Profit Factor 0.89)
+  * ประวัติการทดลอง: `DOM_ABSORPTION v2` (121 ไม้ Net +\$3.65) vs `REGIME_ADAPTIVE_V5 v3` (259 ไม้ Net -\$48.02)
+* **ทิศทางปัจจุบัน:** ไม่มีการรันเปิดออเดอร์บน Demo แล้ว มุ่งเน้น 100% สู่การทำ Backtest 7 ปีบน Google Colab & Parquet Cloud Lake
 
 ---
 
