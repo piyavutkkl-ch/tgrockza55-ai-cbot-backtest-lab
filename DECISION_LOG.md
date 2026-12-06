@@ -1,7 +1,7 @@
-# 🧭 DECISION LOG & HUMAN DECISION GATE (`cbot-atgvt` V5)
+# 🧭 DECISION LOG & HUMAN DECISION GATE (`cbot-atgvt` V6.1)
 
-> เอกสารนี้จัดทำและอัปเดตอัตโนมัติโดย **Agent 4 (`Audit, Demo Deploy & Reporter Agent`)** 
-> ตามกฎกลาง [`GEMINI.md`](GEMINI.md) เพื่อบันทึกประวัติการปรับกลยุทธ์บน Demo (`#5258778`), เกณฑ์ A/B Rollback อัตโนมัติ, และประเด็นที่รอ **Human Decide**
+> เอกสารนี้จัดทำและอัปเดตโดย **Audit & Web Agent** 
+> ตามกฎกลาง [`GEMINI.md`](GEMINI.md) เพื่อบันทึกการตัดสินใจสถาปัตยกรรม, มติ **Human Decide**, และประวัติการเปลี่ยนผ่านสู่ Cloud-First Quant Lab (`#5258778` Decommissioned)
 
 ---
 
@@ -13,6 +13,7 @@
 | **DEC-V5-002** | Phase 3 Autonomous Upgrade บน Demo `#5258778`: `DOM_ABSORPTION v2` ➔ `REGIME_ADAPTIVE_V5 v3` | 🟢 DEPLOYED (AUTO-ROLLBACK ARMED) | ผล Phase 2 OOS ผ่าน `52/91` ช่อง across XAU/BTC/ETH และแก้จุดตาย Spread Spike ช่วง Transition (`475` Forensic cases) | AI ทดสอบเดินหน้าอัตโนมัติบน Demo และจะ **Rollback กลับ V2 ทันที** หาก Expectancy/PF ต่ำกว่า Baseline หลังครบ N>=8 ไม้ (หรือแพ้หนัก >= -12 USD) |
 | **DEC-V5-003** | ก้าวเข้าสู่ **Phase 4** (ปรับเว็บ 8 หน้าเป็น 4 ขั้นตอนหลัก & แสดงตาราง 7-Zone Situational Transparency เต็มรูปแบบ) | ✅ COMPLETED | อัปเกรด Shell 7-Zone Header, Overview 4-Stage Loop, Intelligence 7-Zone & Zero-SL Forensics, และ Audit Demo A/B + Truth Guard V5 เรียบร้อย | ใช้งานแล้ว (พร้อมรันเก็บผลเทียบ V3 vs V2 บน Demo `#5258778`) |
 | **DEC-V6-001** | Transition สู่ 100% Cloud-First Data Lake (Google Drive 7Y) & Decommission Demo Forward Bot | ✅ APPROVED (HUMAN DIRECTIVE) | 1. ยกเลิก 24/7 Local Recording และ Watchdog ไม่ต้องเปิดคอมแช่ทิ้งไว้<br/>2. ใช้ Real Broker Ticks 7 ปี (2019–2026) 271M ticks บน Google Drive + Colab เป็น Cloud Lake หลัก<br/>3. ยุติ Forward Test Bot บน Demo #5258778 (`placeOrders=false`) มุ่งเน้น Cloud Quant Backtest 100% | อนุมัติโดย Human Directive (28 พ.ย. 2026) ปรับใช้กฎ System Rules V6 ทันที |
+| **DEC-V6-002** | อัปเกรด System Rules V6.1: Empirical Broker Cost Realism, 3-Way Locked Vault, Worst-Case M1, Git-Tracked Colab Engine & Web V6 Alignment | ✅ APPROVED (HUMAN DIRECTIVE) | 1. ใช้ค่าคอมมิชชั่นจริงจากบิลเทรด `trades.csv` (325/325 ไม้ = `$0.08/0.01 lot` ด้วยสูตรปัดเศษรายขา `2*ceil(3.50*lots*100)/100`) แทน `$0.07` ที่เคย Hardcode<br/>2. บังคับ Asymmetric Empirical Slippage (`+$0.1578/oz` Baseline, `+$0.61/oz` P95 Stress) + Overnight/Wed 3x Swap<br/>3. บังคับ 3-Way Split (`2020–2023` Train / `2024–2025` Val / `2026+` Locked OOS Vault), Worst-Case M1 tie-break, Extreme Event Preservation, Git-tracked `research/colab/`, และแก้บั๊ก Top Bar เว็บ 8 หน้า | อนุมัติโดย Human ("เริ่มเลย" · 6 ธ.ค. 2026) |
 
 ---
 

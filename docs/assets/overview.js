@@ -999,34 +999,34 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
   const cards = [
     {
       href: 'data-center.html',
-      step: 'STAGE 1 · AGENT 1',
-      badge: a1.status || 'SYNC',
-      title: 'Data & Market Sync',
-      metric: `${Number(a1.total_merged_bars || 0).toLocaleString('en-US')} Hybrid M1 · คัดแถวผี ${Number(a1.total_ghost_rows_filtered || 0).toLocaleString('en-US')}`,
+      step: 'STAGE 1 · CLOUD INGEST',
+      badge: 'DRIVE 7Y',
+      title: 'Cloud Lake & Market Sync',
+      metric: '2,440,629 M1 Bars · 271M Raw Ticks (XAUUSD 2019–2026)',
       pages: 'Data Center (หน้า 2) · Database (หน้า 8)',
     },
     {
       href: 'research-lab.html#patterns',
-      step: 'STAGE 2 · AGENT 2',
+      step: 'STAGE 2 · RESEARCH',
       badge: patTotal > 0 ? `R${patRound} LIBRARY` : (a2.status || 'RESEARCH'),
       title: 'Research & Matching',
       metric: stage2Metric,
-      pages: 'Research Lab (หน้า 3) · Pattern Library & 7-Zone Playbook',
+      pages: 'Research Lab (หน้า 3) · Train 2020–2023 & 7-Zone Playbook',
     },
     {
-      href: 'intelligence.html#sectionV5Situational',
-      step: 'STAGE 3 · AGENT 3',
-      badge: a3.status || 'OOS',
-      title: 'Test & Anti-Overfit',
-      metric: `ผ่าน OOS ${a3.oos_passed_cells ?? '–'}/${a3.oos_total_cells ?? '–'} ช่อง (Unseen 40%) · 7-Zone Matrix`,
+      href: 'experiment-lab.html',
+      step: 'STAGE 3 · COLAB QUANT',
+      badge: 'V6.1 OOS',
+      title: 'Test, Cost Stress & Vault',
+      metric: 'Empirical $0.08/0.01 lot + P95 Slippage · Val 2024–2025 + Locked 2026+',
       pages: 'Experiment Lab (หน้า 4) · Intelligence (หน้า 5)',
     },
     {
       href: 'improvement-audit.html',
-      step: 'STAGE 4 · AGENT 4',
-      badge: ab.verdict || a4.ab_verdict || 'DEMO',
+      step: 'STAGE 4 · GOVERNANCE',
+      badge: 'CLOUD ONLY',
       title: 'Learn, Audit & Evolve',
-      metric: `Demo #5258778: ${activeCode} v${activeVer} (Auto-Rollback vs V2 Ready)`,
+      metric: `Demo #5258778: ${activeCode} (ปิดบอทสดถาวร · มุ่งเน้น Cloud Backtest)`,
       pages: 'Audit & Human Gate (หน้า 6) · Archive (หน้า 7)',
     },
   ];
@@ -1035,9 +1035,9 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
     <div class="v5-loop-head">
       <h2 class="v5-loop-title">
         <span aria-hidden="true">🧭</span>
-        <span>V5 4-Stage Quant Lifecycle (เชื่อมต่อ 8 หน้าอัตโนมัติ)</span>
+        <span>V6.1 Cloud-First Quant Lifecycle (เชื่อมต่อ 8 หน้าอัตโนมัติ)</span>
       </h2>
-      <span class="badge badge-green">Account #5258778 · ${escapeHtml(activeCode)} v${escapeHtml(String(activeVer))}</span>
+      <span class="badge badge-green">Google Drive 7Y Cloud Lake · Demo Bot Decommissioned</span>
     </div>
     <div class="v5-loop-grid">
       ${cards.map((c) => `

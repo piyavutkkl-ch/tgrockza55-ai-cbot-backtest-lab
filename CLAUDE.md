@@ -1,42 +1,39 @@
-# cBot Backtest Lab — คู่มือสถาปัตยกรรมและ AI V5
+# cBot Backtest Lab — คู่มือสถาปัตยกรรมและ AI V6.1 (Cloud-First Quant Lake)
 
 > **กฎกลางบังคับอ่านก่อนทำงานทุกครั้ง:** [`GEMINI.md`](GEMINI.md) · [`AGENTS.md`](AGENTS.md)  
 > **แผนที่ระบบ:** [`CURRENT_STATE_MAP.md`](CURRENT_STATE_MAP.md) · [`FUTURE_STATE_MAP.md`](FUTURE_STATE_MAP.md)  
-> **อัปเดตสถาปัตยกรรม:** ยกเลิก Supabase Auth, Edge Function `lab`, Google Drive Upload, `old-web` และ `docs/app.js` แล้ว — เว็บปัจจุบันคือ 8-Page Read-Only Portal (`piyavutkkl-ch/tgrockza55-ai-cbot-backtest-lab`) ผู้ใช้สื่อสารภาษาไทย ตอบเป็นภาษาไทย
+> **อัปเดตสถาปัตยกรรม V6.1 (6 ธ.ค. 2026):** เปลี่ยนสู่ **100% Remote Cloud Quant Lake (Google Drive + Google Colab)** สำหรับ `XAUUSD` 7 ปี (`2019–2026`) แล้ว — **ปิดบอท Forward Test บน Demo `#5258778` (`placeOrders: false`) และยกเลิก 24/7 Local Recording ถาวร** · เว็บปัจจุบันคือ 8-Page Read-Only Portal (`piyavutkkl-ch/tgrockza55-ai-cbot-backtest-lab`) ผู้ใช้สื่อสารภาษาไทย ตอบเป็นภาษาไทย
 
-## โครงสร้างหลัก (V5 Current)
+## โครงสร้างหลัก (V6.1 Cloud-First Current)
 
 ```
-GEMINI.md / AGENTS.md        กฎกลาง 5 หมวด (AI ต้องอ่านและตรวจ Conflict ก่อนแก้ไขทุกครั้ง)
-CURRENT_STATE_MAP.md         ภาพรวมสถานะระบบและข้อมูลสด ณ ปัจจุบัน
-FUTURE_STATE_MAP.md          พิมพ์เขียวสถาปัตยกรรม Multi-Agent, Hybrid Merger & Human Decide
-cbot/BacktestLab/            ซอร์ส cBot (C#, cTrader Automate .NET 6)
-  BacktestLab.cs             Robot หลัก: พารามิเตอร์, Stealth RAM SL, Equity/Order Control
-  StrategyBase.cs            ฐานของทุกทฤษฎี + ค้นหาคลาสด้วย reflection จาก Code
-  Strategies/*.cs            กลยุทธ์ C# (เช่น DomWallAbsorption.cs, QuantExtremeReversal.cs ฯลฯ)
-  LiveRecorder.cs            บันทึกตลาดสดลง %LOCALAPPDATA%\BacktestLab\live (tick, DOM 25 ชั้น, flow, trades)
-  FlowTracker.cs             volume profile, anchored VWAP, delta/CVD, liquidity sweep
+GEMINI.md / AGENTS.md        กฎกลาง 5 หมวด System Rules V6.1 (AI ต้องอ่านและตรวจ Conflict ก่อนแก้ไขทุกครั้ง)
+CURRENT_STATE_MAP.md         ภาพรวมสถานะระบบและ Cloud Data Lake ณ ปัจจุบัน
+FUTURE_STATE_MAP.md          พิมพ์เขียวสถาปัตยกรรม Cloud Backtest, Empirical Cost Realism, 3-Way Vault & Human Gate
+DECISION_LOG.md              บันทึกมติ Human Decide (DEC-V6-001 ปิด Demo, DEC-V6-002 กฎ V6.1)
+research/colab/              [Single Source of Truth] Cloud Backtest Engine (quant_backtest_engine_v6.py) & Colab Notebook
+research/calibrated_cost_model.py  สคริปต์ Calibrate ต้นทุนจริงจากบิลเทรด Pepperstone -> docs/data/calibrated_costs.json
 docs/                        เว็บ 8-Page Read-Only Portal บน GitHub Pages (`piyavutkkl-ch`):
                              index.html, data-center.html, research-lab.html, experiment-lab.html,
                              intelligence.html, improvement-audit.html, archive-system.html, database.html
-docs/data/*.json             ไฟล์สรุป Telemetry, Truth Guard, Evolution, Data Center feeds
-research/                    สคริปต์วิจัย Python, 24/7 Watchdog (live_recorder_daemon.py), live_status_sync.py
-quant_fund/ & quant_fund_v2/ โมดูล Multi-Agent V2 & SQLite Memory Store
-tools/                       Build pipelines (build_*.py), xau backtests, verify_8page_ui.py, test_ctrader_mcp.py
-.mcp.json                    เชื่อม MCP ของ cTrader Desktop (`http://127.0.0.1:9876/mcp/`)
+docs/data/*.json             ไฟล์สรุป Telemetry, Cloud Lake Status, Calibrated Costs, Truth Guard & Colab Audit/Backtest
+tools/                       Build pipelines (build_*.py), verify_8page_ui.py
+cbot/BacktestLab/            [Historical Reference] ซอร์ส C# cBot เดิม (Decommissioned บน Demo #5258778 แล้ว)
 ```
 
-## เพิ่ม/ปรับกลยุทธ์บน Demo (Rule V5 Checklist)
+## มาตรฐานการวิจัยบน Cloud Lab (Rule V6.1 Checklist)
 
 1. อ่าน [`GEMINI.md`](GEMINI.md) + [`CURRENT_STATE_MAP.md`](CURRENT_STATE_MAP.md) + [`FUTURE_STATE_MAP.md`](FUTURE_STATE_MAP.md) ก่อนแก้ไขเสมอ (หากแนวทางขัดกฎหลัก 5 หมวด ต้องขอให้ Human Decide เพื่ออัปเดตกฎก่อนแก้โค้ด)
-2. สร้างหรือแก้ `cbot/BacktestLab/Strategies/<ชื่อ>.cs` คลาส inherit `StrategyBase` (ดู `DomWallAbsorption.cs`, `EmaCross.cs`)
-3. กำหนด `Code`, `Name`, `Theory`, `ParamNames`, `EntryRules`/`ExitRules`, `OnInit()`, `Signal()` (ใช้แท่งที่ปิดแล้ว `.Last(1)` ห้าม Lookahead)
-4. **Demo Autonomous Update & Rollback:** AI ปรับ/Deploy ตรรกะบน Demo `#5258778` ได้เลย แต่ต้องขยับ `Version` + บันทึกเหตุผล/สมมติฐานลง Repo + รันเทียบขนานกับของเดิม และ Rollback ทันทีถ้าของเดิมดีกว่า
-5. ห้ามล็อกเลข Risk/SL/Daily Flat ตายตัวแบบครอบจักรวาล ให้ปรับหาค่าที่เหมาะกับกลยุทธ์, สถานการณ์, และ Session/ตารางตลาดของสินทรัพย์นั้น (และตอน Backtest สามารถทดลองแบบไม่มี SL เพื่อศึกษาจุดแตกได้หากบันทึกสาเหตุครบ)
-6. Build + Sync: ใช้ `tools\backtest.ps1 -Build ...` หรือ `tools\sync-cbot.ps1` (ใช้บัญชี Demo `#5258778` เท่านั้น ไม่มีเงื่อนไขสวิตช์เข้า Live)
-7. `git commit` + `git push` ขึ้น `piyavutkkl-ch` ได้โดยไม่ต้องถามซ้ำ แล้วรายงานผลจริงพร้อมอัปเดต State Map/JSON ให้เว็บตรงความจริงเสมอ
-8. cAlgo.API มีชนิดชื่อซ้ำกับ .NET (`File`, `HttpMethod`) — ถ้าใช้ `System.IO` / `System.Net.Http` ให้ใส่ `using X = ...;` กำกับ
-9. จัดรูปแบบวันที่/ตัวเลขเป็นข้อความต้องใส่ `CultureInfo.InvariantCulture` เสมอ (เครื่องภาษาไทยจะได้ปี พ.ศ.)
+2. **Git-Tracked Cloud Code:** พัฒนาและทดสอบ Unit Tests ใน `research/colab/` บน Git Repo ก่อนซิงก์ขึ้น Google Drive (`cbot-atgvt-XAUUSD-Lab` · `1JVcoEwzmPqZmj_UYNLLWcB2pzfdtkiAd`) เพื่อรันบน Google Colab
+3. **Zero-Lookahead & Worst-Case M1:** ตัดสินใจจากแท่งปิดแล้วเท่านั้น เข้า/ออกที่ราคาเปิดแท่งถัดไป (`Next-Bar Open Bid/Ask`), แตะทั้ง SL/TP ในแท่งเดียวกันถือเป็น SL โดนก่อนเสมอ, และยืนยันผู้ชนะด้วย Tick-by-Tick Replay
+4. **Empirical Broker Cost Realism:** ใช้สูตรคอมมิชชั่นปัดเศษรายขา Pepperstone (`2 * ceil(3.50 * lots * 100) / 100` = **`$0.08/0.01 lot`**), Bid/Ask จริงรายนาที, Asymmetric Adverse Slippage (`$0.1578` Baseline / `$0.61` P95 Stress), และ Overnight/Wed 3x Swap
+5. **3-Way Locked OOS Vault:** แบ่ง Train (`2020–2023`), Validation (`2024–2025`), และ Locked Vault (`2026+` ห้ามจูนเด็ดขาด)
+6. **Web Freshness & Git:** อัปเดตผลจาก Drive ลง `docs/data/`, ตรวจ `python tools/verify_8page_ui.py` ให้ผ่าน 100%, แล้ว `git commit` + `git push` ขึ้น `piyavutkkl-ch`
+
+---
+
+> **[Historical Reference — Demo Forward Bot & 24/7 Local Recording Decommissioned in V6 (28 พ.ย. 2026)]**  
+> เนื้อหาด้านล่างตั้งแต่บรรทัดนี้เป็นบันทึกอ้างอิงทางเทคนิคเดิมของ C# cBot และ `ctrader-cli` (ห้ามสั่งเปิดออเดอร์บน Demo `#5258778` หรือรัน Watchdog 24/7 อีก)
 
 ### ทฤษฎีกราฟ (Code ขึ้นต้น `CH_`)
 

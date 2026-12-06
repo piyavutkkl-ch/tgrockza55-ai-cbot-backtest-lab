@@ -39,8 +39,8 @@ const LIFECYCLE_STAGES = [
   { num: 4, title: '4. Backtest', sub: 'Validate Logic', officerKey: 'officer_4_5', enRole: 'Backtest & Quant Math Validator', enSpec: 'Runs 5-year M1 simulation (1.67M bars) and Multi-Year Walk-Forward Optimization (WFO).' },
   { num: 5, title: '5. Paper Trade', sub: 'Simulate Live', officerKey: 'officer_4_5', enRole: 'Monte Carlo & Sieve Screener', enSpec: 'Executes 1,000 Monte Carlo permutation runs & 98% Math Sieve before live exposure.' },
   { num: 6, title: '6. Risk Check', sub: 'Assess Exposure', officerKey: 'officer_6', enRole: 'Risk & Governance Gatekeeper', enSpec: 'Enforces 9-Gate deterministic checklist & Risk Policy V2.0 (Demo Quarantine).' },
-  { num: 7, title: '7. Live Deploy', sub: 'Run with Guard', officerKey: 'officer_7', enRole: 'Live Execution Commander', enSpec: 'Routes 0.01 lot forward orders on Pepperstone Demo #5258778 under real-time Watchdog.' },
-  { num: 8, title: '8. Monitor', sub: 'Track & Alert', officerKey: 'officer_8_9', enRole: '24/7 Watchdog & Truth Guard', enSpec: 'Tracks feed staleness (180s cutoff), intraday DD ceiling, and N=79/500 power accumulation.' },
+  { num: 7, title: '7. Demo Forward', sub: 'Decommissioned', officerKey: 'officer_7', enRole: 'Demo Forward (Decommissioned)', enSpec: 'Pepperstone Demo #5258778 forward execution permanently decommissioned (placeOrders: false) per DEC-V6-001.' },
+  { num: 8, title: '8. Cloud Monitor', sub: 'Lineage & Audit', officerKey: 'officer_8_9', enRole: 'Cloud Lake & Truth Guard', enSpec: '24/7 local Watchdog retired; tracks Google Drive 7Y Parquet lineage and 325-trade empirical cost baseline.' },
   { num: 9, title: '9. Review', sub: 'Analyze Results', officerKey: 'officer_8_9', enRole: 'Memory & Post-Mortem Analyst', enSpec: 'Runs DSR, SPRT, CUSUM drift, PBO/CSCV audits, and auto-retires decaying micro-bots.' },
   { num: 10, title: '10. Feedback Loop', sub: 'Improve System', officerKey: 'officer_10', enRole: 'Evolutionary Feedback Director', enSpec: 'Synthesizes Flywheel Cycle takeaways into mutation directives for Stage 1.' },
 ];
@@ -161,14 +161,14 @@ function renderHeaderTelemetryStrip() {
 }
 
 const V5_FOUR_STAGES = [
-  { num: 1, title: '1. Data & Market Sync', sub: 'Hybrid cTrader + Live', agent: 'Agent 1 · Collector/Merger', spec: 'Merges cTrader M1/sessions + 24/7 Watchdog L2 DOM/Tick & filters Demo ghost rows without halting.' },
-  { num: 2, title: '2. Research & Matching', sub: '7-Zone Patterns & Forensics', agent: 'Agent 2 · Research Hunter', spec: 'Mines 7 session/transition zones, 193 papers & Zero-SL Blowup Forensics without permanent strategy bans.' },
-  { num: 3, title: '3. Test & Anti-Overfit', sub: 'Chronological 60/40 OOS', agent: 'Agent 3 · Evolver/Validator', spec: 'Sweeps adaptive ATR SL/RR/Exit profiles and requires strict Unseen OOS edge per (Asset × Zone × Regime).' },
-  { num: 4, title: '4. Learn, Audit & Evolve', sub: 'Demo A/B & Human Gate', agent: 'Agent 4 · Audit/Deploy', spec: 'Deploys versioned C# cBot on Demo #5258778, runs parallel A/B Auto-Rollback & logs DECISION_LOG.md.' },
+  { num: 1, title: '1. Cloud Lake & Sync', sub: 'Drive 7Y XAUUSD', agent: 'Agent 1 · Cloud Ingestion', spec: 'Manages Google Drive 7Y real ticks (271M raw / 2.44M M1), quarantines ghost/NaN rows & preserves market extremes.' },
+  { num: 2, title: '2. Research & Matching', sub: 'Train 2020–2023 & Zones', agent: 'Agent 2 · Research Hunter', spec: 'Mines 7 session/transition zones, 193 papers & Zero-SL Blowup Forensics without permanent strategy bans.' },
+  { num: 3, title: '3. Test & Cost Stress', sub: 'Val 2024–25 + Locked 2026+', agent: 'Agent 3 · Colab Quant Engine', spec: 'Runs Zero-Lookahead + Worst-Case M1 with exact $0.08/0.01 lot commission, P95 slippage & 3-Way Locked Vault.' },
+  { num: 4, title: '4. Learn, Audit & Evolve', sub: 'Cloud Governance & Gate', agent: 'Agent 4 · Audit & Web', spec: 'Updates DECISION_LOG.md & 8-page portal; Demo #5258778 forward bot permanently decommissioned (DEC-V6-001).' },
 ];
 
 // =========================================================================
-// 1. V5 4-Stage Institutional Loop (with Legacy 10-Stage Toggle)
+// 1. V6.1 4-Stage Institutional Loop (with Legacy 10-Stage Toggle)
 // =========================================================================
 function renderLifecycleStepper() {
   const container = document.getElementById('lifecycleStepper');
@@ -178,12 +178,11 @@ function renderLifecycleStepper() {
   const fw = state.auditSummary?.flywheel_meta || {};
 
   if (state.lifecycleMode === 'v5') {
-    if (titleEl) titleEl.textContent = 'V5 4-Stage Institutional Loop (4 AI Agents)';
-    if (subEl) subEl.textContent = 'Data & Market Sync ➔ Research & Matching ➔ Test & Anti-Overfit ➔ Learn, Audit & Evolve';
+    if (titleEl) titleEl.textContent = 'V6.1 Cloud Quant 4-Stage Loop (Google Drive + Colab)';
+    if (subEl) subEl.textContent = 'Cloud Lake & Market Sync ➔ Research & Matching ➔ Test, Cost Stress & OOS Vault ➔ Learn, Audit & Evolve';
     if (cycleBadge) {
-      const code = state.demoDeploy?.active_strategy_code || 'REGIME_ADAPTIVE_V5';
-      const ver = state.demoDeploy?.active_version || 3;
-      cycleBadge.textContent = `Cycle #${fw.total_cycles_completed || 1106} · ${code} v${ver}`;
+      const code = state.demoDeploy?.active_strategy_code || 'DECOMMISSIONED';
+      cycleBadge.textContent = `V6.1 Cloud Active · Demo: ${code}`;
     }
     if (!container) return;
 
@@ -461,8 +460,8 @@ function renderDemoAbAndGatePanel() {
       <div class="a-head-left">
         <span class="a-icon-box" aria-hidden="true">⚖️</span>
         <div>
-          <h2 class="a-panel-title">Demo #5258778 Autonomous A/B &amp; Human Decision Gate</h2>
-          <div class="a-panel-sub">Active: <strong>${escapeHtml(dd.active_strategy_code)} v${dd.active_version}</strong> · Snapshot Rollback Ready: ${escapeHtml(dd.baseline_strategy_code || 'DOM_ABSORPTION')} v${dd.baseline_version || 2}</div>
+          <h2 class="a-panel-title">Demo #5258778 Archive &amp; Human Decision Gate (Decommissioned)</h2>
+          <div class="a-panel-sub">Demo Status: <strong>${escapeHtml(dd.active_strategy_code)}</strong> (placeOrders: false) · Transitioned to V6.1 Cloud Backtest Lab (DEC-V6-001 / DEC-V6-002)</div>
         </div>
       </div>
       <span class="tag-pill ${vCls}">${escapeHtml(verdict)}</span>
@@ -758,10 +757,10 @@ function renderTabWatchdogAndTruth() {
     <div class="audit-panel audit-panel-pad" style="margin-bottom:11px">
       <div class="a-panel-head">
         <div>
-          <h3 class="a-panel-title">24/7 LiveRecorder Watchdog Fleet (${escapeHtml(wd.overall_status || 'CHECKING')})</h3>
-          <div class="a-panel-sub">Audited: ${escapeHtml(formatRelativeTime(wd.audited_at_utc).full)} · Fail-Closed Threshold: ${wd.stall_threshold_sec || 180}s</div>
+          <h3 class="a-panel-title">Google Drive 7Y Cloud Lake Status (${escapeHtml(wd.overall_status || wd.status || 'CLOUD_LAKE_ACTIVE')})</h3>
+          <div class="a-panel-sub">Synced: ${escapeHtml(formatRelativeTime(wd.watchdog_heartbeat_utc || wd.audited_at_utc).full)} · 24/7 Local Watchdog Decommissioned (DEC-V6-001)</div>
         </div>
-        <span class="tag-pill ${wd.overall_status === 'OK' ? 'ok' : 'crit'}">${wd.active_alerts_count || 0} Active Stall Alerts</span>
+        <span class="tag-pill ${['OK', 'CLOUD_LAKE_ACTIVE', 'DECOMMISSIONED_CLOUD_LAKE'].includes(String(wd.overall_status || wd.status || '').toUpperCase()) ? 'ok' : 'crit'}">${wd.active_alerts_count || 0} Active Stall Alerts</span>
       </div>
       <div class="grid-4">${symCards}</div>
       ${remSteps ? `<div class="sub-card" style="margin-top:9px"><strong style="font-size:12px">Automated Remediation Runbook:</strong><ul style="margin:4px 0 0;padding-left:18px">${remSteps}</ul></div>` : ''}
@@ -771,14 +770,14 @@ function renderTabWatchdogAndTruth() {
       <div class="audit-panel audit-panel-pad">
         <div class="a-panel-head">
           <div>
-            <h3 class="a-panel-title">Truth Guard V5 — Situational Empirical Reporting</h3>
-            <div class="a-panel-sub">${escapeHtml(tg.account_number || 'Pepperstone #5258778')} · Direct Situation Counts + OOS Validation</div>
+            <h3 class="a-panel-title">Truth Guard V6.1 — Empirical Cost &amp; Situational Reporting</h3>
+            <div class="a-panel-sub">${escapeHtml(tg.account_number || 'Pepperstone #5258778')} Historical Reference · Google Drive 7Y Cloud Validation</div>
           </div>
           <span class="tag-pill ok">${escapeHtml(pwr.status || 'SITUATIONAL_EMPIRICAL_REPORTING')}</span>
         </div>
         <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px">
           <span style="font-size:12px;font-weight:700">${escapeHtml(pwr.label || `N=${nSize} Closed Live Trades`)}</span>
-          <span class="mono" style="font-weight:700;color:var(--audit-green-ink)">N=${nSize} (Live)</span>
+          <span class="mono" style="font-weight:700;color:var(--audit-green-ink)">N=${nSize} (Archive)</span>
         </div>
         <div class="power-track"><div class="power-fill" style="width:${Math.min(100, Number(powerPct))}%"></div></div>
         <div class="grid-4" style="margin-top:11px">
@@ -787,7 +786,7 @@ function renderTabWatchdogAndTruth() {
           <div class="sub-card"><span style="font-size:10px;color:var(--text-muted)">EMPIRICAL PF</span><strong class="mono" style="font-size:13.5px">${emp.profit_factor ?? 1.17}</strong></div>
           <div class="sub-card"><span style="font-size:10px;color:var(--text-muted)">CUM. NET P/L</span><strong class="mono" style="font-size:13.5px;color:${Number(emp.net_pnl_usd) >= 0 ? 'var(--audit-green-ink)' : 'var(--audit-red-ink)'}">${fmtSignedUsd(emp.net_pnl_usd ?? 0)}</strong></div>
         </div>
-        <div style="margin-top:9px;font-size:11.5px;color:var(--text-secondary)"><strong>V5 Mandate:</strong> ${escapeHtml(pwr.mandate || 'รายงานผลจริงแยกตามสถานการณ์และ Session ตรงไปตรงมา (ยกเลิกเกณฑ์รอ N>=500) พร้อมตรวจ Out-of-Sample')}</div>
+        <div style="margin-top:9px;font-size:11.5px;color:var(--text-secondary)"><strong>V6.1 Mandate:</strong> ${escapeHtml(pwr.mandate || 'รายงานผลจริงแยกตามสถานการณ์และ Session ตรงไปตรงมา พร้อมตรวจ 3-Way Locked Vault & Empirical Cost Stress')}</div>
       </div>
 
       <div class="audit-panel audit-panel-pad">

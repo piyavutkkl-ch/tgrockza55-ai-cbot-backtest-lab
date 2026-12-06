@@ -185,14 +185,14 @@ export function mountShell(options = {}) {
     <div class="shell-main-col">
       <header class="shell-topbar" role="banner">
         <div class="topbar-left">
-          <button type="button" id="shell-watchdog-pill" class="watchdog-pill status-offline" aria-expanded="false" aria-controls="shell-alerts-popover" title="คลิกเพื่อดูรายละเอียด Watchdog และสถานะข้อมูล">
+          <button type="button" id="shell-watchdog-pill" class="watchdog-pill status-offline" aria-expanded="false" aria-controls="shell-alerts-popover" title="คลิกเพื่อดูรายละเอียด Cloud Data Lake และสถานะข้อมูล">
             <span class="pulse-dot gray" id="shell-watchdog-dot" aria-hidden="true"></span>
-            <span>WATCHDOG 24/7: <strong class="status-label" id="shell-watchdog-status">LOADING</strong></span>
+            <span>CLOUD LAKE: <strong class="status-label" id="shell-watchdog-status">LOADING</strong></span>
           </button>
 
           <span class="topbar-divider" aria-hidden="true"></span>
 
-          <div class="cutoff-widget" title="V5 7-Zone Session &amp; Transition Tracker (Adaptive Flat Time แยกตามสินทรัพย์ — ไม่ล็อก 21:45 ตายตัว)">
+          <div class="cutoff-widget" title="V6.1 7-Zone Session &amp; Transition Tracker (Adaptive Flat Time แยกตามสินทรัพย์ — ไม่ล็อก 21:45 ตายตัว)">
             ${clockSvg()}
             <span class="cutoff-label">7-ZONE UTC</span>
             <span class="cutoff-time mono" id="shell-cutoff-timer">${formatCutoffCountdown()}</span>
@@ -414,7 +414,7 @@ export function updateShellTelemetry({ watchdog, webAlerts, liveStatus, overview
   const dot = document.getElementById('shell-watchdog-dot');
   const label = document.getElementById('shell-watchdog-status');
 
-  const rawStatus = String(watchdog?.overall_status || '').toUpperCase();
+  const rawStatus = String(watchdog?.overall_status || watchdog?.status || '').toUpperCase();
   if (pill && dot && label) {
     pill.classList.remove('status-ok', 'status-warn', 'status-crit', 'status-offline');
     dot.classList.remove('green', 'amber', 'red', 'gray');
@@ -422,10 +422,10 @@ export function updateShellTelemetry({ watchdog, webAlerts, liveStatus, overview
       pill.classList.add('status-offline');
       dot.classList.add('gray');
       label.textContent = 'OFFLINE';
-    } else if (['OK', 'ONLINE', 'HEALTHY'].includes(rawStatus)) {
+    } else if (['OK', 'ONLINE', 'HEALTHY', 'CLOUD_LAKE_ACTIVE', 'DECOMMISSIONED_CLOUD_LAKE'].includes(rawStatus)) {
       pill.classList.add('status-ok');
       dot.classList.add('green');
-      label.textContent = rawStatus === 'HEALTHY' ? 'ONLINE' : rawStatus;
+      label.textContent = rawStatus.includes('CLOUD_LAKE') ? 'ACTIVE' : (rawStatus === 'HEALTHY' ? 'ONLINE' : rawStatus);
     } else if (rawStatus.includes('CRITICAL')) {
       pill.classList.add('status-crit');
       dot.classList.add('red');
