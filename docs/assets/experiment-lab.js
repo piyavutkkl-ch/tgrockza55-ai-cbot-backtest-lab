@@ -1942,6 +1942,12 @@ function renderColab7YSection() {
     </tr>`;
   }).join('');
 
+  const costModel = bt?.cost_model || {};
+  const lineage = bt?.data_lineage || {};
+  const advSlip = Number(costModel.baseline_adverse_slippage_usd ?? 0.1578).toFixed(4);
+  const p95Slip = Number(costModel.p95_stress_slippage_usd ?? 0.61).toFixed(2);
+  const extremeCount = Number(lineage.extreme_spread_events_preserved || 0);
+
   const strats = bt?.strategies || {};
   const stratKeys = Object.keys(strats);
   const stratCardsHtml = stratKeys.map((name) => {
@@ -1949,6 +1955,13 @@ function renderColab7YSection() {
     const net = Number(s.net_pnl_usd || 0);
     const wr = Number(s.win_rate_pct || 0).toFixed(2);
     const trades = Number(s.total_trades || 0).toLocaleString('en-US');
+    const comm = Number(s.commission_round_trip_usd ?? costModel.commission_001_lot_usd ?? 0.08).toFixed(2);
+    const pf = s.profit_factor != null ? Number(s.profit_factor).toFixed(3) : '–';
+    const exp = s.expectancy_usd != null ? Number(s.expectancy_usd).toFixed(4) : '–';
+    const maxDd = s.max_drawdown_usd != null ? Number(s.max_drawdown_usd).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '–';
+    const sharpe = s.sharpe_annualized != null ? Number(s.sharpe_annualized).toFixed(2) : '–';
+    const beMult = s.break_even_cost_multiplier != null ? Number(s.break_even_cost_multiplier).toFixed(2) : '–';
+
     const yrPnl = s.yearly_pnl_usd || {};
     const yrPills = Object.keys(yrPnl).sort().map((y) => {
       const val = Number(yrPnl[y] || 0);
@@ -1956,6 +1969,34 @@ function renderColab7YSection() {
       const sign = val >= 0 ? '+' : '';
       return `<span class="el-colab-yr-pill mono">${escHtml7y(y)}: <strong class="${cls}">${sign}$${val.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong></span>`;
     }).join('');
+
+    const splits = s.split_metrics || {};
+    const splitLabels = [
+      ['TRAIN_2020_2023', 'Train 20–23'],
+      ['VAL_2024_2025', 'Val 24–25'],
+      ['LOCKED_OOS_VAULT_2026_PLUS', 'Locked Vault 26+'],
+    ];
+    const splitPills = splitLabels.filter(([k]) => splits[k]).map(([k, lbl]) => {
+      const m = splits[k];
+      const v = Number(m.net_pnl_usd || 0);
+      const cls = v >= 0 ? 'pos' : 'neg';
+      const sign = v >= 0 ? '+' : '';
+      return `<span class="el-colab-yr-pill mono">${lbl}: <strong class="${cls}">${sign}$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> (N=${Number(m.total_trades || 0).toLocaleString('en-US')}, PF ${Number(m.profit_factor || 0).toFixed(2)})</span>`;
+    }).join('');
+
+    const stress = s.cost_stress || {};
+    const stressLabels = [
+      ['STRESS_P95', `P95 Slip +$${p95Slip}`],
+      ['STRESS_VOL_SCALED', '1.5x Spd + ATR Slip'],
+    ];
+    const stressPills = stressLabels.filter(([k]) => stress[k]).map(([k, lbl]) => {
+      const m = stress[k];
+      const v = Number(m.net_pnl_usd || 0);
+      const cls = v >= 0 ? 'pos' : 'neg';
+      const sign = v >= 0 ? '+' : '';
+      return `<span class="el-colab-yr-pill mono">${lbl}: <strong class="${cls}">${sign}$${v.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</strong> (PF ${Number(m.profit_factor || 0).toFixed(2)})</span>`;
+    }).join('');
+
     return `<div class="el-colab-note">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
         <strong class="mono" style="color:var(--text-primary);font-size:12px;">${escHtml7y(name)}</strong>
@@ -1964,8 +2005,13 @@ function renderColab7YSection() {
         </span>
       </div>
       <div class="mono" style="margin-top:4px;font-size:11px;color:var(--text-secondary);">
-        Trades: <strong>${trades}</strong> · Win Rate: <strong>${wr}%</strong> · 0.01 Lot + Real Spread + $0.07 Comm
+        Trades: <strong>${trades}</strong> · WR: <strong>${wr}%</strong> · PF: <strong>${pf}</strong> · Exp: <strong>$${exp}</strong> · MaxDD: <strong>$${maxDd}</strong> · Sharpe: <strong>${sharpe}</strong> · BE Mult: <strong>${beMult}x</strong>
       </div>
+      <div class="mono" style="margin-top:2px;font-size:10.5px;color:var(--text-muted);">
+        0.01 Lot · Real Spread + $${comm} Comm + $${advSlip} Adv Slip · Worst-Case M1
+      </div>
+      ${splitPills ? `<div class="el-colab-yr-strip">${splitPills}</div>` : ''}
+      ${stressPills ? `<div class="el-colab-yr-strip">${stressPills}</div>` : ''}
       <div class="el-colab-yr-strip">${yrPills}</div>
     </div>`;
   }).join('');
@@ -1985,12 +2031,12 @@ function renderColab7YSection() {
       <div class="el-kpi-card">
         <span class="el-kpi-label">Peak Recorded Spread</span>
         <span class="el-kpi-delta mono warn">$${maxSpr.toFixed(2)}</span>
-        <span class="el-kpi-sub mono">COVID 2020 real spike ($0.16–$0.31 mean)</span>
+        <span class="el-kpi-sub mono">${extremeCount > 0 ? `${extremeCount.toLocaleString('en-US')} extreme spread events preserved` : 'COVID 2020 real spike ($0.16–$0.31 mean)'}</span>
       </div>
       <div class="el-kpi-card">
-        <span class="el-kpi-label">Baseline Naive Stress-Test</span>
+        <span class="el-kpi-label">V6.1 Empirical Cost Stress</span>
         <span class="el-kpi-delta mono neg">${stratKeys.length} / ${stratKeys.length} Failed Chop</span>
-        <span class="el-kpi-sub mono">Confirms need for Regime + L2/OOS filters</span>
+        <span class="el-kpi-sub mono">$0.08 Comm + $${advSlip} Slip + 3-Way Vault</span>
       </div>
     </div>
 
@@ -2018,13 +2064,13 @@ function renderColab7YSection() {
 
       <div class="el-colab-subcard">
         <div class="el-colab-subhdr">
-          <span>🧪 7-Year Zero-Lookahead Stress-Test (2020–2026)</span>
-          <span class="mono" style="color:var(--text-muted);font-size:10.5px;">xau_7y_colab_backtest.json</span>
+          <span>🧪 7-Year V6.1 Empirical Cost Stress-Test (2020–2026)</span>
+          <span class="mono" style="color:var(--text-muted);font-size:10.5px;">${escHtml7y(bt?.engine_version || 'xau_7y_colab_backtest.json')}</span>
         </div>
         <div style="padding:12px;display:flex;flex-direction:column;gap:10px;">
           ${stratCardsHtml}
           <div class="el-colab-note">
-            <strong>Truth-Guard Research Takeaway:</strong> การทดสอบ Baseline แบบไม่มี Lookahead บนข้อมูลจริง 7 ปี พิสูจน์ว่าสัญญาณ M1 แบบเปิดไม้ถี่ (38k–53k ไม้) แพ้ค่า Spread + Chop ทุกปี — จึงเป็นเหตุผลหลักที่ V5 เปลี่ยนไปคัดเฉพาะ <strong>Session-Matched + Microstructure + OOS Validated Patterns</strong> ใน Page 3 Research Lab
+            <strong>Truth-Guard Research Takeaway (V6.1):</strong> การทดสอบ Baseline แบบไม่มี Lookahead + Worst-Case M1 ด้วยต้นทุนจริงจากบิลเทรด (คอมมิชชั่น $${Number(costModel.commission_001_lot_usd ?? 0.08).toFixed(2)} + Slippage $${advSlip}/oz) บนข้อมูล 7 ปี พิสูจน์ว่าสัญญาณ M1 แบบเปิดไม้ถี่ (39k–54k ไม้) แพ้ต้นทุนทุกโซน (Train/Val/Locked 2026 Vault) — จึงเป็นเหตุผลหลักที่ V6.1 คัดเฉพาะ <strong>Regime-Matched + Low-Turnover + OOS Validated Strategies</strong> ที่ผ่าน Cost Stress P95 ใน Page 3 Research Lab
           </div>
         </div>
       </div>
