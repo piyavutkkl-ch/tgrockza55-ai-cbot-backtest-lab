@@ -288,6 +288,22 @@ def archive_backtest_run(
     }
     HISTORY_JSON.parent.mkdir(parents=True, exist_ok=True)
     HISTORY_JSON.write_text(json.dumps(history, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+    # Refresh top-bar / footer sync timestamps across portal JSON feeds
+    now_iso = now_dt.isoformat()
+    wd_path = DOCS_DIR / "data" / "watchdog_status.json"
+    if wd_path.exists():
+        wd = json.loads(wd_path.read_text(encoding="utf-8-sig"))
+        wd["watchdog_heartbeat_utc"] = now_iso
+        wd_path.write_text(json.dumps(wd, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    ls_path = DOCS_DIR / "data" / "live_status.json"
+    if ls_path.exists():
+        ls = json.loads(ls_path.read_text(encoding="utf-8-sig"))
+        ls["timestamp_utc"] = now_iso
+        if isinstance(ls.get("flywheel"), dict):
+            ls["flywheel"]["last_updated"] = now_iso
+        ls_path.write_text(json.dumps(ls, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
     return entry
 
 
@@ -317,7 +333,7 @@ def main() -> int:
     if args.push:
         _run_cmd([sys.executable, "tools/build_database_catalog.py"])
         _run_cmd([sys.executable, "tools/verify_8page_ui.py"])
-        _run_cmd(["git", "add", "docs/data/ctrader_backtest_history.json", "docs/assets/database_catalog.json", f"docs/reports/{entry['run_id']}"])
+        _run_cmd(["git", "add", "docs/data/ctrader_backtest_history.json", "docs/data/watchdog_status.json", "docs/data/live_status.json", "docs/assets/database_catalog.json", f"docs/reports/{entry['run_id']}"])
         _run_cmd(["git", "commit", "-m", f"data(ctrader): archive native backtest {entry['run_id']}"])
         _run_cmd(["git", "push", "origin", "main"])
         print("Deployed updated cTrader archive to GitHub Pages.")

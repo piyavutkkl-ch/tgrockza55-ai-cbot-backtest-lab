@@ -1,4 +1,4 @@
-import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime } from './shell.js';
+import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime } from './shell.js?v=6.1.2';
 
 const REFRESH_INTERVAL_MS = 45000;
 

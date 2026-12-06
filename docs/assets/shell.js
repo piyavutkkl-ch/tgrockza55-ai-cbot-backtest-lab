@@ -437,8 +437,22 @@ export function updateShellTelemetry({ watchdog, webAlerts, liveStatus, overview
     }
   }
 
-  // 2. DB Synced + Footer Timestamp
-  const dbRel = formatRelativeTime(liveStatus?.timestamp_utc);
+  // 2. DB Synced + Footer Timestamp (pick freshest available sync timestamp)
+  const tsCandidates = [
+    watchdog?.watchdog_heartbeat_utc,
+    overviewSummary?.generated_at_utc,
+    liveStatus?.timestamp_utc,
+  ].filter(Boolean);
+  let latestTs = liveStatus?.timestamp_utc || null;
+  let bestEpoch = -Infinity;
+  for (const c of tsCandidates) {
+    const ms = Date.parse(c);
+    if (!Number.isNaN(ms) && ms > bestEpoch) {
+      bestEpoch = ms;
+      latestTs = c;
+    }
+  }
+  const dbRel = formatRelativeTime(latestTs);
   const dbVal = document.getElementById('shell-db-sync-val');
   const dbBox = document.getElementById('shell-db-sync-box');
   if (dbVal) dbVal.textContent = dbRel.short;

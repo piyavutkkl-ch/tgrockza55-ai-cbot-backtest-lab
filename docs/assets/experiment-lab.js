@@ -9,7 +9,7 @@
    Strict Rule: 100% real data from docs/data/*.json — zero fabricated numbers.
    ============================================================================ */
 
-import { mountShell, loadShellTelemetryOnly } from './shell.js';
+import { mountShell, loadShellTelemetryOnly } from './shell.js?v=6.1.2';
 
 const LTTB_THRESHOLD = 5000;
 const INITIAL_EQUITY = 100.0;
