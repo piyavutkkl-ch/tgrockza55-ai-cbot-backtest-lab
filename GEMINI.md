@@ -18,7 +18,7 @@
 
 ## 🔒 หมวดที่ 1: ความจริงแท้, ต้นทุนจริง & กรอบทดสอบ Zero-Leakage (Core Truth, Cost Realism & OOS Vault)
 1. **100% Real Broker Ticks & Cloud Data Lake (Truth Reset):**
-   - การวิจัย ทดสอบ และรายงานผล ต้องอิงจาก **ข้อมูลตลาดจริงระดับ Tick (`271,208,425` raw ticks / `189,948,907` cleaned ticks / `2,440,629` M1 bars, `2019–2026`)** ของ `XAUUSD` ที่ดึงมาจาก Pepperstone cTrader และจัดเก็บบน Google Drive (`cbot-atgvt-XAUUSD-Lab` · Folder ID: `1JVcoEwzmPqZmj_UYNLLWcB2pzfdtkiAd`) เป็น **Primary Cloud Lake** ร่วมกับ **`XAUUSD_live_L2_DOM.zip` (`29.9 MB`)** เป็น Secondary Microstructure Case-Study Archive **ห้ามใช้แท่งเทียนสังเคราะห์และห้ามสมมติ/แต่งตัวเลขบนเว็บ**
+   - การวิจัย ทดสอบ และรายงานผล ต้องอิงจาก **ข้อมูลตลาดจริงระดับ Tick (`271,208,425` raw ticks / `189,948,907` cleaned ticks / `2,440,629` M1 bars, `2019–2026`)** ของ `XAUUSD` ที่ดึงมาจาก Pepperstone cTrader และจัดเก็บบน Google Drive (`cbot-atgvt-XAUUSD-Lab` · Folder ID: `1JVcoEwzmPqZmj_UYNLLWcB2pzfdtkiAd`) เป็น **Primary Cloud Lake** **ห้ามใช้แท่งเทียนสังเคราะห์และห้ามสมมติ/แต่งตัวเลขบนเว็บ**
 2. **Dynamic Empirical Cost Realism (อ้างอิงบิลจริง 325 ไม้จาก Pepperstone `#5258778`):**
    - ข้อมูลจาก [`docs/data/calibrated_costs.json`](docs/data/calibrated_costs.json) พิสูจน์แล้วว่า **ห้ามใช้ค่าประมาณหรือค่าทฤษฎีแบบเดิม (`$0.07`)** ทุกการ Backtest บนคลาวด์ต้องใช้ต้นทุน 4 ชั้นดังนี้:
      1. **Exact Broker Commission (Per-Leg Cent Rounding):** คิดตามสูตรจริงของ Pepperstone Razor คือ `2 * ceil(3.50 * lots * 100) / 100` (เช่น `0.01 lot` = **`$0.08` ไป-กลับ** / `$0.04` ต่อขา ตรงกัน `325/325` ไม้ในบิลจริง)

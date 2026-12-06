@@ -6,7 +6,7 @@
 
 ## 🎯 เป้าหมายสูงสุด (North Star)
 สร้างระบบ **Cloud-First 7-Year Quantitative Backtest & Regime-Aware Research Ecosystem สำหรับ `XAUUSD`** บน Google Drive + Google Colab (ปิดบอท Forward Test บน Demo `#5258778` และยกเลิก 24/7 Local Recorder แล้วอย่างถาวร) ที่สามารถ:
-1. ใช้ **ข้อมูลจริงระดับ Tick 7 ปี (`2019–2026`, `271,208,425` raw ticks / `189,948,907` cleaned ticks / `2,440,629` M1 bars)** บน Google Drive (`cbot-atgvt-XAUUSD-Lab`) พร้อม `XAUUSD_live_L2_DOM.zip` (`29.9 MB`) สำหรับกรณีศึกษาโครงสร้างจุลภาค
+1. ใช้ **ข้อมูลจริงระดับ Tick 7 ปี (`2019–2026`, `271,208,425` raw ticks / `189,948,907` cleaned ticks / `2,440,629` M1 bars)** บน Google Drive (`cbot-atgvt-XAUUSD-Lab`) เป็นคลังข้อมูลหลักเพียงชุดเดียว
 2. จำลองต้นทุนจริงระดับสถาบัน (**Empirical Broker Cost Realism** จากบิลจริง `325` ไม้: คอมมิชชั่นปัดเศษรายขา `$0.08/0.01 lot`, สเปรด Bid/Ask จริง, Asymmetric Slippage + Cost Stress `P95`, และ Overnight/Wednesday 3x Swap)
 3. ทดสอบแบบ Zero-Lookahead + **Worst-Case M1 Tie-Break + Tick-by-Tick Replay Confirmation**
 4. ป้องกัน P-Hacking ด้วย **3-Way Chronological Split & Locked OOS Holdout Vault** (`2020–2023` Train ➔ `2024–2025` Walk-Forward Validation ➔ `2026+` Locked Vault)

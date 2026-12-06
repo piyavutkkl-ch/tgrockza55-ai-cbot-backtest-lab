@@ -23,9 +23,8 @@
 | ประเภทข้อมูล | ที่จัดเก็บ | ปริมาณข้อมูลปัจจุบัน (28 พ.ย. 2026) | แหล่ง & สถานะ |
 | :--- | :--- | :--- | :--- |
 | **7-Year Real Broker Ticks (XAUUSD 2019–2026)** | Google Drive (`cbot-atgvt-XAUUSD-Lab` · ID: `1BUbx2UV6q8VvPVuys6poKwrFNnxoIpbm`) | **271,208,425 Ticks** (2,526 วัน, 1.6 GB) | **100% Real Pepperstone cTrader Ticks** (ดาวน์โหลดและตรวจสอบความครบถ้วน 99.6% ตลอด 7 ปีแล้ว) |
-| **7-Year M1 Parquet Cloud Cache** | Google Drive (`cache/XAUUSD_m1_real_7y.parquet` · ID: `1xSo8d8uwA02P4O3h-Akswa38eOyGkEtX`) | **2,440,629 แท่ง M1** (พร้อม Real Spreads เฉลี่ย 0.174 USD/oz) | แปลงจาก Tick แท้ 271M แถวบน Colab พร้อมรัน Zero-Lookahead Backtest |
-| **Live L2 DOM 25 ชั้น (Historical Archive)** | Google Drive (`XAUUSD_live_L2_DOM.zip` · ID: `10NfTrjm_24elGsoJqUyC_Vq3xW6WV3EC`) | 29.9 MB (Snapshot L2 DOM, Order Flow CVD & Spreads) | สำรองขึ้นคลาวด์สำหรับศึกษาโครงสร้างจุลภาคย้อนหลัง (ปิดตัวอัดสดในเครื่องแล้ว) |
-| **Local Canonical Tick Cache** | `%APPDATA%\Spotware\Cache\...\XAUUSD\t1` | 2,526 files (1.6 GB) เชื่อม Directory Junction สู่ `pepperstone` | แคชต้นทางในเครื่อง (เหลือเฉพาะ XAUUSD ลบเหรียญอื่นเกลี้ยงแล้ว) |
+| **7-Year M1 Parquet Cloud Cache** | Google Drive (`cache/XAUUSD_m1_real_7y.parquet` · ID: `1EIjk20yR1VNFGyXKy2TNhD-5iaF5I1Tv`) | **2,440,629 แท่ง M1** (พร้อม Real Spreads เฉลี่ย 0.174 USD/oz) | แปลงจาก Tick แท้ 271M แถวบน Colab พร้อมรัน Zero-Lookahead Backtest |
+| **Local Canonical Tick Cache** | `%APPDATA%\Spotware\Cache\...\XAUUSD\t1` | 2,527 files (1.61 GB) เชื่อม Directory Junction สู่ `pepperstone` | แคชต้นทางในเครื่อง (เหลือเฉพาะ XAUUSD; ลบ L2 DOM สดออกทั้งบนคลาวด์และในเครื่องแล้ว) |
 
 ### ตารางเปิด-ปิดตลาดจริงจาก cTrader (`get_symbol_sessions`)
 * **XAUUSD (EST UTC-5 / EDT UTC-4):** หน้าหนาวเปิด `23:01 UTC` – ปิด `21:59 UTC` (พักเบรก Rollover 1 ชม. ช่วง `22:00–23:00 UTC` และสเปรดจริงพุ่ง ~2x จาก `0.093` ➔ `0.173` หลัง `21:00 UTC`); หน้าร้อนเร็วขึ้น 1 ชม. (`22:01`–`20:59 UTC`)
