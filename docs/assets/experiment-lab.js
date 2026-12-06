@@ -30,6 +30,7 @@ const state = {
   rawIntel: null,
   rawColabAudit: null,
   rawColabBt: null,
+  rawCtraderHistory: null,
   runs: {},       // Normalized run catalog keyed by id
   runOrder: [],
   runA: 'dom_smart_runner',
@@ -2078,17 +2079,108 @@ function renderColab7YSection() {
   `;
 }
 
+function renderCtraderHistorySection() {
+  const body = document.getElementById('el-ctrader-hist-body');
+  const badge = document.getElementById('el-ctrader-hist-badge');
+  if (!body) return;
+
+  const hist = state.rawCtraderHistory;
+  const runs = Array.isArray(hist?.runs) ? hist.runs : [];
+  if (!runs.length) {
+    if (badge) badge.textContent = '0 Archived Runs';
+    body.innerHTML = '<div style="padding:14px;color:var(--text-secondary);">ยังไม่มีประวัติผล Backtest จาก cTrader ที่อัปโหลดไว้ — รัน <code>python tools/sync_ctrader_backtest.py</code> เพื่อเพิ่มรายการ</div>';
+    return;
+  }
+
+  if (badge) badge.textContent = `${runs.length} Archived Run${runs.length > 1 ? 's' : ''}`;
+
+  const rowsHtml = runs.map((r) => {
+    const m = r.metrics || {};
+    const p = r.parameters || {};
+    const f = r.files || {};
+    const net = Number(m.net_pnl_usd || 0);
+    const netCls = net >= 0 ? 'pos' : 'neg';
+    const netSign = net >= 0 ? '+' : '';
+    const wr = Number(m.win_rate_pct || 0).toFixed(2);
+    const pf = Number(m.profit_factor || 0).toFixed(3);
+    const dd = Number(m.max_drawdown_usd || 0).toFixed(2);
+    const trades = Number(m.total_trades || 0).toLocaleString('en-US');
+
+    const paramParts = [];
+    if (p.P1 !== undefined) paramParts.push(`P1=${p.P1}`);
+    if (p.P2 !== undefined) paramParts.push(`P2=${p.P2}`);
+    if (p.Lots !== undefined) paramParts.push(`Lots=${p.Lots}`);
+    if (p.StopLossPips !== undefined) paramParts.push(`SL=${p.StopLossPips}`);
+    if (p.TakeProfitPips !== undefined) paramParts.push(`TP=${p.TakeProfitPips}`);
+    const paramSummary = paramParts.join(' · ') || 'Default Params';
+
+    const pStart = String(r.period_start_utc || '').slice(0, 10);
+    const pEnd = String(r.period_end_utc || '').slice(0, 10);
+    const periodStr = (pStart && pEnd) ? `${pStart} .. ${pEnd}` : '–';
+    const upTime = String(r.uploaded_at_utc || r.source_mtime_utc || '').slice(0, 19).replace('T', ' ');
+
+    const links = [];
+    if (f.report_html) {
+      links.push(`<a class="el-btn" href="${escHtml7y(f.report_html)}" target="_blank" rel="noopener" style="padding:4px 9px;font-size:11px;font-weight:700;">📄 เปิด Report ดั้งเดิม</a>`);
+    }
+    if (f.events_json) {
+      links.push(`<a class="el-btn" href="${escHtml7y(f.events_json)}" target="_blank" rel="noopener" style="padding:4px 7px;font-size:10.5px;">events.json</a>`);
+    }
+    if (f.parameters_cbotset) {
+      links.push(`<a class="el-btn" href="${escHtml7y(f.parameters_cbotset)}" target="_blank" rel="noopener" style="padding:4px 7px;font-size:10.5px;">.cbotset</a>`);
+    }
+    if (f.log_txt) {
+      links.push(`<a class="el-btn" href="${escHtml7y(f.log_txt)}" target="_blank" rel="noopener" style="padding:4px 7px;font-size:10.5px;">log.txt</a>`);
+    }
+
+    return `<tr>
+      <td>
+        <div class="mono" style="font-weight:700;color:var(--text-primary);font-size:11.5px;">${escHtml7y(r.strategy_code || r.bot_name || r.run_id)}</div>
+        <div class="mono" style="font-size:10.5px;color:var(--text-muted);">${escHtml7y(r.symbol)} · ${escHtml7y(r.timeframe)} · ${escHtml7y(periodStr)}</div>
+        <div class="mono" style="font-size:10px;color:var(--text-secondary);">${escHtml7y(paramSummary)}${r.note ? ` · ${escHtml7y(r.note)}` : ''}</div>
+      </td>
+      <td class="mono" style="font-size:10.5px;white-space:nowrap;">${escHtml7y(upTime)} UTC</td>
+      <td class="num mono">${trades} (${wr}%)</td>
+      <td class="num mono ${netCls}" style="font-weight:800;">${netSign}$${net.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+      <td class="num mono">${pf} / $${dd}</td>
+      <td><div style="display:flex;gap:5px;flex-wrap:wrap;align-items:center;">${links.join('')}</div></td>
+    </tr>`;
+  }).join('');
+
+  body.innerHTML = `
+    <div class="el-colab-note" style="margin-bottom:10px;">
+      เก็บสำเนาไฟล์ <strong>report.html</strong> (กราฟ/ตารางของ cTrader แท้ 100%), <strong>events.json</strong>, <strong>parameters.cbotset</strong> และ <strong>log.txt</strong> แบบดั้งเดิมไว้ครบทุกครั้งที่อัปโหลด — กดปุ่ม <strong>"📄 เปิด Report ดั้งเดิม"</strong> เพื่อดูหน้าต่าง cTrader Replay Report เต็มรูปแบบแยกต่างหากได้ทันที
+    </div>
+    <div class="el-table-wrap">
+      <table class="el-table">
+        <thead>
+          <tr>
+            <th>Strategy / Symbol / Parameters</th>
+            <th>Uploaded</th>
+            <th class="num">Trades (WR)</th>
+            <th class="num">Net PnL</th>
+            <th class="num">PF / MaxDD</th>
+            <th>Original cTrader Files</th>
+          </tr>
+        </thead>
+        <tbody>${rowsHtml}</tbody>
+      </table>
+    </div>
+  `;
+}
+
 async function loadAllData() {
   const banner = document.getElementById('el-error-banner');
   try {
-    const [btRes, costRes, liveRes, qv2Res, intelRes, colabAuditRes, colabBtRes] = await Promise.allSettled([
+    const [btRes, costRes, liveRes, qv2Res, intelRes, colabAuditRes, colabBtRes, ctraderHistRes] = await Promise.allSettled([
       fetchJson('data/backtest_data.json'),
       fetchJson('data/calibrated_costs.json'),
       fetchJson('data/live_status.json'),
       fetchJson('data/quant_fund_v2_status.json'),
       fetchJson('data/live_market_intelligence.json'),
       fetchJson('data/xau_7y_colab_audit.json'),
-      fetchJson('data/xau_7y_colab_backtest.json')
+      fetchJson('data/xau_7y_colab_backtest.json'),
+      fetchJson('data/ctrader_backtest_history.json')
     ]);
 
     if (btRes.status !== 'fulfilled') {
@@ -2102,6 +2194,7 @@ async function loadAllData() {
     state.rawIntel = intelRes.status === 'fulfilled' ? intelRes.value : null;
     state.rawColabAudit = colabAuditRes.status === 'fulfilled' ? colabAuditRes.value : null;
     state.rawColabBt = colabBtRes.status === 'fulfilled' ? colabBtRes.value : null;
+    state.rawCtraderHistory = ctraderHistRes.status === 'fulfilled' ? ctraderHistRes.value : null;
 
     const { runs, order } = buildNormalizedRuns(state.rawBacktest, state.rawCosts, state.rawLive);
     state.runs = runs;
@@ -2114,6 +2207,7 @@ async function loadAllData() {
     renderSelectors();
     recomputeAndRenderAll();
     renderColab7YSection();
+    renderCtraderHistorySection();
   } catch (err) {
     if (banner) {
       banner.classList.add('visible');

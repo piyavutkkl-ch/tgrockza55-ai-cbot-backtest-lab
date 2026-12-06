@@ -76,6 +76,7 @@ CORE_FOLDER_MAP: dict[str, tuple[str, str, str]] = {
     "experiment_registry.json": ("backtest_runs", "exp_registry_v4", "Experiment run ledger with immutable config SHA hashes & hypotheses"),
     "xau_7y_colab_audit.json": ("live_telemetry", "gdrive_7y_audit", "Google Drive + Colab 7-Year XAUUSD Audit (2,440,629 M1 bars, real spread, 2019-2026)"),
     "xau_7y_colab_backtest.json": ("backtest_runs", "colab_7y_stress", "Google Colab 7-Year Zero-Lookahead XAUUSD Baseline Stress-Test (2020-2026)"),
+    "ctrader_backtest_history.json": ("backtest_runs", "ctrader_native_history", "Archived native cTrader Backtesting reports (report.html, events.json, .cbotset, log.txt)"),
 
     # Strategy Registries (7)
     "strategy_registry.json": ("strategy_registries", "strategy_lib_v4", "Institutional Strategy Library STR-001..010 definitions & regimes"),
