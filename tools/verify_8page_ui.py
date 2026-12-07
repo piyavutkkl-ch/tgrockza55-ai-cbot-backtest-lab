@@ -21,7 +21,6 @@ DOCS = ROOT / "docs"
 
 PAGES = [
     "index.html",
-    "data-center.html",
     "research-lab.html",
     "experiment-lab.html",
     "intelligence.html",
@@ -48,6 +47,7 @@ def main() -> int:
         ("docs/config.js removed", not (DOCS / "config.js").exists()),
         ("docs/app.js removed", not (DOCS / "app.js").exists()),
         ("docs/old-web removed", not (DOCS / "old-web").exists()),
+        ("docs/data-center.html removed", not (DOCS / "data-center.html").exists()),
         ("supabase/ directory removed", not (ROOT / "supabase").exists()),
     ]
     for label, ok in forbidden:
@@ -82,6 +82,9 @@ def main() -> int:
         if "tgrockza55" in txt.lower():
             tgrock_leaks.append(rel_fp)
 
+        if "data-center.html" in txt.lower():
+            dead_refs.append(f"{rel_fp} -> DELETED:data-center.html")
+
     print(f"[{'✅ PASS' if not dead_refs else '❌ FAIL'}] Asset/Data/Old-Web Link Integrity ({len(dead_refs)} issues)")
     if dead_refs:
         failures.extend(dead_refs[:10])
@@ -105,7 +108,6 @@ def main() -> int:
         DOCS / "data" / "intelligence_summary.json",
         DOCS / "data" / "audit_summary.json",
         DOCS / "data" / "archive_system_summary.json",
-        DOCS / "data" / "dc_meta.json",
         DOCS / "data" / "strategy_foundry.json",
         DOCS / "data" / "flywheel_cycles.json",
         DOCS / "data" / "hybrid_data_audit.json",

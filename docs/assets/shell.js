@@ -1,14 +1,13 @@
 /**
- * AI Quant Backtest Lab — Shared 8-Page Shell
- * Renders sticky Sidebar (8 hubs + Help), sticky Top Bar (Watchdog, 21:45 UTC Cutoff countdown,
+ * AI Quant Backtest Lab — Shared 7-Page Shell
+ * Renders sticky Sidebar (7 hubs + Help), sticky Top Bar (Cloud Lake, 7-Zone UTC Countdown,
  * DB Synced, Latency, Theme Switcher, Alerts Popover), Mobile Nav Drawer, and Footer.
  */
 
 export const NAV_ITEMS = [
-  { href: 'index.html', icon: '🏠', shortLabel: 'Overview', label: 'Overview', desc: 'ภาพรวมระบบ พอร์ตสด Backtest และสถานะบอท' },
-  { href: 'data-center.html', icon: '📡', shortLabel: 'Data Center', label: 'Data Center', desc: 'Tick / DOM / Spread / Order Flow และ Simulator' },
+  { href: 'index.html', icon: '🏠', shortLabel: 'Overview', label: 'Overview', desc: 'ภาพรวมระบบ Cloud Backtest และประวัติพอร์ต' },
   { href: 'research-lab.html', icon: '🧠', shortLabel: 'Research Lab', label: 'Research Lab', desc: 'ค้นหา Edge สร้างสมมติฐาน พัฒนากลยุทธ์' },
-  { href: 'experiment-lab.html', icon: '🧪', shortLabel: 'Experiment', label: 'Experiment Lab', desc: 'ทดลอง Backtest เปรียบเทียบ Version และทดสอบซ้ำ' },
+  { href: 'experiment-lab.html', icon: '🧪', shortLabel: 'Experiment', label: 'Experiment Lab', desc: 'ทดลอง Backtest, 7Y Colab Stress และ cTrader Archive' },
   { href: 'intelligence.html', icon: '📊', shortLabel: 'Intelligence', label: 'Intelligence', desc: 'วิเคราะห์ผลลัพธ์ กลไก จุดแข็ง และจุดอ่อน' },
   { href: 'improvement-audit.html', icon: '🔄', shortLabel: 'Audit', label: 'Improvement & Audit', desc: 'เสนอการพัฒนา ติดตามการทดลอง และตรวจสอบระบบ' },
   { href: 'archive-system.html', icon: '📦', shortLabel: 'Archive', label: 'Archive / System', desc: 'chat_transcript, legacy, feedback และ privacy' },
@@ -240,7 +239,7 @@ export function mountShell(options = {}) {
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <span id="shell-footer-updated" class="mono">อัปเดตล่าสุด: –</span>
           <span>·</span>
-          <span>v5.0 (4-Stage · 8-Page Hub)</span>
+          <span>v6.1 (Cloud Lake · 7-Page Hub)</span>
         </div>
       </footer>
     </div>
@@ -261,11 +260,11 @@ export function mountShell(options = {}) {
     <div class="help-backdrop" id="shell-help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="shell-help-title">
       <div class="help-dialog">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-          <h2 id="shell-help-title" style="margin:0;font-size:17px;">❓ คู่มือโครงสร้างระบบวิจัย 8 หน้า</h2>
+          <h2 id="shell-help-title" style="margin:0;font-size:17px;">❓ คู่มือโครงสร้างระบบวิจัย 7 หน้า</h2>
           <button type="button" class="icon-btn" id="shell-help-close" aria-label="ปิดคู่มือ">✕</button>
         </div>
         <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">
-          ระบบ V5 เชื่อม <strong>วงจร 4 ขั้นตอนหลัก</strong> (Data &amp; Market Sync ➔ Research &amp; Matching ➔ Test &amp; Anti-Overfit ➔ Learn &amp; State Evolution) เข้ากับ <strong>8 หน้า Read-Only Portal</strong>:
+          ระบบ V6.1 เชื่อม <strong>วงจร 4 ขั้นตอนหลัก</strong> (Cloud Lake &amp; Market Sync ➔ Research &amp; Matching ➔ Test, Cost Stress &amp; Vault ➔ Learn &amp; Evolve) เข้ากับ <strong>7 หน้า Read-Only Portal</strong>:
         </p>
         <div style="display:grid;gap:8px;margin-bottom:14px;">
           ${NAV_ITEMS.map((item, idx) => `
@@ -279,13 +278,13 @@ export function mountShell(options = {}) {
           `).join('')}
         </div>
         <div style="padding:10px 12px;border-radius:10px;background:var(--bg-subcard);border:1px solid var(--border-subtle);font-size:12px;color:var(--text-secondary);">
-          🔒 ข้อมูลทุกหน้ามาจากข้อมูลตลาดจริงและบัญชี Pepperstone Demo <strong>#5258778</strong> แบบ 100% Read-Only (ไม่มีสิทธิ์เปิด Live Account)
+          🔒 ข้อมูลทุกหน้ามาจากข้อมูลตลาดจริงและ Google Drive 7Y Cloud Lake แบบ 100% Read-Only (Demo Bot #5258778 ปิดถาวรแล้ว)
         </div>
       </div>
     </div>
 
     <nav class="mobile-bottom-nav" aria-label="เมนูมือถือ">
-      ${[NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[7]].map((item) => {
+      ${[NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[6]].map((item) => {
         const isActive = item.href === activeFile;
         return `
           <a href="${escapeHtml(item.href)}" class="mobile-nav-btn ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
@@ -296,13 +295,13 @@ export function mountShell(options = {}) {
       }).join('')}
       <button type="button" id="shell-mobile-menu-btn" class="mobile-nav-btn" aria-expanded="false" aria-controls="shell-mobile-drawer">
         <span style="font-size:16px;" aria-hidden="true">☰</span>
-        <span>ทั้ง 8 หน้า</span>
+        <span>ทั้ง 7 หน้า</span>
       </button>
     </nav>
 
-    <div class="mobile-drawer" id="shell-mobile-drawer" hidden role="dialog" aria-label="เมนูทั้ง 8 หมวด">
+    <div class="mobile-drawer" id="shell-mobile-drawer" hidden role="dialog" aria-label="เมนูทั้ง 7 หมวด">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <strong style="font-size:13px;">เลือกหมวดหลักทั้ง 8 หน้า</strong>
+        <strong style="font-size:13px;">เลือกหมวดหลักทั้ง 7 หน้า</strong>
         <button type="button" class="icon-btn" id="shell-mobile-drawer-close" aria-label="ปิดเมนู" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="mobile-drawer-grid">

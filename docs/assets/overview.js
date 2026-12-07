@@ -1,4 +1,4 @@
-import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime } from './shell.js?v=6.1.2';
+import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime } from './shell.js?v=6.1.3';
 
 const REFRESH_INTERVAL_MS = 45000;
 
@@ -936,14 +936,14 @@ function renderQuickAccess() {
   if (!container) return;
 
   const tiles = [
-    { href: 'experiment-lab.html', icon: '▶️', bg: 'rgba(56,189,248,0.16)', fg: '#38bdf8', title: 'Backtest Studio', sub: 'Experiment Lab (หน้า 4)' },
-    { href: 'research-lab.html', icon: '🧠', bg: 'rgba(168,85,247,0.16)', fg: '#c084fc', title: 'Strategy Library', sub: 'Research Lab (หน้า 3)' },
-    { href: 'intelligence.html', icon: '📊', bg: 'rgba(34,197,94,0.16)', fg: '#4ade80', title: 'Analytics Pro', sub: 'Intelligence (หน้า 5)' },
-    { href: 'intelligence.html#reports', icon: '📑', bg: 'rgba(245,179,1,0.16)', fg: '#fbbf24', title: 'Reports Center', sub: 'Day Study & Charts (หน้า 5)' },
-    { href: 'data-center.html', icon: '📡', bg: 'rgba(6,182,212,0.16)', fg: '#22d3ee', title: 'Data Manager', sub: 'Data & Paper Sim (หน้า 2)', tip: 'โหมดจำลองการเทรด (Interactive Paper Trading Simulator จากชุดข้อมูลบันทึกจริง)' },
-    { href: 'improvement-audit.html', icon: '🛡️', bg: 'rgba(239,68,68,0.16)', fg: '#f87171', title: 'Risk & Audit', sub: 'Improvement & Audit (หน้า 6)' },
-    { href: 'database.html', icon: '🗄️', bg: 'rgba(148,163,184,0.18)', fg: '#cbd5e1', title: 'Unified Database', sub: 'ฐานข้อมูลรวม (หน้า 8)' },
-    { href: 'archive-system.html', icon: '📦', bg: 'rgba(168,85,247,0.16)', fg: '#a855f7', title: 'Archive & Docs', sub: 'Transcript, Feedback (หน้า 7)' },
+    { href: 'experiment-lab.html', icon: '▶️', bg: 'rgba(56,189,248,0.16)', fg: '#38bdf8', title: 'Backtest Studio', sub: 'Experiment Lab' },
+    { href: 'research-lab.html', icon: '🧠', bg: 'rgba(168,85,247,0.16)', fg: '#c084fc', title: 'Strategy Library', sub: 'Research Lab' },
+    { href: 'intelligence.html', icon: '📊', bg: 'rgba(34,197,94,0.16)', fg: '#4ade80', title: 'Analytics Pro', sub: 'Intelligence' },
+    { href: 'intelligence.html#reports', icon: '📑', bg: 'rgba(245,179,1,0.16)', fg: '#fbbf24', title: 'Reports Center', sub: 'Day Study & Charts' },
+    { href: 'experiment-lab.html#el-ctrader-history-card', icon: '📦', bg: 'rgba(6,182,212,0.16)', fg: '#22d3ee', title: 'cTrader Archive', sub: 'Report ดั้งเดิมจาก cTrader', tip: 'เปิดดูไฟล์ report.html ต้นฉบับจาก cTrader' },
+    { href: 'improvement-audit.html', icon: '🛡️', bg: 'rgba(239,68,68,0.16)', fg: '#f87171', title: 'Risk & Audit', sub: 'Improvement & Audit' },
+    { href: 'database.html', icon: '🗄️', bg: 'rgba(148,163,184,0.18)', fg: '#cbd5e1', title: 'Unified Database', sub: 'ฐานข้อมูลรวม' },
+    { href: 'archive-system.html', icon: '🗄️', bg: 'rgba(168,85,247,0.16)', fg: '#a855f7', title: 'Archive & Docs', sub: 'Transcript, Feedback' },
   ];
 
   container.innerHTML = `
@@ -952,7 +952,7 @@ function renderQuickAccess() {
         <span aria-hidden="true">⚡</span>
         <span>Quick Access</span>
       </h2>
-      <span style="font-size:11px;color:var(--text-muted);">ทางลัด 8 หมวดหลัก</span>
+      <span style="font-size:11px;color:var(--text-muted);">ทางลัดหมวดหลัก</span>
     </div>
 
     <div class="quick-grid">
@@ -967,8 +967,8 @@ function renderQuickAccess() {
       `).join('')}
     </div>
 
-    <a href="data-center.html" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:7px 10px;border-radius:8px;background:var(--accent-blue-bg);border:1px solid var(--accent-blue-border);font-size:11px;color:var(--accent-blue-text);font-weight:600;">
-      <span>📡 โหมดจำลองการเทรด (Interactive Paper Trading Simulator จากชุดข้อมูลบันทึกจริง)</span>
+    <a href="experiment-lab.html#el-ctrader-history-card" style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding:7px 10px;border-radius:8px;background:var(--accent-blue-bg);border:1px solid var(--accent-blue-border);font-size:11px;color:var(--accent-blue-text);font-weight:600;">
+      <span>📦 ดูประวัติผล Backtest จาก cTrader ฉบับดั้งเดิม (report.html)</span>
       <span aria-hidden="true">→</span>
     </a>
   `;
@@ -998,12 +998,12 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
 
   const cards = [
     {
-      href: 'data-center.html',
+      href: 'database.html',
       step: 'STAGE 1 · CLOUD INGEST',
       badge: 'DRIVE 7Y',
       title: 'Cloud Lake & Market Sync',
       metric: '2,440,629 M1 Bars · 271M Raw Ticks (XAUUSD 2019–2026)',
-      pages: 'Data Center (หน้า 2) · Database (หน้า 8)',
+      pages: 'Database (Google Drive 7Y Cloud Lake)',
     },
     {
       href: 'research-lab.html#patterns',
@@ -1011,7 +1011,7 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
       badge: patTotal > 0 ? `R${patRound} LIBRARY` : (a2.status || 'RESEARCH'),
       title: 'Research & Matching',
       metric: stage2Metric,
-      pages: 'Research Lab (หน้า 3) · Train 2020–2023 & 7-Zone Playbook',
+      pages: 'Research Lab · Train 2020–2023 & 7-Zone Playbook',
     },
     {
       href: 'experiment-lab.html',
@@ -1019,7 +1019,7 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
       badge: 'V6.1 OOS',
       title: 'Test, Cost Stress & Vault',
       metric: 'Empirical $0.08/0.01 lot + P95 Slippage · Val 2024–2025 + Locked 2026+',
-      pages: 'Experiment Lab (หน้า 4) · Intelligence (หน้า 5)',
+      pages: 'Experiment Lab · Intelligence',
     },
     {
       href: 'improvement-audit.html',
@@ -1027,7 +1027,7 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
       badge: 'CLOUD ONLY',
       title: 'Learn, Audit & Evolve',
       metric: `Demo #5258778: ${activeCode} (ปิดบอทสดถาวร · มุ่งเน้น Cloud Backtest)`,
-      pages: 'Audit & Human Gate (หน้า 6) · Archive (หน้า 7)',
+      pages: 'Audit & Human Gate · Archive',
     },
   ];
 
@@ -1035,7 +1035,7 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
     <div class="v5-loop-head">
       <h2 class="v5-loop-title">
         <span aria-hidden="true">🧭</span>
-        <span>V6.1 Cloud-First Quant Lifecycle (เชื่อมต่อ 8 หน้าอัตโนมัติ)</span>
+        <span>V6.1 Cloud-First Quant Lifecycle (เชื่อมต่อ 7 หน้าอัตโนมัติ)</span>
       </h2>
       <span class="badge badge-green">Google Drive 7Y Cloud Lake · Demo Bot Decommissioned</span>
     </div>

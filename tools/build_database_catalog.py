@@ -113,11 +113,6 @@ CORE_FOLDER_MAP: dict[str, tuple[str, str, str]] = {
 
 SECONDARY_DESCRIPTIONS: dict[str, tuple[str, str]] = {
     "overview_summary.json": ("ui_cache_p1", "Pre-computed compact summary feed for Page 1 Overview"),
-    "dc_meta.json": ("ui_cache_p2", "Data Center live symbol metadata & DOM feed summary"),
-    "dc_BTCUSD.json": ("ui_cache_p2", "Pre-built BTCUSD M1 OHLCV + DOM stream slice for Page 2 Data Center"),
-    "dc_ETHUSD.json": ("ui_cache_p2", "Pre-built ETHUSD M1 OHLCV + DOM stream slice for Page 2 Data Center"),
-    "dc_GOLD-PERP.json": ("ui_cache_p2", "Pre-built GOLD-PERP M1 OHLCV + DOM stream slice for Page 2 Data Center"),
-    "dc_XAUUSD.json": ("ui_cache_p2", "Pre-built XAUUSD M1 OHLCV + DOM stream slice for Page 2 Data Center"),
     "research_lab_summary.json": ("ui_cache_p3", "Unified research bundle for Page 3 Research Lab"),
     "intelligence_summary.json": ("ui_cache_p5", "Aggregated performance matrix & microstructure bundle for Page 5 Intelligence"),
     "audit_summary.json": ("ui_cache_p6", "Aggregated governance & audit payload for Page 6 Improvement & Audit"),
@@ -173,11 +168,6 @@ def infer_record_stats(filename: str, parsed: Any) -> tuple[int, str, list[str]]
             if isinstance(sym_obj, dict):
                 bars += len(sym_obj.get("bars", [])) + len(sym_obj.get("initial", [])) + len(sym_obj.get("stream", []))
         return bars, f"{bars:,} bars", list(parsed.keys())
-
-    if filename.startswith("dc_") and filename != "dc_meta.json" and isinstance(parsed, dict):
-        bars = len(parsed.get("bars", [])) or len(parsed.get("candles", []))
-        if bars:
-            return bars, f"{bars:,} bars", list(parsed.keys())[:10]
 
     if isinstance(parsed, list):
         n = len(parsed)
