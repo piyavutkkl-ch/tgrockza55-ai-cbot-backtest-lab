@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.0.0-CTRADER-BACKTEST-HISTORY",
-  "updated_at_utc": "2026-12-06T16:48:19Z",
+  "schema_version": "1.1.0-CTRADER-BACKTEST-HISTORY",
+  "updated_at_utc": "2026-12-07T05:22:50Z",
   "total_runs": 1,
   "runs": [
     {
       "run_id": "20261206_164020_PREV_DOWN_SELL_XAUUSD_m1",
-      "uploaded_at_utc": "2026-12-06T16:48:19Z",
+      "uploaded_at_utc": "2026-12-07T05:22:50Z",
       "source_mtime_utc": "2026-12-06T16:40:20Z",
       "bot_name": "cbot",
       "strategy_code": "PREV_DOWN_SELL",
@@ -43,7 +43,42 @@
       },
       "report_size_kb": 1752.7,
       "note": "Initial cTrader native report archive (PREV_DOWN_SELL)",
-      "source_hash": "46b3dfce948d"
+      "source_hash": "46b3dfce948d",
+      "analysis": {
+        "summary": "ทดสอบ XAUUSD (m1) รวม 7 ไม้ · ชนะ 3 ไม้ / แพ้ 4 ไม้ (Win Rate 42.86%, PF 1.31) กำไรสุทธิ $+2.96",
+        "entry_rules": [
+          "ตรวจจับเฉพาะแท่งเทียน m1 ที่ปิดแล้ว (Zero-Lookahead: แท่ง [1]) เพื่อหาโมเมนตัมขาลง",
+          "เงื่อนไขเข้า SELL: ราคาปิด < ราคาเปิด และขนาดตัวแท่ง (Open - Close) >= 10 USD/oz (เปิดออเดอร์ที่ราคาเปิดแท่งถัดไป 0.01 lot)"
+        ],
+        "exit_rules": [
+          "Time Exit: ปิดสถานะอัตโนมัติเมื่อถือครบ 19 แท่ง (m1)",
+          "Risk Protection: Stop Loss = 20 pips ($2.00) · Take Profit = 40 pips ($4.00)"
+        ],
+        "winning_periods": [
+          "PID#1 (2026-07-01 13:47 UTC · LONDON_TO_NY): Sell ที่ 4092.05 ➔ Take Profit Hit ที่ 4087.98 (กำไรสุทธิ +$3.99 · ถือ 21 วินาที)",
+          "PID#2 (2026-07-01 14:02 UTC · LONDON_TO_NY): Sell ที่ 4088.32 ➔ Take Profit Hit ที่ 4083.95 (กำไรสุทธิ +$4.29 · ถือ 101 วินาที)",
+          "PID#7 (2026-07-10 14:33 UTC · LONDON_TO_NY): Sell ที่ 4087.58 ➔ Take Profit Hit ที่ 4083.28 (กำไรสุทธิ +$4.22 · ถือ 3 วินาที)"
+        ],
+        "losing_periods": [
+          "PID#3 (2026-07-02 12:32 UTC · LONDON): Sell ที่ 4107.02 ➔ Stop Loss Hit ที่ 4109.05 (ขาดทุน -$2.11 · แพ้ภายใน 0 วินาที)",
+          "PID#4 (2026-07-05 23:47 UTC · OVERNIGHT): Sell ที่ 4185.10 ➔ Stop Loss Hit ที่ 4187.12 (ขาดทุน -$2.10 · แพ้ภายใน 0 วินาที)",
+          "PID#5 (2026-07-08 08:17 UTC · ASIA_TO_LONDON): Sell ที่ 4105.13 ➔ Stop Loss Hit ที่ 4107.25 (ขาดทุน -$2.20 · แพ้ภายใน 0 วินาที)",
+          "PID#6 (2026-07-08 08:18 UTC · ASIA_TO_LONDON): Sell ที่ 4086.76 ➔ Stop Loss Hit ที่ 4089.81 (ขาดทุน -$3.13 · แพ้ภายใน 0 วินาที)"
+        ],
+        "takeaway": "ไม้ชนะทั้งหมดเกิดขึ้นในช่วง LONDON_TO_NY (จังหวะไหลลงต่อเนื่องหลังแท่งทิ้งดิ่ง ≥ $10 แตะ TP $4.00 ภายในไม่กี่วินาที) ส่วนไม้แพ้ใน ASIA_TO_LONDON, LONDON, OVERNIGHT เกิดจากราคาดีดกลับทันที (V-Shape Rebound) ชน SL $2.00 ภายใน 0–1 วินาทีหลังเปิดแท่ง — รอบถัดไปควรเพิ่มระยะทดสอบเป็น 2020–2026 และทดสอบกรองช่วง Volatility Rebound หรือเพิ่ม SL Buffer ตาม ATR",
+        "charts": [
+          {
+            "title": "ตัวอย่างไม้ชนะจริง (PID#2 · +$4.29)",
+            "caption": "Sell @ 4088.32 ➔ 4083.95 (Take Profit Hit) | 2026-07-01 14:02 UTC",
+            "image": "reports/20261206_164020_PREV_DOWN_SELL_XAUUSD_m1/chart_win.png"
+          },
+          {
+            "title": "ตัวอย่างไม้แพ้ SL จริง (PID#6 · -$3.13)",
+            "caption": "Sell @ 4086.76 ➔ 4089.81 (Stop Loss Hit) | 2026-07-08 08:18 UTC",
+            "image": "reports/20261206_164020_PREV_DOWN_SELL_XAUUSD_m1/chart_loss.png"
+          }
+        ]
+      }
     }
   ]
 }
