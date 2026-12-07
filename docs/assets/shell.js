@@ -1,16 +1,15 @@
 /**
- * AI Quant Backtest Lab — Shared 6-Page Shell
- * Renders sticky Sidebar (6 hubs + Help), sticky Top Bar (Cloud Lake, 7-Zone UTC Countdown,
+ * AI Quant Backtest Lab — Shared 5-Page Shell
+ * Renders sticky Sidebar (5 hubs + Help), sticky Top Bar (Cloud Lake, 7-Zone UTC Countdown,
  * DB Synced, Latency, Theme Switcher, Alerts Popover), Mobile Nav Drawer, and Footer.
  */
 
 export const NAV_ITEMS = [
-  { href: 'index.html', icon: '🏠', shortLabel: 'Overview', label: 'Overview', desc: 'ภาพรวมระบบ Cloud Backtest และประวัติพอร์ต' },
-  { href: 'experiment-lab.html', icon: '🧪', shortLabel: 'Experiment', label: 'Experiment Lab', desc: 'ทดลอง Backtest, 7Y Colab Stress และ cTrader Archive' },
-  { href: 'intelligence.html', icon: '📊', shortLabel: 'Intelligence', label: 'Intelligence', desc: 'วิเคราะห์ผลลัพธ์ กลไก จุดแข็ง และจุดอ่อน' },
-  { href: 'improvement-audit.html', icon: '🔄', shortLabel: 'Audit', label: 'Improvement & Audit', desc: 'เสนอการพัฒนา ติดตามการทดลอง และตรวจสอบระบบ' },
-  { href: 'archive-system.html', icon: '📦', shortLabel: 'Archive', label: 'Archive / System', desc: 'chat_transcript, legacy, feedback และ privacy' },
-  { href: 'database.html', icon: '🗄️', shortLabel: 'Database', label: 'Unified Database', desc: 'ฐานข้อมูลรวมทุกตารางและผลทดสอบในที่เดียว' },
+  { href: 'index.html', icon: '🏠', shortLabel: 'Overview', label: 'Overview', desc: 'ภาพรวม XAUUSD Cloud Lake และผล cTrader ล่าสุด' },
+  { href: 'experiment-lab.html', icon: '🧪', shortLabel: 'Experiment', label: 'Experiment Lab', desc: 'ดู Report cTrader ดั้งเดิม พร้อมวิเคราะห์กลยุทธ์และกราฟ' },
+  { href: 'intelligence.html', icon: '📊', shortLabel: 'Intelligence', label: 'Intelligence', desc: 'เทียบผล XAUUSD Experiment, Heatmap และ 7-Zone Forensics' },
+  { href: 'improvement-audit.html', icon: '🛡️', shortLabel: 'Audit', label: 'Audit & Archive', desc: 'กฎระบบ V6.1, Decision Gate, Audit Log และคลังประวัติ' },
+  { href: 'database.html', icon: '🗄️', shortLabel: 'Database', label: 'Unified Database', desc: 'ฐานข้อมูลรวมและ JSON Explorer' },
 ];
 
 const THEME_KEY = 'cbot_quant_theme_v1';
@@ -173,7 +172,7 @@ export function mountShell(options = {}) {
         }).join('')}
       </nav>
       <div class="sidebar-footer-actions">
-        <button type="button" id="shell-help-btn" class="nav-rail-item" aria-label="คำแนะนำการใช้งานเว็บ 8 หน้า" title="คำแนะนำ & คู่มือระบบ">
+        <button type="button" id="shell-help-btn" class="nav-rail-item" aria-label="คำแนะนำการใช้งานเว็บ 5 หน้า" title="คำแนะนำ & คู่มือระบบ">
           <span class="nav-rail-icon" aria-hidden="true">❓</span>
           <span class="nav-rail-label">Help</span>
         </button>
@@ -238,7 +237,7 @@ export function mountShell(options = {}) {
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
           <span id="shell-footer-updated" class="mono">อัปเดตล่าสุด: –</span>
           <span>·</span>
-          <span>v6.2 (Cloud Lake · 6-Page Hub)</span>
+          <span>v6.3 (Cloud Lake · 5-Page Minimal)</span>
         </div>
       </footer>
     </div>
@@ -259,11 +258,11 @@ export function mountShell(options = {}) {
     <div class="help-backdrop" id="shell-help-modal" hidden role="dialog" aria-modal="true" aria-labelledby="shell-help-title">
       <div class="help-dialog">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;">
-          <h2 id="shell-help-title" style="margin:0;font-size:17px;">❓ คู่มือโครงสร้างระบบวิจัย 6 หน้า</h2>
+          <h2 id="shell-help-title" style="margin:0;font-size:17px;">❓ คู่มือโครงสร้างระบบวิจัย 5 หน้า</h2>
           <button type="button" class="icon-btn" id="shell-help-close" aria-label="ปิดคู่มือ">✕</button>
         </div>
         <p style="margin:0 0 12px;font-size:13px;color:var(--text-secondary);">
-          ระบบ V6.2 เชื่อม <strong>วงจร 4 ขั้นตอนหลัก</strong> (Cloud Lake &amp; Market Sync ➔ Research &amp; Matching ➔ Test, Cost Stress &amp; Vault ➔ Learn &amp; Evolve) เข้ากับ <strong>6 หน้า Read-Only Portal</strong>:
+          ระบบ V6.3 เชื่อม <strong>XAUUSD Cloud Lake &amp; cTrader Backtest</strong> เข้ากับ <strong>5 หน้า Read-Only Portal</strong>:
         </p>
         <div style="display:grid;gap:8px;margin-bottom:14px;">
           ${NAV_ITEMS.map((item, idx) => `
@@ -283,7 +282,7 @@ export function mountShell(options = {}) {
     </div>
 
     <nav class="mobile-bottom-nav" aria-label="เมนูมือถือ">
-      ${[NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[5]].map((item) => {
+      ${[NAV_ITEMS[0], NAV_ITEMS[1], NAV_ITEMS[2], NAV_ITEMS[4]].map((item) => {
         const isActive = item.href === activeFile;
         return `
           <a href="${escapeHtml(item.href)}" class="mobile-nav-btn ${isActive ? 'is-active' : ''}" ${isActive ? 'aria-current="page"' : ''}>
@@ -294,13 +293,13 @@ export function mountShell(options = {}) {
       }).join('')}
       <button type="button" id="shell-mobile-menu-btn" class="mobile-nav-btn" aria-expanded="false" aria-controls="shell-mobile-drawer">
         <span style="font-size:16px;" aria-hidden="true">☰</span>
-        <span>ทั้ง 6 หน้า</span>
+        <span>ทั้ง 5 หน้า</span>
       </button>
     </nav>
 
-    <div class="mobile-drawer" id="shell-mobile-drawer" hidden role="dialog" aria-label="เมนูทั้ง 6 หมวด">
+    <div class="mobile-drawer" id="shell-mobile-drawer" hidden role="dialog" aria-label="เมนูทั้ง 5 หมวด">
       <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
-        <strong style="font-size:13px;">เลือกหมวดหลักทั้ง 6 หน้า</strong>
+        <strong style="font-size:13px;">เลือกหมวดหลักทั้ง 5 หน้า</strong>
         <button type="button" class="icon-btn" id="shell-mobile-drawer-close" aria-label="ปิดเมนู" style="width:28px;height:28px;">✕</button>
       </div>
       <div class="mobile-drawer-grid">

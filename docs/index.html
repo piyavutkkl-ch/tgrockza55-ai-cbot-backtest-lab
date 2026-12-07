@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Overview — AI Quant Backtest Lab</title>
+  <title>Overview (Page 1/5) — AI Quant Backtest Lab</title>
+  <meta name="description" content="ภาพรวม XAUUSD 7Y Cloud Lake, ต้นทุนจริง Pepperstone และผล Backtest ล่าสุดจาก cTrader" />
   <script>
     (function () {
       try {
@@ -16,54 +17,73 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700;800&family=Noto+Sans+Thai:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/shell.css" />
-  <link rel="stylesheet" href="assets/overview.css" />
+  <link rel="stylesheet" href="assets/overview.css?v=6.3.0" />
 </head>
 <body data-page="index.html">
   <div id="app-shell"></div>
 
   <div id="page-main-template" hidden>
-    <div class="overview-header-row">
-      <h1 class="overview-h1">ระบบวิจัย Quantitative Backtest บนคลาวด์ (V6.1 Cloud Lake · XAUUSD 7Y Real Ticks)</h1>
-      <div class="overview-sync-meta">
-        <span id="overview-last-refresh" class="mono">กำลังโหลด...</span>
-        <button type="button" id="overview-manual-refresh" class="refresh-mini-btn" aria-label="รีเฟรชข้อมูลหน้า Overview ทันที">
-          <span aria-hidden="true">↻</span>
-          <span>Refresh</span>
-        </button>
-      </div>
+    <div class="ov-wrap">
+      <header class="ov-header-row">
+        <div>
+          <span class="ov-page-badge">PAGE 1 / 5 · XAUUSD CLOUD QUANT</span>
+          <h1 class="ov-h1">Overview — XAUUSD Cloud Lake &amp; cTrader Backtest Lab</h1>
+        </div>
+        <div class="ov-sync-meta">
+          <span id="overview-last-refresh" class="mono">กำลังโหลด…</span>
+          <button type="button" id="overview-manual-refresh" class="refresh-mini-btn" aria-label="รีเฟรชข้อมูล">
+            <span aria-hidden="true">↻</span>
+            <span>Refresh</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Section 1: Compact 4-Stage V6.1 Cloud Workflow -->
+      <section class="ov-pipeline-strip" id="ov-pipeline-strip" aria-label="4-Stage Cloud Quant Workflow">
+        <a href="database.html" class="ov-stage-card">
+          <span class="ov-stage-step">STAGE 1 · CLOUD LAKE</span>
+          <strong>Google Drive 7Y Ticks</strong>
+          <span class="ov-stage-meta mono">XAUUSD 2019–2026</span>
+        </a>
+        <a href="experiment-lab.html" class="ov-stage-card">
+          <span class="ov-stage-step">STAGE 2 · EXPERIMENT</span>
+          <strong>cTrader Report Viewer</strong>
+          <span class="ov-stage-meta mono">Native Report + Charts</span>
+        </a>
+        <a href="intelligence.html" class="ov-stage-card">
+          <span class="ov-stage-step">STAGE 3 · INTELLIGENCE</span>
+          <strong>XAUUSD Compare &amp; Heatmap</strong>
+          <span class="ov-stage-meta mono">3Y Baseline + 7-Zone</span>
+        </a>
+        <a href="improvement-audit.html" class="ov-stage-card">
+          <span class="ov-stage-step">STAGE 4 · AUDIT &amp; ARCHIVE</span>
+          <strong>V6.1 Rules &amp; History</strong>
+          <span class="ov-stage-meta mono">Decision Gate + Logs</span>
+        </a>
+      </section>
+
+      <!-- Section 2: 2 Clean Hero Cards -->
+      <section class="ov-hero-grid" id="ov-hero-grid" aria-label="สรุปผล cTrader ล่าสุดและ Cloud Lake">
+        <article class="card ov-card" id="card-latest-ctrader">
+          <div class="ov-loading">กำลังโหลดผล cTrader ล่าสุด…</div>
+        </article>
+        <article class="card ov-card" id="card-cloud-lake">
+          <div class="ov-loading">กำลังโหลดข้อมูล XAUUSD 7Y Cloud Lake…</div>
+        </article>
+      </section>
+
+      <!-- Section 3: Recent cTrader Runs + 4 Quick Access Tiles -->
+      <section class="ov-bottom-grid" id="ov-bottom-grid" aria-label="ประวัติ Run ล่าสุดและทางลัดเมนู">
+        <article class="card ov-card" id="card-recent-runs">
+          <div class="ov-loading">กำลังโหลดรายการ Run…</div>
+        </article>
+        <article class="card ov-card" id="card-quick-nav">
+          <div class="ov-loading">กำลังโหลดทางลัดเมนู…</div>
+        </article>
+      </section>
     </div>
-
-    <!-- V6.1 Core Loop: 4 Main Stages mapped onto 8-Page Portal -->
-    <section class="v5-loop-card card" id="v5-4stage-loop" aria-label="วงจรพัฒนา 4 ขั้นตอนหลัก V6.1">
-      <div style="padding:14px;color:var(--text-muted);">กำลังโหลด V6.1 Cloud 4-Stage Pipeline...</div>
-    </section>
-
-    <!-- Row 1: Two Large Hero Cards (Live Demo vs Champion Backtest) -->
-    <section class="hero-cards-grid" aria-label="เปรียบเทียบพอร์ตสดและผลการทดสอบย้อนหลัง">
-      <article class="card hero-card hero-card-live" id="card-live-demo">
-        <div style="padding:20px;color:var(--text-muted);">กำลังโหลดข้อมูล Live Demo...</div>
-      </article>
-      <article class="card hero-card hero-card-champion" id="card-champion-backtest">
-        <div style="padding:20px;color:var(--text-muted);">กำลังโหลดข้อมูล Champion Backtest...</div>
-      </article>
-    </section>
-
-    <!-- Row 2: Live Heartbeat - Trading Bots -->
-    <section class="card bots-section-card" id="bots-heartbeat-section" aria-label="สถานะการทำงานของบอทสด">
-      <div style="padding:16px;color:var(--text-muted);">กำลังโหลดสถานะบอท...</div>
-    </section>
-
-    <!-- Row 3: Alpha Funnel + Quick Access -->
-    <section class="bottom-row-grid" aria-label="กรวยคัดกรองงานวิจัยและทางลัดเมนู">
-      <article class="card funnel-card" id="card-alpha-funnel">
-        <div style="padding:16px;color:var(--text-muted);">กำลังโหลด Alpha Funnel...</div>
-      </article>
-      <article class="card quick-card" id="card-quick-access">
-        <div style="padding:16px;color:var(--text-muted);">กำลังโหลด Quick Access...</div>
-      </article>
-    </section>
   </div>
 
-  <script type="module" src="assets/overview.js?v=6.2.2"></script>
+  <script type="module" src="assets/overview.js?v=6.3.0"></script>
 </body>
 </html>

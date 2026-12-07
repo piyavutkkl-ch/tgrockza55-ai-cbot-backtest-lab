@@ -40,9 +40,13 @@
 
 ---
 
-## 4. โครงสร้างระบบเว็บและสคริปต์ (6-Page Portal & Codebase)
-* **เว็บ 6 หน้า (`docs/` — ลบ `data-center.html` และ `research-lab.html` ออกแล้วเมื่อ 7 ธ.ค. 2026 ตาม DEC-V6-003 & DEC-V6-004):**
-  1. `index.html` (Overview) 2. `experiment-lab.html` (**100% cTrader Master-Detail Viewer + Analysis** & Archive) 3. `intelligence.html` (**100% XAUUSD Experiment Compare, Heatmap Overlap & 7-Zone Forensics**) 4. `improvement-audit.html` (Audit & Evolution Log) 5. `archive-system.html` (Transcript, Legacy Snapshot, Feedback Studio, Governance) 6. `database.html` (Unified Catalog)
+## 4. โครงสร้างระบบเว็บและสคริปต์ (Minimal 5-Page Portal & Codebase)
+* **เว็บ 5 หน้า (`docs/` — Minimal XAUUSD Cloud & cTrader Portal ตาม DEC-V6-003..005):**
+  1. `index.html` (**Overview Minimal**: Latest cTrader XAUUSD Run + 7Y Cloud Lake & Empirical Costs)
+  2. `experiment-lab.html` (**cTrader Master-Detail Viewer + Analysis** & Archive)
+  3. `intelligence.html` (**100% XAUUSD Experiment Compare, Heatmap Overlap & 7-Zone Forensics**)
+  4. `improvement-audit.html` (**Merged Audit & Archive**: V6.1 3-Tier Rules, Decision Gate, Audit Log, Legacy & Transcript)
+  5. `database.html` (**Unified Database**: Data Catalog & Interactive JSON Explorer)
 * **Pattern Discovery Engine V5 Round 2 (`research/pattern_discovery/`):** สกัดจาก Tier 1 Live Microstructure + Tier 2 cTrader MTF (`m5/m15/h1/h4`) รวม `1,630` เงื่อนไข (`XAUUSD 565 · BTCUSD 646 · ETHUSD 419`) ผ่าน `VALIDATED_OOS` รวม **`165`** รูปแบบ (`XAU 66 · BTC 93 · ETH 6`) ซิงก์ลง [`trading_condition_library.json`](docs/data/trading_condition_library.json), [`pattern_discovery_state.json`](docs/data/pattern_discovery_state.json), [`TRADING_CONDITION_LIBRARY_REPORT.md`](TRADING_CONDITION_LIBRARY_REPORT.md) และหน้าเว็บ Page 3 `#patterns` แล้ว
 * **ชุดตรวจสอบสุขภาพ:** `tools/verify_8page_ui.py` (ผ่าน 100%), `research/pattern_discovery/test_pattern_discovery.py` (8/8 ผ่าน), และ `research/run_institutional_v4_test_suite.py` (รวม Phase 1, Phase 2 & Phase 3 Unit Tests ผ่าน; เหลือ Bug Windows file lock ใน `tearDown` ของ `test_attribution_matrix_feedback.py`)
 

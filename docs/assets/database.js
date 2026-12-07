@@ -1,11 +1,11 @@
 /* ==========================================================================
-   AI Quant Backtest Lab — Page 8/8: Unified Data Catalog & JSON Inspector
+   AI Quant Backtest Lab — Page 5/5: Unified Data Catalog & JSON Inspector
    ES Module integrated cleanly with shared shell.js & shell.css
    ========================================================================== */
 
-import { mountShell, updateShellTelemetry, escapeHtml } from './shell.js?v=6.2.2';
+import { mountShell, updateShellTelemetry, escapeHtml } from './shell.js?v=6.3.0';
 
-const DEFAULT_FILE = 'backtest_data.json';
+const DEFAULT_FILE = 'ctrader_backtest_history.json';
 const ARRAY_PAGE_SIZE = 60;
 const EXPAND_ALL_LINE_CAP = 3500;
 const MAX_AUTO_EXPAND_MATCHES = 80;

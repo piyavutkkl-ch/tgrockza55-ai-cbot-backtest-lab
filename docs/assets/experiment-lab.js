@@ -4,7 +4,7 @@
    Bottom-Right 2D-Resizable Strategy Analysis & Real-Tick Chart Drawer
    ============================================================================ */
 
-import { mountShell, loadShellTelemetryOnly, escapeHtml } from './shell.js?v=6.2.2';
+import { mountShell, loadShellTelemetryOnly, escapeHtml } from './shell.js?v=6.3.0';
 
 const state = {
   runs: [],

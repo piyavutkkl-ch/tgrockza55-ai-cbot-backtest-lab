@@ -24,7 +24,6 @@ PAGES = [
     "experiment-lab.html",
     "intelligence.html",
     "improvement-audit.html",
-    "archive-system.html",
     "database.html",
 ]
 
@@ -48,6 +47,9 @@ def main() -> int:
         ("docs/old-web removed", not (DOCS / "old-web").exists()),
         ("docs/data-center.html removed", not (DOCS / "data-center.html").exists()),
         ("docs/research-lab.html removed", not (DOCS / "research-lab.html").exists()),
+        ("docs/archive-system.html removed", not (DOCS / "archive-system.html").exists()),
+        ("docs/assets/pattern-library-tab.js removed", not (DOCS / "assets" / "pattern-library-tab.js").exists()),
+        ("docs/assets/lightweight-charts.standalone.production.js removed", not (DOCS / "assets" / "lightweight-charts.standalone.production.js").exists()),
         ("supabase/ directory removed", not (ROOT / "supabase").exists()),
     ]
     for label, ok in forbidden:
@@ -87,6 +89,9 @@ def main() -> int:
 
         if "research-lab.html" in txt.lower():
             dead_refs.append(f"{rel_fp} -> DELETED:research-lab.html")
+
+        if "archive-system.html" in txt.lower():
+            dead_refs.append(f"{rel_fp} -> DELETED:archive-system.html")
 
     print(f"[{'✅ PASS' if not dead_refs else '❌ FAIL'}] Asset/Data/Old-Web Link Integrity ({len(dead_refs)} issues)")
     if dead_refs:

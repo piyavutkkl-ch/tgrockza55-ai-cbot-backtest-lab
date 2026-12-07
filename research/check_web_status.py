@@ -8,7 +8,6 @@ html_pages = [
     'experiment-lab.html',
     'intelligence.html',
     'improvement-audit.html',
-    'archive-system.html',
     'database.html',
 ]
 

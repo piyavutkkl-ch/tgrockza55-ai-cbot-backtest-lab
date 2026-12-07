@@ -3,7 +3,7 @@ import {
   updateShellTelemetry,
   escapeHtml,
   formatRelativeTime,
-} from './shell.js?v=6.2.2';
+} from './shell.js?v=6.3.0';
 
 const DATA_PATHS = {
   ctraderHistory: 'data/ctrader_backtest_history.json',
@@ -1185,7 +1185,7 @@ async function loadAllData() {
 
   const snapIso = data.ctraderHistory?.generated_utc || data.colabBacktest?.generated_utc || data.summary?.meta?.generated_utc;
   if (dom.syncNote) {
-    dom.syncNote.textContent = snapIso ? `Data snapshot: ${formatRelativeTime(snapIso)} (${snapIso.slice(0, 16).replace('T', ' ')} UTC)` : 'Data snapshot: Active';
+    dom.syncNote.textContent = snapIso ? `Data snapshot: ${formatRelativeTime(snapIso).short} (${snapIso.slice(0, 16).replace('T', ' ')} UTC)` : 'Data snapshot: Active';
   }
 
   updateShellTelemetry({
