@@ -1,466 +1,782 @@
-/* ==========================================================================
-   Antigravity Quant · Page 5: Intelligence Dashboard Controller
-   ES Module integrated with shared 8-page shell.js (mountShell/telemetry)
-   Pure CSS Grid + Pure Inline SVG — Zero external chart libraries
-   ========================================================================== */
-
 import {
   mountShell,
   updateShellTelemetry,
   escapeHtml,
-} from './shell.js';
+  formatRelativeTime,
+} from './shell.js?v=6.2.1';
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const DATA_URLS = {
+const DATA_PATHS = {
+  ctraderHistory: 'data/ctrader_backtest_history.json',
+  colabBacktest: 'data/xau_7y_colab_backtest.json',
+  colabAudit: 'data/xau_7y_colab_audit.json',
+  calibratedCosts: 'data/calibrated_costs.json',
   summary: 'data/intelligence_summary.json',
-  live: 'data/live_status.json',
-  watchdog: 'data/watchdog_status.json',
-  alerts: 'data/web_alerts.json',
-  overview: 'data/overview_summary.json',
   regimeMatrix: 'data/regime_strategy_matrix.json',
+  watchdog: 'data/watchdog_status.json',
+  webAlerts: 'data/web_alerts.json',
+  liveStatus: 'data/live_status.json',
+  overviewSummary: 'data/overview_summary.json',
+};
+
+const ZONE7_META = [
+  { key: 'ASIA', label: 'ASIA', hours: '00:00–07:00 UTC', isTrans: false },
+  { key: 'ASIA_TO_LONDON', label: 'ASIA→LDN', hours: '07:00–08:00 UTC', isTrans: true },
+  { key: 'LONDON', label: 'LONDON', hours: '08:00–12:30 UTC', isTrans: false },
+  { key: 'LONDON_TO_NY', label: 'LDN→NY', hours: '12:30–14:00 UTC', isTrans: true },
+  { key: 'NY', label: 'NY', hours: '14:00–20:30 UTC', isTrans: false },
+  { key: 'NY_TO_CLOSE', label: 'NY→CLOSE', hours: '20:30–22:00 UTC', isTrans: true },
+  { key: 'OVERNIGHT', label: 'OVERNIGHT', hours: '22:00–00:00 UTC', isTrans: false },
+];
+
+const WEEKDAY_KEYS = [null, 'MONDAY', 'TUESDAY', 'WEDNESDAY', 'THURSDAY', 'FRIDAY', null];
+
+const INFO_GLOSSARY = {
+  matrix: {
+    title: 'XAUUSD Experiment Comparison Matrix — เกณฑ์เทียบผล',
+    html: `
+      <p>ตารางนี้ออกแบบมาสำหรับ <strong>XAUUSD เท่านั้น</strong> เพื่อเทียบผลทดสอบจริงจาก <strong>cTrader Experiments</strong> กับ <strong>Colab 7Y Empirical Baseline</strong> (ข้อมูล Tick จริง 2019–2026):</p>
+      <ul>
+        <li><strong>cTrader Experiments:</strong> ดึงตัวเลขจริงจาก Report และไฟล์ <code>events.json</code> ทุก Run ที่ Sync ขึ้นเว็บ</li>
+        <li><strong>Colab 7Y Baseline &amp; Stress-Test:</strong> รันบน 2,440,629 แท่ง M1 พร้อมต้นทุน Pepperstone จริง ($0.08/0.01 lot + Adverse Slippage $0.1578/oz + ทดสอบ P95 $0.61/oz)</li>
+        <li><strong>A vs B Comparator:</strong> เลือก Run สองตัวหรือเทียบ cTrader Run กับ Colab 7Y Baseline ได้ทันทีด้านล่างตาราง</li>
+      </ul>`,
+  },
+  heatmap: {
+    title: 'Day & Session Intelligence Heatmap — ความคาดหวัง & Overlap Check',
+    html: `
+      <p>เปรียบเทียบ <strong>XAUUSD 3Y Market Baseline (774 วัน)</strong> กับจังหวะเข้าเทรดจริงรายวัน × รายช่วงเวลาของแต่ละ <strong>Experiment Run</strong>:</p>
+      <ul>
+        <li><strong>Asia (00:00–08:00 UTC):</strong> 07:00–15:00 น. เวลาไทย</li>
+        <li><strong>London (08:00–16:00 UTC):</strong> 15:00–23:00 น. เวลาไทย</li>
+        <li><strong>New York (16:00–00:00 UTC):</strong> 23:00–07:00 น. เวลาไทย</li>
+        <li><strong>Overlap Warning:</strong> ระบบตรวจจับอัตโนมัติว่า Experiment เข้าเทรดในช่วงที่ Baseline ระบุเป็น <em>No-Trade Zone</em> หรือชั่วโมงที่ Spread สูงผิดปกติ (เช่น Rollover 21:00 UTC เฉลี่ย $0.1776)</li>
+      </ul>`,
+  },
+  v61: {
+    title: 'V6.1 XAUUSD 7-Zone Matrix & Blowup Forensics',
+    html: `
+      <p>วิเคราะห์ XAUUSD แยกละเอียดเป็น <strong>7 โซนเวลา UTC (รวมช่วงรอยต่อ Session)</strong>:</p>
+      <ul>
+        <li><strong>Experiment 7-Zone Breakdown:</strong> แปลง Timestamp เปิดออเดอร์จริงจาก <code>events.json</code> ลง 7 โซน เพื่อเทียบกับคำแนะนำ Out-of-Sample ว่า Run นี้เข้าโซนไหนแล้วชนะหรือแพ้</li>
+        <li><strong>Zero-SL Blowup Forensics:</strong> บันทึกเหตุการณ์ขาดทุนรุนแรงเมื่อไม่มี SL เพื่อดูว่าสภาพตลาดแบบใดที่ทำให้พอร์ตแตก</li>
+        <li><strong>Regime Memory (No Ban):</strong> เก็บสถิติบริบทที่ชนะและแพ้ของทุกกลยุทธ์โดยไม่ลบทิ้ง</li>
+      </ul>`,
+  },
 };
 
 const state = {
+  ctraderRuns: [],
+  colabBacktest: null,
+  colabAudit: null,
+  calibratedCosts: null,
   summary: null,
-  liveStatus: null,
-  watchdog: null,
-  alerts: null,
-  overview: null,
   regimeMatrix: null,
-  matrixMode: 'champion',
-  sortKey: null,
+  eventsCache: new Map(),
+  matrixMode: 'ctrader_experiments',
+  sortKey: 'net_pnl_usd',
   sortDir: 'desc',
-  selectedSymbol: 'XAUUSD',
+  selectedRunId: '',
+  compareA: '',
+  compareB: '',
   heatmapView: 'xauusd_3y',
-  activeCellKey: null,
-  showLevels: true,
-  v5Symbol: 'XAUUSD',
+  selectedCellKey: 'ASIA_WEDNESDAY',
   v5Tab: 'matrix',
-  v5OnlyPassed: false,
-  refreshTimer: null,
+  v5ZoneFilter: 'ALL',
 };
 
-const $ = (id) => document.getElementById(id);
+const dom = {};
 
-function svgEl(tag, attrs = {}) {
-  const el = document.createElementNS(SVG_NS, tag);
-  for (const [k, v] of Object.entries(attrs)) {
-    if (v !== undefined && v !== null) {
-      el.setAttribute(k, String(v));
-    }
+function cacheDom() {
+  const ids = [
+    'syncNote', 'btnRefreshData', 'intelTickers', 'offlineBanner', 'offlineBannerText',
+    'matrixSubtitle', 'matrixModeTabs', 'powerBanner', 'matrixBody', 'matrixFootnote',
+    'compareSelectA', 'compareSelectB', 'compareResultCards',
+    'heatmapSubtitle', 'heatmapViewPills', 'heatmapRunWrap', 'heatmapRunSelect',
+    'heatmapOverlapBanner', 'heatmapGrid', 'inspBadge', 'inspTitle', 'inspReason', 'inspStats',
+    'v5SitSubtitle', 'v5SubTabs', 'v5SummaryBar', 'exp7ZoneStrip', 'v5SituationalBody',
+    'infoModal', 'infoModalTitle', 'infoModalBody', 'btnCloseInfo',
+  ];
+  for (const id of ids) {
+    dom[id] = document.getElementById(id);
   }
-  return el;
-}
-
-function isLightTheme() {
-  return document.documentElement.getAttribute('data-theme') === 'light';
-}
-
-function fmtNum(val, decimals = 2) {
-  if (val === null || val === undefined || Number.isNaN(Number(val))) return '–';
-  return Number(val).toLocaleString('en-US', {
-    minimumFractionDigits: decimals,
-    maximumFractionDigits: decimals,
-  });
-}
-
-function fmtSignedUsd(val) {
-  if (val === null || val === undefined || Number.isNaN(Number(val))) return '–';
-  const n = Number(val);
-  const arrow = n > 0 ? '▲' : n < 0 ? '▼' : '';
-  const sign = n > 0 ? '+' : n < 0 ? '-' : '';
-  return `${arrow ? arrow + ' ' : ''}${sign}$${Math.abs(n).toFixed(2)}`;
-}
-
-function formatUtcShort(isoStr) {
-  if (!isoStr) return '–';
-  const d = new Date(isoStr);
-  if (Number.isNaN(d.getTime())) return String(isoStr);
-  return d.toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 }
 
 async function fetchJson(url) {
-  const sep = url.includes('?') ? '&' : '?';
-  const res = await fetch(`${url}${sep}t=${Date.now()}`, { cache: 'no-store' });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} loading ${url}`);
-  }
+  const res = await fetch(`${url}?t=${Date.now()}`, { cache: 'no-store' });
+  if (!res.ok) throw new Error(`${url} HTTP ${res.status}`);
   return res.json();
 }
 
-/* ========================================================================
-   Compact Live Market Ticker Strip (Inline SVG Sparklines)
-   ======================================================================== */
+function fmtUsd(val, showSign = true) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return '—';
+  const sign = showSign ? (n > 0 ? '+' : n < 0 ? '-' : '') : (n < 0 ? '-' : '');
+  return `${sign}$${Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+}
 
-function buildSparklineSvg(points, isUp) {
-  const w = 52;
-  const h = 22;
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${w} ${h}`,
-    class: 'spark-svg',
-    'aria-hidden': 'true',
-  });
-  if (!points || points.length < 2) return svg;
+function fmtNum(val, digits = 2) {
+  const n = Number(val);
+  return Number.isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits }) : '—';
+}
 
-  const min = Math.min(...points);
-  const max = Math.max(...points);
-  const span = max - min || 1;
-  const coords = points.map((v, i) => {
-    const x = (i / (points.length - 1)) * (w - 4) + 2;
-    const y = h - 3 - ((v - min) / span) * (h - 6);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  });
+function fmtInt(val) {
+  const n = Number(val);
+  return Number.isFinite(n) ? Math.round(n).toLocaleString('en-US') : '—';
+}
 
-  const light = isLightTheme();
-  const color = isUp
-    ? (light ? '#15803d' : '#22c55e')
-    : (light ? '#dc2626' : '#ef4444');
+function classifyHeatmapSession(dateUtc) {
+  const h = dateUtc.getUTCHours();
+  if (h < 8) return 'ASIA';
+  if (h < 16) return 'LONDON';
+  return 'NY';
+}
 
-  svg.appendChild(
-    svgEl('polyline', {
-      fill: 'none',
-      stroke: color,
-      'stroke-width': '1.6',
-      'stroke-linecap': 'round',
-      'stroke-linejoin': 'round',
-      points: coords.join(' '),
-    })
-  );
-  return svg;
+function classifyZone7(dateUtc) {
+  const hm = dateUtc.getUTCHours() * 60 + dateUtc.getUTCMinutes();
+  if (hm < 7 * 60) return 'ASIA';
+  if (hm < 8 * 60) return 'ASIA_TO_LONDON';
+  if (hm < 12 * 60 + 30) return 'LONDON';
+  if (hm < 14 * 60) return 'LONDON_TO_NY';
+  if (hm < 20 * 60 + 30) return 'NY';
+  if (hm < 22 * 60) return 'NY_TO_CLOSE';
+  return 'OVERNIGHT';
+}
+
+function parseRunEvents(rawEvents, initialBalance = 1000) {
+  if (!Array.isArray(rawEvents)) return [];
+  const openMap = new Map();
+  let lastBalance = Number.isFinite(Number(initialBalance)) ? Number(initialBalance) : 1000;
+  const trades = [];
+
+  for (const ev of rawEvents) {
+    if (!ev || typeof ev !== 'object') continue;
+    const pid = ev.positionId;
+    if (ev.event === 'Create Position') {
+      openMap.set(pid, ev);
+      if (Number.isFinite(Number(ev.equity)) && trades.length === 0) {
+        lastBalance = Number(ev.equity);
+      }
+      continue;
+    }
+
+    const isClose = ev.closePrice != null || (ev.event && ev.event !== 'Create Position');
+    if (!isClose) continue;
+
+    const openEv = openMap.get(pid);
+    const openMs = Number(openEv?.time ?? ev.time ?? 0);
+    const closeMs = Number(ev.time ?? openMs);
+    const qty = Number(ev.quantity ?? openEv?.quantity ?? 0.01) || 0.01;
+    const estComm = 2 * Math.ceil(3.5 * qty * 100) / 100;
+    const gross = Number(ev.grossProfit ?? 0);
+    let netPnl = gross - estComm;
+
+    if (Number.isFinite(Number(ev.balance))) {
+      const bal = Number(ev.balance);
+      netPnl = Number((bal - lastBalance).toFixed(4));
+      lastBalance = bal;
+    }
+
+    const dtOpen = new Date(openMs);
+    const wdKey = WEEKDAY_KEYS[dtOpen.getUTCDay()] || null;
+    const hmSession = classifyHeatmapSession(dtOpen);
+    const zone7 = classifyZone7(dtOpen);
+
+    trades.push({
+      positionId: pid,
+      side: ev.type || openEv?.type || '—',
+      openMs,
+      closeMs,
+      openHourUtc: dtOpen.getUTCHours(),
+      weekdayKey: wdKey,
+      hmSession,
+      cellKey: wdKey ? `${hmSession}_${wdKey}` : null,
+      zone7,
+      pips: Number(ev.pips ?? 0),
+      grossProfit: gross,
+      netPnl,
+      win: netPnl > 0,
+      exitReason: ev.event || 'Close',
+    });
+  }
+  return trades;
+}
+
+async function ensureRunTrades(run) {
+  if (!run || !run.run_id) return [];
+  if (state.eventsCache.has(run.run_id)) {
+    return state.eventsCache.get(run.run_id);
+  }
+  const relPath = run.files?.events_json;
+  if (!relPath) {
+    state.eventsCache.set(run.run_id, []);
+    return [];
+  }
+  try {
+    const raw = await fetchJson(relPath);
+    const parsed = parseRunEvents(raw, run.metrics?.initial_balance_usd ?? 1000);
+    state.eventsCache.set(run.run_id, parsed);
+    return parsed;
+  } catch (err) {
+    console.warn(`Unable to load events for ${run.run_id}:`, err);
+    state.eventsCache.set(run.run_id, []);
+    return [];
+  }
+}
+
+function getSelectedRun() {
+  return state.ctraderRuns.find((r) => r.run_id === state.selectedRunId) || state.ctraderRuns[0] || null;
 }
 
 function renderTickers() {
-  const container = $('intelTickers');
-  if (!container) return;
-  const tickers = state.summary?.ticker_strip || [];
-  container.innerHTML = '';
+  if (!dom.intelTickers) return;
+  const runs = state.ctraderRuns;
+  const lineage = state.colabBacktest?.data_lineage || {};
+  const costXau = state.calibratedCosts?.symbols?.XAUUSD || {};
+  const activeRun = getSelectedRun();
 
-  for (const t of tickers) {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'ticker-chip';
-    chip.title = `${t.symbol} · VWAP $${fmtNum(t.vwap)} · Spread ${t.spread} · Regime: ${t.regime} (คลิกเพื่อดู Heatmap)`;
+  const totalBars = Number(lineage.cleaned_bars || 2440629);
+  const firstYr = String(lineage.first_bar_utc || '2019').slice(0, 4);
+  const lastYr = String(lineage.last_bar_utc || '2026').slice(0, 4);
 
-    const delta = Number(t.delta_vs_vwap_pct || 0);
-    const isUp = delta >= 0;
-    const arrow = isUp ? '▲' : '▼';
-    const sign = isUp ? '+' : '';
+  const totalNetRuns = runs.reduce((acc, r) => acc + Number(r.metrics?.net_pnl_usd || 0), 0);
+  const winRuns = runs.filter((r) => Number(r.metrics?.net_pnl_usd || 0) > 0).length;
 
-    const left = document.createElement('div');
-    left.className = 'ticker-chip-left';
+  const comm001 = costXau.commission_per_001_lot_usd ?? 0.08;
+  const advSlip = costXau.adverse_slippage?.combined_mean_rt_usd ?? 0.1578;
+  const p95Slip = costXau.round_trip_slippage?.p95 ?? 0.61;
+  const obsTrades = costXau.empirical_commission?.observed_trades ?? 325;
 
-    const badge = document.createElement('span');
-    badge.className = `ticker-badge tone-${t.tone || 'sky'}`;
-    badge.textContent = t.badge || t.symbol.slice(0, 2);
+  const cards = [
+    {
+      badge: 'AU',
+      tone: 'tone-gold',
+      title: 'XAUUSD 7Y Cloud Lake',
+      main: `${(totalBars / 1e6).toFixed(2)}M M1`,
+      delta: `${firstYr}–${lastYr}`,
+      deltaClass: 'up',
+      sub: `Preserve High-Spread: ${fmtInt(lineage.extreme_spread_events_preserved || 15923)} events`,
+    },
+    {
+      badge: 'EXP',
+      tone: 'tone-sky',
+      title: 'cTrader Experiments',
+      main: `${runs.length} Run${runs.length === 1 ? '' : 's'}`,
+      delta: fmtUsd(totalNetRuns),
+      deltaClass: totalNetRuns >= 0 ? 'up' : 'down',
+      sub: runs.length ? `กำไร ${winRuns}/${runs.length} Run · ล่าสุด ${activeRun?.strategy_code || '—'}` : 'ยังไม่มี Run ที่ Sync',
+    },
+    {
+      badge: 'COST',
+      tone: 'tone-amber',
+      title: 'V6.1 Empirical Cost',
+      main: `$${fmtNum(comm001, 2)} / 0.01`,
+      delta: `Slip $${fmtNum(advSlip, 3)}`,
+      deltaClass: 'up',
+      sub: `บิลจริง ${obsTrades} ไม้ · P95 Stress +$${fmtNum(p95Slip, 2)}/oz`,
+    },
+    {
+      badge: 'FOCUS',
+      tone: 'tone-gold',
+      title: 'Active Asset Scope',
+      main: 'XAUUSD ONLY',
+      delta: '3-Way + OOS',
+      deltaClass: 'up',
+      sub: 'ตัด Crypto / L2 DOM ออกแล้ว · โฟกัส Experiment & 7-Zone',
+    },
+  ];
 
-    const info = document.createElement('div');
-    info.className = 'ticker-info';
-    info.innerHTML = `
-      <span class="ticker-sym">${escapeHtml(t.symbol)}</span>
-      <div class="ticker-price-row mono">
-        <span class="ticker-price">$${fmtNum(t.price)}</span>
-        <span class="ticker-delta ${isUp ? 'up' : 'down'}">${arrow} ${sign}${delta.toFixed(2)}%</span>
-      </div>
-    `;
+  dom.intelTickers.innerHTML = cards
+    .map(
+      (c) => `
+      <div class="ticker-chip">
+        <div class="ticker-chip-left">
+          <div class="ticker-badge ${c.tone}">${escapeHtml(c.badge)}</div>
+          <div class="ticker-info">
+            <div class="ticker-sym">${escapeHtml(c.title)}</div>
+            <div class="ticker-price-row">
+              <span class="ticker-price mono">${escapeHtml(c.main)}</span>
+              <span class="ticker-delta ${c.deltaClass} mono">${escapeHtml(c.delta)}</span>
+            </div>
+            <div class="intel-ticker-sub">${escapeHtml(c.sub)}</div>
+          </div>
+        </div>
+      </div>`
+    )
+    .join('');
+}
 
-    left.appendChild(badge);
-    left.appendChild(info);
-    chip.appendChild(left);
-    chip.appendChild(buildSparklineSvg(t.sparkline, isUp));
-
-    chip.addEventListener('click', () => {
-      focusSymbolInHeatmap(t.symbol);
+function buildColabRows() {
+  const strats = state.colabBacktest?.strategies || {};
+  const rows = [];
+  for (const [key, item] of Object.entries(strats)) {
+    const oos = item.split_metrics?.LOCKED_OOS_VAULT_2026_PLUS || {};
+    const p95 = item.cost_stress?.STRESS_P95 || {};
+    rows.push({
+      rowId: `COLAB::${key}`,
+      sourceType: 'colab',
+      runId: null,
+      name: item.strategy_name || key,
+      subLabel: `Colab 7Y Baseline · 0.01 lot ($${fmtNum(item.commission_round_trip_usd ?? 0.08)} comm)`,
+      statusLabel: Number(item.net_pnl_usd) > 0 ? 'PASSED' : 'STRESS FAIL',
+      statusClass: Number(item.net_pnl_usd) > 0 ? 'is-promoted' : 'is-defended',
+      windowMain: '2020–2026 (7Y)',
+      windowSub: `OOS 2026+: ${fmtUsd(oos.net_pnl_usd)} | P95: ${fmtUsd(p95.net_pnl_usd)}`,
+      win_rate_pct: Number(item.win_rate_pct ?? 0),
+      profit_factor: Number(item.profit_factor ?? 0),
+      net_pnl_usd: Number(item.net_pnl_usd ?? 0),
+      max_dd_usd: Math.abs(Number(item.max_drawdown_usd ?? 0)),
+      expectancy_usd: Number(item.expectancy_usd ?? 0),
+      trades: Number(item.total_trades ?? 0),
+      tradesSub: `OOS ${fmtInt(oos.total_trades || 0)} ไม้`,
     });
-    container.appendChild(chip);
   }
+  return rows;
 }
 
-/* ========================================================================
-   Section 1: Performance Matrix (Inline Progress Bars in WR & PF)
-   ======================================================================== */
-
-function statusClassName(status) {
-  const s = String(status || '').toUpperCase();
-  if (s === 'LIVE' || s === 'PROMOTED' || s === 'VALIDATED') return 'is-live';
-  if (s === 'DEFENDED') return 'is-defended';
-  if (s.includes('DATA') || s.includes('RECORD')) return 'is-data';
-  return '';
+function buildCtraderRows() {
+  return state.ctraderRuns.map((run) => {
+    const m = run.metrics || {};
+    const net = Number(m.net_pnl_usd ?? 0);
+    const start = String(run.period_start_utc || '').slice(0, 10);
+    const end = String(run.period_end_utc || '').slice(0, 10);
+    const wr = Number(m.win_rate_pct ?? 0);
+    const pf = Number(m.profit_factor ?? 0);
+    const trades = Number(m.total_trades ?? 0);
+    const exp = trades > 0 ? net / trades : 0;
+    const isProfitable = net > 0 && pf >= 1;
+    return {
+      rowId: `CTRADER::${run.run_id}`,
+      sourceType: 'ctrader',
+      runId: run.run_id,
+      name: run.strategy_code || run.bot_name || run.run_id,
+      subLabel: `${run.symbol} · ${String(run.timeframe || 'm1').toUpperCase()} · ${run.analysis?.summary_short || run.notes || 'cTrader Tick Replay'}`,
+      statusLabel: isProfitable ? 'PROFITABLE' : 'NEGATIVE',
+      statusClass: isProfitable ? 'is-promoted' : 'is-defended',
+      windowMain: `${start} → ${end}`,
+      windowSub: `Init $${fmtNum(m.initial_balance_usd ?? 1000, 0)} → End $${fmtNum(m.final_balance_usd ?? 1000, 2)}`,
+      win_rate_pct: wr,
+      profit_factor: pf,
+      net_pnl_usd: net,
+      max_dd_usd: Math.abs(Number(m.max_drawdown_usd ?? 0)),
+      expectancy_usd: exp,
+      trades,
+      tradesSub: `${fmtInt(m.wins ?? 0)}W / ${fmtInt(m.losses ?? 0)}L`,
+    };
+  });
 }
 
-function barTierClass(kind, value) {
-  if (kind === 'wr') {
-    if (value >= 55) return 'is-good';
-    if (value >= 48) return 'is-mid';
-    if (value >= 35) return 'is-warn';
-    return 'is-bad';
-  }
-  // Profit Factor
-  if (value >= 2.0) return 'is-good';
-  if (value >= 1.25) return 'is-mid';
-  if (value >= 1.0) return 'is-warn';
-  return 'is-bad';
+function getAllComparatorItems() {
+  return [...buildCtraderRows(), ...buildColabRows()];
+}
+
+function renderInlineBar(pct, barClass, refLeftPct, displayText) {
+  const clamped = Math.max(0, Math.min(100, pct));
+  return `
+    <div class="inline-bar-cell">
+      <div class="inline-bar-val mono">${escapeHtml(displayText)}</div>
+      <div class="inline-track">
+        <div class="inline-fill ${barClass}" style="width:${clamped.toFixed(1)}%"></div>
+        <div class="inline-ref-tick" style="left:${refLeftPct}%"></div>
+      </div>
+    </div>`;
 }
 
 function renderMatrix() {
-  const tbody = $('matrixBody');
-  const subEl = $('matrixSubtitle');
-  const modeData = state.summary?.performance_matrix?.[state.matrixMode];
-  if (!tbody || !modeData) return;
+  if (!dom.matrixBody) return;
+  const rows = state.matrixMode === 'ctrader_experiments' ? buildCtraderRows() : buildColabRows();
 
-  if (subEl) {
-    subEl.textContent = modeData.subtitle || '';
+  if (dom.matrixSubtitle) {
+    dom.matrixSubtitle.textContent =
+      state.matrixMode === 'ctrader_experiments'
+        ? 'ผล Experiment จริงจาก cTrader (XAUUSD) — คลิกแถวเพื่อดู Heatmap & 7-Zone ของ Run นั้น'
+        : 'Colab 7Y Empirical Baseline & Stress-Test (2,440,629 แท่ง M1 · Commission $0.08 + Adverse Slippage $0.1578 / P95 $0.61)';
   }
 
-  // Statistical power callout strictly visible on live_forward mode
-  const banner = $('powerBanner');
-  if (banner) {
-    const sp = state.summary?.meta?.statistical_power;
-    const tg = state.summary?.meta?.truth_guard_metrics;
-    if (state.matrixMode === 'live_forward' && sp) {
-      banner.hidden = false;
-      banner.innerHTML = `
-        <div>
-          <span class="power-tag">${escapeHtml(sp.status || 'UNDERPOWERED')} · N=${escapeHtml(sp.sample_size_N)}/${escapeHtml(sp.target_preliminary_N)}</span>
-          <span style="margin-left:8px;">${escapeHtml(sp.description || '')}</span>
-        </div>
-        <div class="mono" style="font-weight:700;">
-          พอร์ตจริง #5258778: Equity $${fmtNum(tg?.current_balance)} (${fmtSignedUsd(tg?.net_pnl_usd)})
-        </div>
-      `;
+  if (dom.powerBanner) {
+    if (state.matrixMode === 'ctrader_experiments' && state.ctraderRuns.length < 2) {
+      dom.powerBanner.hidden = false;
+      dom.powerBanner.innerHTML = `<span class="power-tag">EXP</span> ขณะนี้มีผล cTrader Archive อยู่ <strong>${state.ctraderRuns.length} Run</strong> — เมื่อสั่ง Backtest ใหม่จาก cTrader แล้ว Sync ระบบจะเพิ่มแถวเปรียบเทียบให้อัตโนมัติ และเทียบกับ Colab 7Y Baseline ด้านล่างได้ทันที`;
+    } else if (state.matrixMode === 'colab_7y') {
+      dom.powerBanner.hidden = false;
+      dom.powerBanner.innerHTML = `<span class="power-tag">7Y VAULT</span> ผลรัน Colab ใช้ต้นทุนจริง Pepperstone 4 ชั้น + แบ่ง <strong>Train (2020–2023) / Val (2024–2025) / Locked OOS (2026+)</strong> เพื่อป้องกัน Overfitting`;
     } else {
-      banner.hidden = true;
+      dom.powerBanner.hidden = true;
     }
   }
 
-  let rows = [...(modeData.rows || [])];
-  if (state.sortKey) {
-    const k = state.sortKey;
-    const mult = state.sortDir === 'asc' ? 1 : -1;
-    rows.sort((a, b) => {
-      const va = a[k];
-      const vb = b[k];
-      if (typeof va === 'string' || typeof vb === 'string') {
-        return String(va || '').localeCompare(String(vb || '')) * mult;
-      }
-      return ((Number(va) || 0) - (Number(vb) || 0)) * mult;
-    });
-  }
-
-  // Update header sort indicators
-  document.querySelectorAll('.sort-btn').forEach((btn) => {
-    const ind = btn.querySelector('.sort-ind');
-    const isCur = btn.dataset.sort === state.sortKey;
-    btn.classList.toggle('is-sorted', isCur);
-    if (ind) {
-      ind.textContent = isCur ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
-    }
+  const key = state.sortKey;
+  const mult = state.sortDir === 'asc' ? 1 : -1;
+  rows.sort((a, b) => {
+    const va = a[key];
+    const vb = b[key];
+    if (typeof va === 'string') return va.localeCompare(vb) * mult;
+    return ((Number(va) || 0) - (Number(vb) || 0)) * mult;
   });
 
-  if (rows.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">ไม่พบข้อมูลในโหมดนี้</td></tr>';
+  document.querySelectorAll('#sectionMatrix .sort-btn').forEach((btn) => {
+    const k = btn.dataset.sort;
+    btn.classList.toggle('is-sorted', k === key);
+    const ind = btn.querySelector('.sort-ind');
+    if (ind) ind.textContent = k === key ? (state.sortDir === 'asc' ? '▲' : '▼') : '';
+  });
+
+  if (!rows.length) {
+    dom.matrixBody.innerHTML = `<tr><td colspan="8" class="empty-cell">ยังไม่มีข้อมูลในโหมดนี้</td></tr>`;
     return;
   }
 
-  tbody.innerHTML = '';
-  for (const r of rows) {
-    const tr = document.createElement('tr');
-    tr.className = 'matrix-row';
-    tr.tabIndex = 0;
-    if (r.symbol === state.selectedSymbol) {
-      tr.classList.add('is-selected');
-    }
-    tr.setAttribute('aria-label', `${r.display_name} (${r.symbol}) คลิกเพื่อดู Heatmap`);
+  dom.matrixBody.innerHTML = rows
+    .map((r) => {
+      const isSelected = r.runId && r.runId === state.selectedRunId;
+      const wrClass = r.win_rate_pct >= 50 ? 'is-good' : r.win_rate_pct >= 38 ? 'is-mid' : 'is-bad';
+      const pfClass = r.profit_factor >= 1.5 ? 'is-good' : r.profit_factor >= 1.0 ? 'is-mid' : 'is-bad';
+      const pfBarPct = (Math.min(r.profit_factor, 4) / 4) * 100;
+      const netCls = r.net_pnl_usd > 0 ? 'pos' : r.net_pnl_usd < 0 ? 'neg' : 'val-neutral';
+      const expCls = r.expectancy_usd > 0 ? 'pos' : r.expectancy_usd < 0 ? 'neg' : 'val-neutral';
 
-    const wr = Number(r.win_rate_pct || 0);
-    const wrWidth = Math.max(0, Math.min(100, wr));
-    const pf = Number(r.profit_factor || 0);
-    const pfWidth = Math.max(0, Math.min(100, (pf / 4.0) * 100));
-    const sharpe = r.sharpe !== null && r.sharpe !== undefined ? Number(r.sharpe) : null;
-    const ddUsd = Number(r.max_dd_usd || 0);
-    const expUsd = Number(r.expectancy_usd || 0);
-    const trades = Number(r.trades || 0);
-    const dailyWrNote =
-      r.daily_win_rate_pct !== null && r.daily_win_rate_pct !== undefined
-        ? `${Number(r.daily_win_rate_pct).toFixed(0)}% daily WR`
-        : (r.net_pnl_usd !== undefined ? `Net ${fmtSignedUsd(r.net_pnl_usd)}` : '');
-
-    tr.innerHTML = `
-      <td>
-        <div class="market-cell">
-          <span class="asset-badge tone-${escapeHtml(r.tone || 'sky')}">${escapeHtml(r.badge || r.symbol.slice(0, 2))}</span>
-          <div class="market-meta">
-            <div class="market-name-row">
-              <span class="market-name">${escapeHtml(r.display_name)}</span>
-              <span class="status-chip ${statusClassName(r.status)}">${escapeHtml(r.status || '–')}</span>
+      return `
+        <tr class="${isSelected ? 'is-selected' : ''}" data-row-id="${escapeHtml(r.rowId)}" data-run-id="${escapeHtml(r.runId || '')}">
+          <td>
+            <div class="market-cell">
+              <div class="asset-badge ${r.sourceType === 'ctrader' ? 'tone-gold' : 'tone-sky'}">${r.sourceType === 'ctrader' ? 'cT' : '7Y'}</div>
+              <div class="market-meta">
+                <div class="market-name-row">
+                  <span class="market-name">${escapeHtml(r.name)}</span>
+                  <span class="status-chip ${r.statusClass}">${escapeHtml(r.statusLabel)}</span>
+                </div>
+                <div class="strategy-sub">${escapeHtml(r.subLabel)}</div>
+              </div>
             </div>
-            <div class="strategy-sub" title="${escapeHtml(r.strategy_label)}">${escapeHtml(r.symbol)} · ${escapeHtml(r.strategy_type)}</div>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div class="tf-main">${escapeHtml(r.timeframe || 'M1')}</div>
-        <div class="tf-sub">${escapeHtml(r.session_filter || 'ALL')}</div>
-      </td>
-      <td>
-        <div class="inline-bar-cell">
-          <span class="inline-bar-val mono">${trades > 0 ? wr.toFixed(1) + '%' : '–'}</span>
-          <div class="inline-track" title="Win Rate ${wr.toFixed(1)}% (เส้นขีด 50%)">
-            <div class="inline-fill ${barTierClass('wr', wr)}" style="width:${trades > 0 ? wrWidth.toFixed(1) : 0}%"></div>
-            <span class="inline-ref-tick" style="left:50%" title="50% threshold"></span>
-          </div>
-        </div>
-      </td>
-      <td>
-        <div class="inline-bar-cell">
-          <span class="inline-bar-val mono">${trades > 0 ? pf.toFixed(2) : '–'}</span>
-          <div class="inline-track" title="Profit Factor ${pf.toFixed(2)} (เส้นขีด 1.0x จุดคุ้มทุน / เต็มแถบ ≥ 4.0)">
-            <div class="inline-fill ${barTierClass('pf', pf)}" style="width:${trades > 0 ? pfWidth.toFixed(1) : 0}%"></div>
-            <span class="inline-ref-tick" style="left:25%" title="1.0x breakeven"></span>
-          </div>
-        </div>
-      </td>
-      <td class="num-col mono ${sharpe !== null && sharpe >= 1 ? 'val-pos' : sharpe !== null && sharpe < 0 ? 'val-neg' : 'val-neutral'}">
-        ${sharpe !== null ? sharpe.toFixed(2) : '–'}
-      </td>
-      <td class="num-col mono val-neg">
-        ${trades > 0 ? `-$${ddUsd.toFixed(2)}` : '–'}
-      </td>
-      <td class="num-col mono ${expUsd > 0 ? 'val-pos' : expUsd < 0 ? 'val-neg' : 'val-neutral'}">
-        ${trades > 0 ? fmtSignedUsd(expUsd) : '–'}
-      </td>
-      <td class="num-col">
-        <div class="trades-cell">
-          <span class="mono" style="font-weight:700;">${trades.toLocaleString('en-US')}</span>
-          ${dailyWrNote ? `<span class="trades-daily">${escapeHtml(dailyWrNote)}</span>` : ''}
-        </div>
-      </td>
-    `;
+          </td>
+          <td>
+            <div class="tf-main mono">${escapeHtml(r.windowMain)}</div>
+            <div class="tf-sub">${escapeHtml(r.windowSub)}</div>
+          </td>
+          <td>${renderInlineBar(r.win_rate_pct, wrClass, 50, `${fmtNum(r.win_rate_pct, 2)}%`)}</td>
+          <td>${renderInlineBar(pfBarPct, pfClass, 25, fmtNum(r.profit_factor, 2))}</td>
+          <td class="num-col mono ${netCls}">${escapeHtml(fmtUsd(r.net_pnl_usd))}</td>
+          <td class="num-col mono neg">-${escapeHtml(fmtUsd(r.max_dd_usd, false))}</td>
+          <td class="num-col mono ${expCls}">${escapeHtml(fmtUsd(r.expectancy_usd))}</td>
+          <td class="num-col trades-cell">
+            <div class="mono">${fmtInt(r.trades)}</div>
+            <div class="trades-daily">${escapeHtml(r.tradesSub)}</div>
+          </td>
+        </tr>`;
+    })
+    .join('');
 
-    const selectRow = () => {
-      state.selectedSymbol = r.symbol;
-      renderMatrix();
-      focusSymbolInHeatmap(r.symbol);
-    };
-    tr.addEventListener('click', selectRow);
-    tr.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        selectRow();
-      }
-    });
-    tbody.appendChild(tr);
-  }
+  renderComparator();
 }
 
-function focusSymbolInHeatmap(sym) {
-  state.selectedSymbol = sym;
-  const views = state.summary?.day_session_heatmap?.views || {};
-  if (sym === 'XAUUSD') {
-    if (state.heatmapView !== 'XAUUSD' && state.heatmapView !== 'xauusd_3y') {
-      state.heatmapView = 'xauusd_3y';
+function populateSelectors() {
+  const allItems = getAllComparatorItems();
+  if (!state.compareA && allItems.length) {
+    state.compareA = allItems[0].rowId;
+  }
+  if (!state.compareB && allItems.length) {
+    const colabFirst = allItems.find((i) => i.sourceType === 'colab');
+    state.compareB = (colabFirst || allItems[Math.min(1, allItems.length - 1)]).rowId;
+  }
+
+  const optsHtml = allItems
+    .map((item) => {
+      const prefix = item.sourceType === 'ctrader' ? '[cTrader] ' : '[Colab 7Y] ';
+      return `<option value="${escapeHtml(item.rowId)}">${escapeHtml(prefix + item.name)} (${escapeHtml(fmtUsd(item.net_pnl_usd))})</option>`;
+    })
+    .join('');
+
+  if (dom.compareSelectA) {
+    dom.compareSelectA.innerHTML = optsHtml;
+    dom.compareSelectA.value = state.compareA;
+  }
+  if (dom.compareSelectB) {
+    dom.compareSelectB.innerHTML = optsHtml;
+    dom.compareSelectB.value = state.compareB;
+  }
+
+  if (dom.heatmapRunSelect) {
+    if (!state.ctraderRuns.length) {
+      dom.heatmapRunSelect.innerHTML = '<option value="">ไม่มี cTrader Run</option>';
+    } else {
+      dom.heatmapRunSelect.innerHTML = state.ctraderRuns
+        .map(
+          (r) =>
+            `<option value="${escapeHtml(r.run_id)}">${escapeHtml(r.strategy_code)} · ${escapeHtml(String(r.period_start_utc || '').slice(0, 10))} (${escapeHtml(fmtUsd(r.metrics?.net_pnl_usd))})</option>`
+        )
+        .join('');
+      dom.heatmapRunSelect.value = state.selectedRunId;
     }
-  } else if (views[sym]) {
-    state.heatmapView = sym;
-  }
-  state.activeCellKey = null;
-  syncHeatmapPills();
-  renderHeatmap();
-}
-
-/* ========================================================================
-   Section 2: Day & Session Intelligence Heatmap (Pure 2D CSS Grid)
-   ======================================================================== */
-
-function syncHeatmapPills() {
-  document.querySelectorAll('#heatmapViewPills .view-pill').forEach((btn) => {
-    btn.classList.toggle('active', btn.dataset.view === state.heatmapView);
-  });
-}
-
-function updateCellInspector(cell, sessionObj, weekdayObj, is3y) {
-  const badge = $('inspBadge');
-  const title = $('inspTitle');
-  const reason = $('inspReason');
-  const stats = $('inspStats');
-  if (!badge || !title || !reason || !stats || !cell) return;
-
-  badge.className = 'inspector-badge ' + (
-    cell.is_no_trade ? 'is-warn' : (cell.edge_tier === 'strong_edge' || cell.edge_tier === 'moderate_edge' ? 'is-good' : '')
-  );
-  badge.textContent = cell.tier_label || cell.edge_tier;
-
-  title.textContent = `${weekdayObj.key} (${weekdayObj.th}) · ${sessionObj.name} (${sessionObj.hours})`;
-  reason.textContent = cell.reason || '–';
-
-  if (is3y) {
-    stats.innerHTML = `
-      <span class="insp-kv">Exp: <b>${escapeHtml(cell.primary_value)}</b></span>
-      <span class="insp-kv">WR: <b>${Number(cell.win_rate_pct).toFixed(1)}%</b></span>
-      <span class="insp-kv">PF: <b>${Number(cell.profit_factor).toFixed(2)}</b></span>
-      <span class="insp-kv">Z: <b>${Number(cell.z_score) >= 0 ? '+' : ''}${Number(cell.z_score).toFixed(2)}</b></span>
-      <span class="insp-kv">n = <b>${escapeHtml(cell.sample_size)}</b> days</span>
-    `;
-  } else {
-    stats.innerHTML = `
-      <span class="insp-kv">|DOM Imb|: <b>${escapeHtml(cell.primary_value)}</b></span>
-      <span class="insp-kv">Avg Spread: <b>${Number(cell.avg_spread).toFixed(3)}</b></span>
-      <span class="insp-kv">Return: <b>${Number(cell.raw_value) >= 0 ? '+' : ''}${Number(cell.raw_value).toFixed(3)}%</b></span>
-      <span class="insp-kv">Bars: <b>${escapeHtml(cell.sample_size)}</b> M1</span>
-    `;
   }
 }
 
-function renderHeatmap() {
+function renderComparator() {
+  if (!dom.compareResultCards) return;
+  const allItems = getAllComparatorItems();
+  const itemA = allItems.find((x) => x.rowId === state.compareA) || allItems[0];
+  const itemB = allItems.find((x) => x.rowId === state.compareB) || allItems[Math.min(1, allItems.length - 1)];
+
+  if (!itemA || !itemB) {
+    dom.compareResultCards.innerHTML = '<div class="intel-cmp-empty">ยังไม่มีข้อมูลเพียงพอสำหรับเทียบ</div>';
+    return;
+  }
+
+  const diffWr = itemA.win_rate_pct - itemB.win_rate_pct;
+  const diffPf = itemA.profit_factor - itemB.profit_factor;
+  const diffExp = itemA.expectancy_usd - itemB.expectancy_usd;
+  const diffNet = itemA.net_pnl_usd - itemB.net_pnl_usd;
+  const diffDd = itemA.max_dd_usd - itemB.max_dd_usd;
+
+  const cards = [
+    {
+      label: 'Win Rate Δ (A - B)',
+      val: `${diffWr >= 0 ? '+' : ''}${fmtNum(diffWr, 2)}pp`,
+      cls: diffWr >= 0 ? 'pos' : 'neg',
+      sub: `A: ${fmtNum(itemA.win_rate_pct, 2)}% vs B: ${fmtNum(itemB.win_rate_pct, 2)}%`,
+    },
+    {
+      label: 'Profit Factor Δ',
+      val: `${diffPf >= 0 ? '+' : ''}${fmtNum(diffPf, 2)}`,
+      cls: diffPf >= 0 ? 'pos' : 'neg',
+      sub: `A: ${fmtNum(itemA.profit_factor, 2)} vs B: ${fmtNum(itemB.profit_factor, 2)}`,
+    },
+    {
+      label: 'Expectancy / Trade Δ',
+      val: fmtUsd(diffExp),
+      cls: diffExp >= 0 ? 'pos' : 'neg',
+      sub: `A: ${fmtUsd(itemA.expectancy_usd)} vs B: ${fmtUsd(itemB.expectancy_usd)}`,
+    },
+    {
+      label: 'Max Drawdown Diff',
+      val: fmtUsd(diffDd),
+      cls: diffDd <= 0 ? 'pos' : 'neg',
+      sub: `A: -$${fmtNum(itemA.max_dd_usd)} vs B: -$${fmtNum(itemB.max_dd_usd)}`,
+    },
+    {
+      label: 'Net PnL Diff (A - B)',
+      val: fmtUsd(diffNet),
+      cls: diffNet >= 0 ? 'pos' : 'neg',
+      sub: `A: ${fmtInt(itemA.trades)} ไม้ vs B: ${fmtInt(itemB.trades)} ไม้`,
+    },
+  ];
+
+  dom.compareResultCards.innerHTML = cards
+    .map(
+      (c) => `
+      <div class="intel-cmp-card">
+        <div class="intel-cmp-label">${escapeHtml(c.label)}</div>
+        <div class="intel-cmp-val mono ${c.cls}">${escapeHtml(c.val)}</div>
+        <div class="intel-cmp-sub">${escapeHtml(c.sub)}</div>
+      </div>`
+    )
+    .join('');
+}
+
+function buildExperimentHeatmapData(trades, baseCells) {
+  const hourlySpread = state.calibratedCosts?.symbols?.XAUUSD?.hourly_spread_profile || {};
+  const cells = {};
+  const overlapWarnings = [];
+
+  for (const t of trades) {
+    if (!t.cellKey) continue;
+    if (!cells[t.cellKey]) {
+      cells[t.cellKey] = {
+        trades: 0,
+        wins: 0,
+        losses: 0,
+        netPnl: 0,
+        grossWin: 0,
+        grossLoss: 0,
+        highSpreadTrades: 0,
+        tradesList: [],
+      };
+    }
+    const bucket = cells[t.cellKey];
+    bucket.trades += 1;
+    if (t.win) {
+      bucket.wins += 1;
+      bucket.grossWin += t.netPnl;
+    } else {
+      bucket.losses += 1;
+      bucket.grossLoss += Math.abs(t.netPnl);
+    }
+    bucket.netPnl += t.netPnl;
+    const hSpread = Number(hourlySpread[String(t.openHourUtc)] ?? 0);
+    if (hSpread >= 0.14 || t.zone7 === 'NY_TO_CLOSE' || t.zone7 === 'OVERNIGHT') {
+      bucket.highSpreadTrades += 1;
+    }
+    bucket.tradesList.push(t);
+  }
+
+  const normalized = {};
+  for (const [cellKey, b] of Object.entries(cells)) {
+    const wr = b.trades > 0 ? (b.wins / b.trades) * 100 : 0;
+    const pf = b.grossLoss > 0 ? b.grossWin / b.grossLoss : b.grossWin > 0 ? 9.99 : 0;
+    const exp = b.trades > 0 ? b.netPnl / b.trades : 0;
+    const baseCell = baseCells?.[cellKey] || {};
+    const baseIsNoTrade = Boolean(baseCell.is_no_trade);
+
+    let tier = 'low_edge';
+    let tierLabel = 'Low / Neutral';
+    if (b.netPnl > 0 && pf >= 1.5) {
+      tier = 'strong_edge';
+      tierLabel = 'Profitable Edge';
+    } else if (b.netPnl > 0) {
+      tier = 'moderate_edge';
+      tierLabel = 'Moderate Edge';
+    } else if (baseIsNoTrade || b.netPnl < 0) {
+      tier = 'no_trade_zone';
+      tierLabel = baseIsNoTrade ? 'Overlap No-Trade!' : 'Negative Cell';
+    }
+
+    if (baseIsNoTrade || b.highSpreadTrades > 0) {
+      overlapWarnings.push({
+        cellKey,
+        trades: b.trades,
+        netPnl: b.netPnl,
+        baseIsNoTrade,
+        highSpreadTrades: b.highSpreadTrades,
+      });
+    }
+
+    normalized[cellKey] = {
+      primary_value: fmtUsd(b.netPnl),
+      win_rate_pct: Number(wr.toFixed(1)),
+      profit_factor: Number(pf.toFixed(2)),
+      z_score: null,
+      sample_size: b.trades,
+      wins: b.wins,
+      losses: b.losses,
+      expectancy_usd: exp,
+      edge_tier: tier,
+      tier_label: tierLabel,
+      is_no_trade: tier === 'no_trade_zone',
+      base_tier_label: baseCell.tier_label || '—',
+      base_primary: baseCell.primary_value || '—',
+      high_spread_trades: b.highSpreadTrades,
+      reason: `เข้าเทรด ${b.trades} ไม้ (${b.wins}W/${b.losses}L) · Expectancy ${fmtUsd(exp)}/ไม้ · Market 3Y Baseline ช่องนี้: ${baseCell.tier_label || '—'} (${baseCell.primary_value || '—'})`,
+    };
+  }
+
+  return { normalized, overlapWarnings };
+}
+
+function updateCellInspector(cellKey, sess, wd, cell, isExpMode) {
+  if (!dom.inspTitle) return;
+  if (!cell || (!cell.sample_size && !cell.primary_value)) {
+    dom.inspBadge.className = 'inspector-badge';
+    dom.inspBadge.textContent = 'ไม่มีออเดอร์';
+    dom.inspTitle.textContent = `${sess.name} · วัน${wd.th} (${wd.short})`;
+    dom.inspReason.textContent = isExpMode
+      ? 'Experiment Run ที่เลือกไม่ได้เปิดออเดอร์ในช่วงเวลาและวันนี้'
+      : 'ไม่มีข้อมูล Baseline ในช่องนี้';
+    dom.inspStats.innerHTML = '';
+    return;
+  }
+
+  const badgeCls =
+    cell.edge_tier === 'strong_edge' || cell.edge_tier === 'moderate_edge'
+      ? 'is-good'
+      : cell.edge_tier === 'no_trade_zone'
+      ? 'is-bad'
+      : 'is-warn';
+
+  dom.inspBadge.className = `inspector-badge ${badgeCls}`;
+  dom.inspBadge.textContent = cell.tier_label || cell.edge_tier;
+  dom.inspTitle.textContent = `${sess.name} (${sess.hours}) · วัน${wd.th} — ${cell.primary_value}`;
+  dom.inspReason.textContent = cell.reason || '—';
+
+  const stats = isExpMode
+    ? [
+        ['Trades', `${fmtInt(cell.sample_size)} (${cell.wins}W/${cell.losses}L)`],
+        ['Win Rate', `${fmtNum(cell.win_rate_pct, 1)}%`],
+        ['Profit Factor', fmtNum(cell.profit_factor, 2)],
+        ['Expectancy', fmtUsd(cell.expectancy_usd)],
+        ['3Y Baseline', `${cell.base_tier_label} (${cell.base_primary})`],
+      ]
+    : [
+        ['Win Rate', `${fmtNum(cell.win_rate_pct, 1)}%`],
+        ['Profit Factor', fmtNum(cell.profit_factor, 2)],
+        ['Z-Score', cell.z_score != null ? `${cell.z_score >= 0 ? '+' : ''}${fmtNum(cell.z_score, 2)}` : '—'],
+        ['Days Sample', fmtInt(cell.sample_size)],
+      ];
+
+  dom.inspStats.innerHTML = stats
+    .map(([k, v]) => `<span class="insp-kv"><span>${escapeHtml(k)}:</span> <strong>${escapeHtml(String(v))}</strong></span>`)
+    .join('');
+}
+
+async function renderHeatmap() {
+  if (!dom.heatmapGrid) return;
   const hm = state.summary?.day_session_heatmap;
-  const grid = $('heatmapGrid');
-  const sub = $('heatmapSubtitle');
-  if (!hm || !grid) return;
-
-  const viewObj = hm.views?.[state.heatmapView] || hm.views?.[hm.default_view];
-  if (!viewObj) return;
-  const is3y = state.heatmapView === 'xauusd_3y';
-
-  if (sub) {
-    sub.textContent = viewObj.subtitle || '';
+  if (!hm) {
+    dom.heatmapGrid.innerHTML = '<div style="padding:16px;color:var(--text-muted);">ไม่พบข้อมูล Day & Session Heatmap</div>';
+    return;
   }
 
   const weekdays = hm.weekdays || [];
   const sessions = hm.sessions || [];
-  const cells = viewObj.cells || {};
+  const baseView = hm.views?.xauusd_3y || {};
+  const baseCells = baseView.cells || {};
+  const isExpMode = state.heatmapView === 'experiment_run';
 
-  if (!state.activeCellKey || !cells[state.activeCellKey]) {
-    let bestKey = `${sessions[0]?.key || 'ASIA'}_${weekdays[0]?.key || 'MONDAY'}`;
-    let bestScore = -9999;
-    for (const [k, c] of Object.entries(cells)) {
-      const sc = c.is_no_trade ? -100 : Number(c.z_score ?? c.avg_abs_imbalance ?? 0);
-      if (sc > bestScore) {
-        bestScore = sc;
-        bestKey = k;
+  if (dom.heatmapRunWrap) {
+    dom.heatmapRunWrap.hidden = !isExpMode;
+  }
+
+  let cellsToRender = baseCells;
+  let overlapWarnings = [];
+  const activeRun = getSelectedRun();
+
+  if (isExpMode) {
+    const trades = await ensureRunTrades(activeRun);
+    const expData = buildExperimentHeatmapData(trades, baseCells);
+    cellsToRender = expData.normalized;
+    overlapWarnings = expData.overlapWarnings;
+
+    if (dom.heatmapSubtitle && activeRun) {
+      dom.heatmapSubtitle.textContent = `แผนที่เข้าเทรดจริงของ ${activeRun.strategy_code} (${trades.length} ไม้, Net ${fmtUsd(activeRun.metrics?.net_pnl_usd)}) เทียบ No-Trade Zone`;
+    }
+    if (dom.heatmapOverlapBanner) {
+      dom.heatmapOverlapBanner.hidden = false;
+      const noTradeHits = overlapWarnings.filter((w) => w.baseIsNoTrade);
+      const highSpreadHits = overlapWarnings.reduce((s, w) => s + w.highSpreadTrades, 0);
+      if (noTradeHits.length || highSpreadHits > 0) {
+        const listStr = noTradeHits
+          .map((w) => `${w.cellKey} (${w.trades} ไม้, ${fmtUsd(w.netPnl)})`)
+          .join(', ');
+        dom.heatmapOverlapBanner.className = 'intel-overlap-banner is-alert';
+        dom.heatmapOverlapBanner.innerHTML = `⚠️ <strong>Overlap &amp; Spread Warning:</strong> ${
+          noTradeHits.length ? `พบเข้าเทรดตรงกับ <strong>No-Trade Zone</strong> ของ XAUUSD 3Y Baseline: ${escapeHtml(listStr)} ` : ''
+        }${highSpreadHits > 0 ? `· พบ ${highSpreadHits} ไม้เปิดในช่วง Rollover/High-Spread (NY_TO_CLOSE/OVERNIGHT หรือ Spread >= $0.14)` : ''}`;
+      } else {
+        dom.heatmapOverlapBanner.className = 'intel-overlap-banner is-clean';
+        dom.heatmapOverlapBanner.innerHTML = `✅ <strong>Clean Timing Check:</strong> ออเดอร์ทั้ง ${trades.length} ไม้ของ Run นี้อยู่นอกช่อง No-Trade Zone ของ XAUUSD 3Y Baseline และไม่ชนช่วง Rollover Spread สูง`;
       }
     }
-    state.activeCellKey = bestKey;
+  } else {
+    if (dom.heatmapSubtitle) {
+      dom.heatmapSubtitle.textContent = baseView.subtitle || 'XAUUSD Historical 3Y Baseline (774 วัน) — ความคาดหวังกำไรรายวัน × ช่วงเวลา';
+    }
+    if (dom.heatmapOverlapBanner) {
+      dom.heatmapOverlapBanner.hidden = true;
+    }
   }
 
-  grid.innerHTML = '';
-
+  dom.heatmapGrid.innerHTML = '';
   const corner = document.createElement('div');
   corner.className = 'hm-corner';
-  corner.innerHTML = `
-    <span>${escapeHtml(viewObj.metric_unit || 'Expectancy')}</span>
-    <span style="font-size:9.5px;opacity:0.75;">UTC / TH (UTC+7)</span>
-  `;
-  grid.appendChild(corner);
+  corner.innerHTML = `<span>${isExpMode ? 'EXPERIMENT<br/>NET PNL (UTC)' : '3Y EXPECTANCY<br/>(% / SESSION)'}</span><small>UTC / TH (+7)</small>`;
+  dom.heatmapGrid.appendChild(corner);
 
   for (const wd of weekdays) {
-    const colHead = document.createElement('div');
-    colHead.className = 'hm-col-head';
-    colHead.setAttribute('role', 'columnheader');
-    colHead.innerHTML = `
-      <span class="hm-col-en">${escapeHtml(wd.key)}</span>
-      <span class="hm-col-th">วัน${escapeHtml(wd.th)}</span>
-    `;
-    grid.appendChild(colHead);
+    const col = document.createElement('div');
+    col.className = 'hm-col-head';
+    col.setAttribute('role', 'columnheader');
+    col.innerHTML = `<span class="hm-col-en">${escapeHtml(wd.key)}</span><span class="hm-col-th">วัน${escapeHtml(wd.th)}</span>`;
+    dom.heatmapGrid.appendChild(col);
   }
+
+  let firstSelectedArgs = null;
 
   for (const sess of sessions) {
     const rHead = document.createElement('div');
@@ -469,813 +785,284 @@ function renderHeatmap() {
     rHead.innerHTML = `
       <span class="hm-row-title">${escapeHtml(sess.name)}</span>
       <span class="hm-row-hours">${escapeHtml(sess.hours)}</span>
-      <span class="hm-row-th">TH: ${escapeHtml(sess.th)}</span>
-    `;
-    grid.appendChild(rHead);
+      <span class="hm-row-th">TH: ${escapeHtml(sess.th)}</span>`;
+    dom.heatmapGrid.appendChild(rHead);
 
     for (const wd of weekdays) {
       const cellKey = `${sess.key}_${wd.key}`;
-      const cell = cells[cellKey] || {};
+      const cell = cellsToRender[cellKey];
+      const baseCell = baseCells[cellKey];
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.setAttribute('role', 'gridcell');
-      btn.className = `hm-cell tier-${cell.edge_tier || 'low_edge'}`;
-      if (state.activeCellKey === cellKey) {
-        btn.classList.add('is-active');
-        updateCellInspector(cell, sess, wd, is3y);
-      }
 
-      if (cell.is_no_trade) {
-        const shortStat = is3y
-          ? `${cell.primary_value} · PF ${Number(cell.profit_factor).toFixed(2)}`
-          : `${cell.secondary_metric || 'Filter Active'}`;
+      if (cell) {
+        const tier = cell.edge_tier || 'low_edge';
+        btn.className = `hm-cell tier-${tier}`;
+        btn.dataset.cellKey = cellKey;
+        const icon = cell.is_no_trade ? '<span class="hm-hazard-icon" aria-hidden="true">⚠</span>' : '';
+        const subText = isExpMode
+          ? `${cell.sample_size} ไม้ (${cell.wins}W/${cell.losses}L) · Base: ${baseCell?.is_no_trade ? '⚠ No-Trade' : baseCell?.primary_value || '—'}`
+          : `WR ${fmtNum(cell.win_rate_pct, 0)}% · Z ${cell.z_score >= 0 ? '+' : ''}${fmtNum(cell.z_score, 1)}`;
         btn.innerHTML = `
-          <span class="hm-hazard-icon" aria-hidden="true">◆</span>
-          <span class="hm-val">No-Trade Zone</span>
-          <span class="hm-sub">${escapeHtml(shortStat)}</span>
-        `;
+          ${icon}
+          <span class="hm-val mono">${escapeHtml(cell.primary_value)}</span>
+          <span class="hm-tier">${escapeHtml(cell.tier_label)}</span>
+          <span class="hm-sub">${escapeHtml(subText)}</span>`;
       } else {
-        const microStat = is3y
-          ? `WR ${Number(cell.win_rate_pct).toFixed(0)}% · Z ${Number(cell.z_score) >= 0 ? '+' : ''}${Number(cell.z_score).toFixed(1)}`
-          : `${cell.secondary_metric || ''} · ${cell.sample_size || 0}b`;
+        btn.className = 'hm-cell tier-empty';
+        const baseBadge = baseCell?.is_no_trade ? '3Y: ⚠ No-Trade' : `3Y: ${baseCell?.primary_value || '—'}`;
         btn.innerHTML = `
-          <span class="hm-val">${escapeHtml(cell.primary_value || '–')}</span>
-          <span class="hm-tier">${escapeHtml(cell.tier_label || '–')}</span>
-          <span class="hm-sub">${escapeHtml(microStat)}</span>
-        `;
+          <span class="hm-val mono" style="opacity:0.45">—</span>
+          <span class="hm-tier" style="opacity:0.6">0 Trades</span>
+          <span class="hm-sub">${escapeHtml(baseBadge)}</span>`;
       }
 
-      btn.setAttribute('aria-label', `${wd.key} ${sess.name}: ${cell.tier_label} (${cell.primary_value})`);
+      if (state.selectedCellKey === cellKey) {
+        btn.classList.add('is-selected');
+        firstSelectedArgs = [cellKey, sess, wd, cell, isExpMode];
+      }
 
       const activate = () => {
-        state.activeCellKey = cellKey;
-        grid.querySelectorAll('.hm-cell').forEach((el) => el.classList.remove('is-active'));
-        btn.classList.add('is-active');
-        updateCellInspector(cell, sess, wd, is3y);
+        state.selectedCellKey = cellKey;
+        dom.heatmapGrid.querySelectorAll('.hm-cell.is-selected').forEach((el) => el.classList.remove('is-selected'));
+        btn.classList.add('is-selected');
+        updateCellInspector(cellKey, sess, wd, cell, isExpMode);
       };
+
       btn.addEventListener('click', activate);
-      btn.addEventListener('mouseenter', activate);
-      btn.addEventListener('focus', activate);
-      grid.appendChild(btn);
-    }
-  }
-}
-
-/* ========================================================================
-   Section 3: Microstructure Pattern Cards (Pure Inline Vector SVG)
-   ======================================================================== */
-
-function buildMicrostructureSvg(card, ohlcEl) {
-  const W = 360;
-  const H = 158;
-  const padL = 8;
-  const padR = 54;
-  const padT = 16;
-  const padB = 18;
-  const plotW = W - padL - padR;
-  const plotH = H - padT - padB;
-
-  const diag = card.diagram || {};
-  const candles = diag.candles || [];
-  const svg = svgEl('svg', {
-    viewBox: `0 0 ${W} ${H}`,
-    class: `micro-svg${state.showLevels ? '' : ' hide-levels'}`,
-    role: 'img',
-    'aria-label': `แผนภาพแท่งเทียน ${card.title} ${card.subtitle}`,
-  });
-
-  if (candles.length === 0) return svg;
-
-  const light = isLightTheme();
-  const cBg = light ? '#eef2f7' : '#070b14';
-  const cGrid = light ? 'rgba(15, 23, 42, 0.08)' : 'rgba(148, 163, 184, 0.12)';
-  const cGreen = light ? '#15803d' : '#22c55e';
-  const cRed = light ? '#dc2626' : '#ef4444';
-  const cBear = light ? '#64748b' : '#7c8ba1';
-  const cPurple = light ? '#7e22ce' : '#a855f7';
-  const cSky = light ? '#0284c7' : '#38bdf8';
-  const cText = light ? '#334155' : '#cbd5e1';
-  const cPillBg = light ? '#0f172a' : '#162238';
-  const cPillBorder = '#334155';
-
-  const priceSamples = [];
-  for (const c of candles) {
-    priceSamples.push(Number(c.low), Number(c.high));
-  }
-  if (diag.zone_price) priceSamples.push(Number(diag.zone_price));
-  if (diag.entry_price) priceSamples.push(Number(diag.entry_price));
-  if (diag.sl_price) priceSamples.push(Number(diag.sl_price));
-  if (diag.tp_price) priceSamples.push(Number(diag.tp_price));
-  if (diag.ll_price) priceSamples.push(Number(diag.ll_price));
-
-  const rawMin = Math.min(...priceSamples);
-  const rawMax = Math.max(...priceSamples);
-  const padPrice = (rawMax - rawMin || 1) * 0.13;
-  const minP = rawMin - padPrice;
-  const maxP = rawMax + padPrice;
-  const spanP = maxP - minP || 1;
-
-  const yOf = (price) => padT + ((maxP - price) / spanP) * plotH;
-  const step = plotW / candles.length;
-  const xCenter = (idx) => padL + step * (idx + 0.5);
-
-  const makeHaloText = (attrs, text) => {
-    const el = svgEl('text', {
-      ...attrs,
-      stroke: cBg,
-      'stroke-width': '3',
-      'stroke-linejoin': 'round',
-      style: 'paint-order: stroke;',
-    });
-    el.textContent = text;
-    return el;
-  };
-
-  const fgAnnotations = svgEl('g');
-  const fgLevels = svgEl('g', { class: 'level-overlay' });
-
-  // 1. Subtle horizontal gridlines
-  for (let i = 0; i <= 3; i += 1) {
-    const gy = padT + (plotH * i) / 3;
-    svg.appendChild(
-      svgEl('line', {
-        x1: padL,
-        y1: gy.toFixed(1),
-        x2: W - padR + 2,
-        y2: gy.toFixed(1),
-        stroke: cGrid,
-        'stroke-width': '1',
-        'stroke-dasharray': '2,3',
-      })
-    );
-  }
-
-  // 2. Structure Zone / Trigger Line
-  if (diag.zone_price) {
-    const zy = yOf(diag.zone_price);
-    if (diag.zone_type === 'support') {
-      const bandH = Math.min(18, Math.max(8, H - padB - zy + 4));
-      svg.appendChild(
-        svgEl('rect', {
-          x: padL,
-          y: (zy - 4).toFixed(1),
-          width: plotW,
-          height: bandH.toFixed(1),
-          fill: light ? 'rgba(21,128,61,0.10)' : 'rgba(34,197,94,0.10)',
-          rx: '2',
-        })
-      );
-      svg.appendChild(
-        svgEl('line', {
-          x1: padL,
-          y1: zy.toFixed(1),
-          x2: padL + plotW,
-          y2: zy.toFixed(1),
-          stroke: cGreen,
-          'stroke-width': '1.2',
-          'stroke-dasharray': '4,3',
-          opacity: '0.85',
-        })
-      );
-      fgAnnotations.appendChild(
-        makeHaloText(
-          {
-            x: padL + plotW - 4,
-            y: Math.min(H - 5, zy + 11).toFixed(1),
-            'text-anchor': 'end',
-            fill: cGreen,
-            'font-size': '9',
-            'font-weight': '700',
-          },
-          'Support Zone'
-        )
-      );
-    } else if (diag.zone_type === 'resistance') {
-      const topY = Math.max(padT - 8, zy - 8);
-      svg.appendChild(
-        svgEl('rect', {
-          x: padL,
-          y: topY.toFixed(1),
-          width: plotW,
-          height: '14',
-          fill: light ? 'rgba(220,38,38,0.09)' : 'rgba(239,68,68,0.10)',
-          rx: '2',
-        })
-      );
-      svg.appendChild(
-        svgEl('line', {
-          x1: padL,
-          y1: zy.toFixed(1),
-          x2: padL + plotW,
-          y2: zy.toFixed(1),
-          stroke: cRed,
-          'stroke-width': '1.2',
-          'stroke-dasharray': '4,3',
-          opacity: '0.85',
-        })
-      );
-      fgAnnotations.appendChild(
-        makeHaloText(
-          {
-            x: padL + plotW - 4,
-            y: Math.max(11, zy - 4).toFixed(1),
-            'text-anchor': 'end',
-            fill: cRed,
-            'font-size': '9',
-            'font-weight': '700',
-          },
-          'Resistance Zone'
-        )
-      );
-    } else if (diag.zone_type === 'choch') {
-      const bosI = diag.bos_idx ?? 5;
-      const xStart = xCenter(Math.max(0, (diag.ll_idx ?? 3) - 1));
-      svg.appendChild(
-        svgEl('line', {
-          x1: xStart.toFixed(1),
-          y1: zy.toFixed(1),
-          x2: (padL + plotW).toFixed(1),
-          y2: zy.toFixed(1),
-          stroke: cPurple,
-          'stroke-width': '1.2',
-          'stroke-dasharray': '4,3',
-        })
-      );
-
-      if (candles[0] && diag.ll_idx !== undefined && candles[diag.ll_idx]) {
-        svg.appendChild(
-          svgEl('line', {
-            x1: xCenter(0).toFixed(1),
-            y1: yOf(candles[0].high).toFixed(1),
-            x2: xCenter(diag.ll_idx).toFixed(1),
-            y2: yOf(diag.ll_price ?? candles[diag.ll_idx].low).toFixed(1),
-            stroke: cText,
-            'stroke-width': '1',
-            'stroke-dasharray': '2,3',
-            opacity: '0.45',
-          })
-        );
-        fgAnnotations.appendChild(
-          makeHaloText(
-            {
-              x: xCenter(diag.ll_idx).toFixed(1),
-              y: Math.min(H - 4, yOf(diag.ll_price ?? candles[diag.ll_idx].low) + 11).toFixed(1),
-              'text-anchor': 'middle',
-              fill: cText,
-              'font-size': '8.5',
-              'font-weight': '700',
-            },
-            'Lower Low (LL)'
-          )
-        );
-      }
-
-      fgAnnotations.appendChild(
-        makeHaloText(
-          {
-            x: xCenter(bosI).toFixed(1),
-            y: Math.max(12, yOf(candles[bosI]?.high ?? diag.bos_price) - 5).toFixed(1),
-            'text-anchor': 'middle',
-            fill: cText,
-            'font-size': '8.5',
-            'font-weight': '700',
-          },
-          'BOS'
-        )
-      );
-
-      fgAnnotations.appendChild(
-        makeHaloText(
-          {
-            x: (padL + plotW - 4).toFixed(1),
-            y: Math.min(H - 5, zy + 10).toFixed(1),
-            'text-anchor': 'end',
-            fill: cPurple,
-            'font-size': '9.5',
-            'font-weight': '700',
-          },
-          'CHoCH Trigger'
-        )
-      );
+      btn.addEventListener('mouseenter', () => updateCellInspector(cellKey, sess, wd, cell, isExpMode));
+      dom.heatmapGrid.appendChild(btn);
     }
   }
 
-  // 3. VWAP trajectory where inside plot bounds
-  const vwapPts = candles
-    .map((c, idx) => {
-      if (c.vwap === undefined || c.vwap === null) return null;
-      if (c.vwap < minP || c.vwap > maxP) return null;
-      return `${xCenter(idx).toFixed(1)},${yOf(c.vwap).toFixed(1)}`;
-    })
-    .filter(Boolean);
-  if (vwapPts.length >= 3) {
-    svg.appendChild(
-      svgEl('polyline', {
-        fill: 'none',
-        stroke: cSky,
-        'stroke-width': '1',
-        'stroke-dasharray': '2,2',
-        opacity: '0.55',
-        points: vwapPts.join(' '),
-      })
-    );
-  }
-
-  // 4. Level Overlays (TP / SL)
-  const levelsG = svgEl('g', { class: 'level-overlay' });
-  if (diag.tp_price) {
-    const tpy = yOf(diag.tp_price);
-    levelsG.appendChild(
-      svgEl('line', {
-        x1: padL,
-        y1: tpy.toFixed(1),
-        x2: padL + plotW,
-        y2: tpy.toFixed(1),
-        stroke: cGreen,
-        'stroke-width': '1',
-        'stroke-dasharray': '2,3',
-        opacity: '0.7',
-      })
-    );
-    fgLevels.appendChild(
-      makeHaloText(
-        {
-          x: padL + 2,
-          y: Math.max(10, tpy - 3).toFixed(1),
-          fill: cGreen,
-          'font-size': '8.5',
-          'font-weight': '700',
-          class: 'mono',
-        },
-        `TP ${Number(diag.tp_price).toFixed(2)}`
-      )
-    );
-  }
-
-  if (diag.sl_price) {
-    const sly = yOf(diag.sl_price);
-    levelsG.appendChild(
-      svgEl('line', {
-        x1: padL,
-        y1: sly.toFixed(1),
-        x2: padL + plotW,
-        y2: sly.toFixed(1),
-        stroke: cRed,
-        'stroke-width': '1',
-        'stroke-dasharray': '2,3',
-        opacity: '0.75',
-      })
-    );
-    fgLevels.appendChild(
-      makeHaloText(
-        {
-          x: padL + 2,
-          y: Math.min(H - 3, sly + 9).toFixed(1),
-          fill: cRed,
-          'font-size': '8.5',
-          'font-weight': '700',
-          class: 'mono',
-        },
-        `SL ${Number(diag.sl_price).toFixed(2)}`
-      )
-    );
-  }
-  svg.appendChild(levelsG);
-
-  // 5. Real M1 Candlesticks
-  const bodyW = Math.max(4.5, Math.min(11, step * 0.56));
-  let entryIdx = candles.findIndex((c) => c.is_entry);
-  if (entryIdx < 0) entryIdx = Math.floor(candles.length / 2);
-
-  candles.forEach((c, idx) => {
-    const cx = xCenter(idx);
-    const isBull = Number(c.close) >= Number(c.open);
-    const col = isBull ? cGreen : (diag.zone_type === 'resistance' ? cRed : cBear);
-
-    const yHigh = yOf(Number(c.high));
-    const yLow = yOf(Number(c.low));
-    const yOpen = yOf(Number(c.open));
-    const yClose = yOf(Number(c.close));
-    const rectY = Math.min(yOpen, yClose);
-    const rectH = Math.max(2.2, Math.abs(yOpen - yClose));
-
-    svg.appendChild(
-      svgEl('line', {
-        x1: cx.toFixed(1),
-        y1: yHigh.toFixed(1),
-        x2: cx.toFixed(1),
-        y2: yLow.toFixed(1),
-        stroke: col,
-        'stroke-width': '1.25',
-      })
-    );
-
-    if (c.is_entry) {
-      svg.appendChild(
-        svgEl('rect', {
-          x: (cx - bodyW / 2 - 2.5).toFixed(1),
-          y: (rectY - 2.5).toFixed(1),
-          width: (bodyW + 5).toFixed(1),
-          height: (rectH + 5).toFixed(1),
-          fill: 'none',
-          stroke: cSky,
-          'stroke-width': '1.4',
-          rx: '2.5',
-        })
-      );
-    } else if (c.is_exit) {
-      svg.appendChild(
-        svgEl('circle', {
-          cx: cx.toFixed(1),
-          cy: (yClose - 5).toFixed(1),
-          r: '2.8',
-          fill: cGreen,
-          stroke: '#ffffff',
-          'stroke-width': '1',
-        })
-      );
-    }
-
-    svg.appendChild(
-      svgEl('rect', {
-        x: (cx - bodyW / 2).toFixed(1),
-        y: rectY.toFixed(1),
-        width: bodyW.toFixed(1),
-        height: rectH.toFixed(1),
-        fill: col,
-        rx: '1',
-        opacity: isBull ? '0.96' : '0.88',
-      })
-    );
-  });
-
-  svg.appendChild(fgAnnotations);
-  svg.appendChild(fgLevels);
-
-  // 6. Right-side Price Callout Pill
-  const calloutPrice = diag.callout_price ?? diag.entry_price ?? candles[entryIdx]?.close;
-  if (calloutPrice !== undefined && calloutPrice !== null) {
-    const cy = Math.max(12, Math.min(H - 12, yOf(Number(calloutPrice))));
-    const cxEntry = xCenter(entryIdx);
-
-    levelsG.appendChild(
-      svgEl('line', {
-        x1: cxEntry.toFixed(1),
-        y1: cy.toFixed(1),
-        x2: (W - padR + 4).toFixed(1),
-        y2: cy.toFixed(1),
-        stroke: cSky,
-        'stroke-width': '1',
-        'stroke-dasharray': '2,2',
-        opacity: '0.8',
-      })
-    );
-
-    const pillX = W - padR + 3;
-    const pillW = padR - 5;
-    const pillH = 18;
-    svg.appendChild(
-      svgEl('rect', {
-        x: pillX,
-        y: (cy - pillH / 2).toFixed(1),
-        width: pillW,
-        height: pillH,
-        rx: '4',
-        fill: cPillBg,
-        stroke: cPillBorder,
-        'stroke-width': '1',
-      })
-    );
-
-    const pillText = svgEl('text', {
-      x: (pillX + pillW / 2).toFixed(1),
-      y: (cy + 3.2).toFixed(1),
-      'text-anchor': 'middle',
-      fill: '#f8fafc',
-      'font-size': '9.5',
-      'font-weight': '700',
-      class: 'mono',
-    });
-    pillText.textContent = Number(calloutPrice).toFixed(2);
-    svg.appendChild(pillText);
-  }
-
-  // 7. Interactive hover/focus hitboxes
-  candles.forEach((c, idx) => {
-    const hit = svgEl('rect', {
-      x: (padL + idx * step).toFixed(1),
-      y: padT - 6,
-      width: step.toFixed(1),
-      height: plotH + 12,
-      class: 'candle-hit',
-      tabindex: '0',
-      'aria-label': `${c.time} Open ${c.open} High ${c.high} Low ${c.low} Close ${c.close}`,
-    });
-
-    const showCandleInfo = () => {
-      if (!ohlcEl) return;
-      const tag = c.is_entry ? 'ENTRY' : c.is_exit ? 'EXIT' : 'M1';
-      ohlcEl.innerHTML = `
-        <span class="mono"><b>${escapeHtml(tag)} ${escapeHtml(c.time)}</b></span>
-        <span class="mono">O:${Number(c.open).toFixed(2)} H:${Number(c.high).toFixed(2)} L:${Number(c.low).toFixed(2)} C:<b>${Number(c.close).toFixed(2)}</b></span>
-      `;
-    };
-    hit.addEventListener('mouseenter', showCandleInfo);
-    hit.addEventListener('focus', showCandleInfo);
-    svg.appendChild(hit);
-  });
-
-  return svg;
-}
-
-function renderMicrostructure() {
-  const grid = $('microGrid');
-  if (!grid) return;
-  const cards = state.summary?.microstructure_patterns || [];
-  grid.innerHTML = '';
-
-  for (const card of cards) {
-    const el = document.createElement('article');
-    el.className = 'micro-card';
-
-    const diag = card.diagram || {};
-    const net = Number(diag.net_usd || 0);
-    const edge = Number(card.edge_usd || 0);
-    const pf = Number(card.profit_factor || 0);
-
-    const head = document.createElement('div');
-    head.className = 'micro-head';
-    head.innerHTML = `
-      <div class="micro-title-block">
-        <h3>${escapeHtml(card.title)}</h3>
-        <div class="micro-sub-row">
-          <span class="tone-dot ${escapeHtml(card.badge_tone || 'green')}"></span>
-          <span>${escapeHtml(card.subtitle)}</span>
-        </div>
-      </div>
-      <span class="trade-example-pill" title="ตัวอย่างเทรดจริงจาก backtest_data.json (${escapeHtml(diag.timestamp || '')})">
-        ${escapeHtml(diag.side || '')} ${net >= 0 ? '+' : '-'}$${Math.abs(net).toFixed(2)}
-      </span>
-    `;
-
-    const entryCandle = (diag.candles || []).find((c) => c.is_entry) || (diag.candles || [])[0];
-    const ohlcBar = document.createElement('div');
-    ohlcBar.className = 'micro-ohlc-bar';
-    ohlcBar.innerHTML = entryCandle
-      ? `<span class="mono"><b>ENTRY ${escapeHtml(entryCandle.time)}</b> · hover แท่งเทียน</span>
-         <span class="mono">C:<b>${Number(entryCandle.close).toFixed(2)}</b> · PF ${pf.toFixed(2)}</span>`
-      : '<span>–</span>';
-
-    const svgWrap = document.createElement('div');
-    svgWrap.className = 'micro-svg-wrap';
-    svgWrap.appendChild(buildMicrostructureSvg(card, ohlcBar));
-
-    const desc = document.createElement('p');
-    desc.className = 'micro-desc';
-    desc.textContent = card.description || '';
-
-    const rules = document.createElement('div');
-    rules.className = 'micro-rules';
-    rules.innerHTML = `
-      <div><strong>Entry:</strong> ${escapeHtml(card.trigger_rule || '–')}</div>
-      <div><strong>SL/TP:</strong> ${escapeHtml(card.exit_rule || '–')}</div>
-    `;
-
-    const metrics = document.createElement('div');
-    metrics.className = 'micro-metrics';
-    metrics.innerHTML = `
-      <div class="mm-item">
-        <span class="mm-label">Confidence</span>
-        <span class="mm-val">${Number(card.confidence_pct || 0).toFixed(1)}%</span>
-      </div>
-      <div class="mm-item align-center">
-        <span class="mm-label">Frequency</span>
-        <span class="mm-val">${Number(card.frequency || 0).toLocaleString('en-US')}</span>
-      </div>
-      <div class="mm-item align-right">
-        <span class="mm-label">Edge</span>
-        <span class="mm-val ${edge > 0 ? 'pos' : edge < 0 ? 'neg' : ''}">${edge >= 0 ? '+' : '-'}$${Math.abs(edge).toFixed(2)}</span>
-      </div>
-    `;
-
-    el.appendChild(head);
-    el.appendChild(ohlcBar);
-    el.appendChild(svgWrap);
-    el.appendChild(desc);
-    el.appendChild(rules);
-    el.appendChild(metrics);
-    grid.appendChild(el);
+  if (firstSelectedArgs) {
+    updateCellInspector(...firstSelectedArgs);
+  } else {
+    updateCellInspector('ASIA_WEDNESDAY', sessions[0] || { name: 'ASIA' }, weekdays[2] || { th: 'พุธ', short: 'WED' }, cellsToRender['ASIA_WEDNESDAY'], isExpMode);
   }
 }
 
-function renderV5SituationalSection() {
-  const bar = $('v5SummaryBar');
-  const body = $('v5SituationalBody');
-  if (!bar || !body) return;
+function renderExp7ZoneStrip(trades, activeRun) {
+  if (!dom.exp7ZoneStrip) return;
+  const counts = {};
+  for (const z of ZONE7_META) {
+    counts[z.key] = { trades: 0, wins: 0, netPnl: 0 };
+  }
+  for (const t of trades) {
+    const b = counts[t.zone7];
+    if (!b) continue;
+    b.trades += 1;
+    if (t.win) b.wins += 1;
+    b.netPnl += t.netPnl;
+  }
 
-  const symData = state.regimeMatrix?.symbols?.[state.v5Symbol];
-  if (!symData || symData.status !== 'COMPLETED') {
-    bar.innerHTML = `<span style="color:var(--text-muted)">ไม่พบข้อมูล V5 Matrix สำหรับ ${escapeHtml(state.v5Symbol)}</span>`;
-    body.innerHTML = '';
+  const runLabel = activeRun ? `${activeRun.strategy_code} (${trades.length} ไม้)` : 'ไม่มี Run ที่เลือก';
+  dom.exp7ZoneStrip.innerHTML = `
+    <div class="intel-7zone-head">
+      <span class="intel-compare-tag">EXPERIMENT 7-ZONE BREAKDOWN</span>
+      <span class="intel-7zone-sub">จำแนกจุดเปิดออเดอร์ของ <strong>${escapeHtml(runLabel)}</strong> ตาม 7 โซนเวลา UTC (ตรงกับ Research/Hybrid Merger)</span>
+    </div>
+    <div class="intel-7zone-grid">
+      ${ZONE7_META.map((z) => {
+        const b = counts[z.key];
+        const cls = b.trades === 0 ? '' : b.netPnl > 0 ? 'is-pos' : 'is-neg';
+        return `
+          <div class="intel-7zone-cell ${cls} ${z.isTrans ? 'is-trans' : ''}" data-zone-pick="${escapeHtml(z.key)}">
+            <div class="z7-name">${escapeHtml(z.label)}${z.isTrans ? ' ⚡' : ''}</div>
+            <div class="z7-hours">${escapeHtml(z.hours)}</div>
+            <div class="z7-val mono">${b.trades ? `${b.trades} ไม้ · ${fmtUsd(b.netPnl)}` : '0 ไม้'}</div>
+            <div class="z7-wr">${b.trades ? `${b.wins}W / ${b.trades - b.wins}L` : '—'}</div>
+          </div>`;
+      }).join('')}
+    </div>`;
+}
+
+async function renderV5SituationalSection() {
+  if (!dom.v5SituationalBody) return;
+  const activeRun = getSelectedRun();
+  const trades = await ensureRunTrades(activeRun);
+  renderExp7ZoneStrip(trades, activeRun);
+
+  const symData = state.regimeMatrix?.symbols?.XAUUSD;
+  if (!symData) {
+    dom.v5SituationalBody.innerHTML = '<div style="padding:16px;color:var(--text-muted);">ไม่พบข้อมูล V6.1 XAUUSD Situational Matrix</div>';
     return;
   }
 
-  const dw = symData.data_window || {};
-  const allRows = Array.isArray(symData.regime_strategy_matrix) ? symData.regime_strategy_matrix : [];
-  const passedRows = allRows.filter((r) => r.recommended_action === 'DEPLOY_ADAPTIVE');
-  const foren = symData.blowup_forensics || {};
+  const matrix = symData.regime_strategy_matrix || [];
+  const win = symData.data_window || {};
+  const blow = symData.blowup_forensics || {};
+  const mem = symData.strategy_memory || {};
 
-  bar.innerHTML = `
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="v5-pill-stat ok">OOS Passed: ${passedRows.length}/${allRows.length} Zone×Regime</span>
-      <span class="v5-pill-stat warn">Blowup Forensics: ${foren.total_severe_events || 0} (Zero-SL: ${foren.zero_sl_events || 0})</span>
-      <span class="mono" style="color:var(--text-muted);font-size:11px;">Live DOM=${Number(dw.live_rich_bars || 0).toLocaleString('en-US')} bars · OOS Split=${escapeHtml(dw.split_time_utc || '–')}</span>
-    </div>
-    ${state.v5Tab === 'matrix' ? `
-      <label class="toggle-chip" style="font-size:11.5px;">
-        <input type="checkbox" id="chkV5OnlyPassed" ${state.v5OnlyPassed ? 'checked' : ''} />
-        <span>แสดงเฉพาะช่องที่ผ่าน OOS</span>
-      </label>
-    ` : ''}
-  `;
-
-  $('chkV5OnlyPassed')?.addEventListener('change', (e) => {
-    state.v5OnlyPassed = e.target.checked;
-    renderV5SituationalSection();
-  });
+  if (dom.v5SummaryBar) {
+    dom.v5SummaryBar.innerHTML = [
+      `📊 Symbol Locked: <strong>XAUUSD</strong>`,
+      `🕒 Window: <strong>${escapeHtml(win.start_time_utc || '—')} → ${escapeHtml(win.end_time_utc || '—')}</strong>`,
+      `🔬 Regime Situations: <strong>${matrix.length}</strong>`,
+      `💥 Blowup Events: <strong>${fmtInt(blow.total_severe_events ?? 0)}</strong> (Zero-SL: ${fmtInt(blow.zero_sl_events ?? 0)})`,
+      `🛡️ Active Strategies: <strong>${Object.keys(mem).length}</strong>`,
+    ]
+      .map((s) => `<span class="v5-pill-stat">${s}</span>`)
+      .join('');
+  }
 
   if (state.v5Tab === 'matrix') {
-    const rows = state.v5OnlyPassed ? passedRows : allRows;
-    body.innerHTML = `
+    const zones = ['ALL', ...ZONE7_META.map((z) => z.key)];
+    const filtered = state.v5ZoneFilter === 'ALL' ? matrix : matrix.filter((r) => r.session_zone === state.v5ZoneFilter);
+
+    dom.v5SituationalBody.innerHTML = `
+      <div class="v5-filter-row">
+        <span style="font-size:11px;color:var(--text-muted);margin-right:4px;">กรองตามโซน UTC:</span>
+        ${zones
+          .map(
+            (z) =>
+              `<button type="button" class="view-pill ${state.v5ZoneFilter === z ? 'active' : ''}" data-zfilter="${escapeHtml(z)}">${escapeHtml(z)}</button>`
+          )
+          .join('')}
+      </div>
       <div class="table-scroll">
         <table class="v5-sit-table">
           <thead>
             <tr>
-              <th>7-ZONE SESSION</th>
-              <th>REGIME</th>
-              <th>BEST STRATEGY &amp; ADAPTIVE PROFILE</th>
-              <th>OOS UNSEEN (40%)</th>
-              <th>IN-SAMPLE (60%)</th>
-              <th>SITUATIONAL VERDICT (ตรงไปตรงมา)</th>
+              <th>Session Zone</th>
+              <th>Regime</th>
+              <th>Best Strategy (OOS Verified)</th>
+              <th>OOS Result</th>
+              <th>IS Result</th>
+              <th>สรุปผลจริงในสถานการณ์</th>
             </tr>
           </thead>
           <tbody>
-            ${rows.map((r) => {
-              const best = r.best_candidate || {};
-              const oos = best.oos_stats || {};
-              const isS = best.is_stats || {};
-              const ok = r.recommended_action === 'DEPLOY_ADAPTIVE';
-              return `
-                <tr>
-                  <td class="mono"><strong>${escapeHtml(r.session_zone)}</strong></td>
-                  <td><span class="tag-pill ${ok ? 'ok' : ''}" style="font-size:10.5px;">${escapeHtml(r.macro_regime)}</span></td>
-                  <td>
-                    <strong>${escapeHtml(best.strategy_id || '–')}</strong>
-                    <div class="mono" style="font-size:11px;color:var(--text-muted);">${escapeHtml(best.profile || '–')} · SL ${best.sl_atr ?? '–'}x ATR · RR ${best.rr ?? '–'}</div>
-                  </td>
-                  <td class="mono ${Number(oos.net_pnl_usd) > 0 ? 'val-pos' : Number(oos.net_pnl_usd) < 0 ? 'val-neg' : ''}">
-                    <strong>${oos.wins ?? 0}/${oos.trades ?? 0}</strong> (${oos.win_rate_pct ?? 0}%)<br/>
-                    <span>${Number(oos.net_pnl_usd || 0) >= 0 ? '+' : ''}${Number(oos.net_pnl_usd || 0).toFixed(2)} USD · PF ${oos.profit_factor ?? 0}</span>
-                  </td>
-                  <td class="mono" style="color:var(--text-secondary);">
-                    ${isS.wins ?? 0}/${isS.trades ?? 0} (${isS.win_rate_pct ?? 0}%)<br/>
-                    <span>${Number(isS.net_pnl_usd || 0) >= 0 ? '+' : ''}${Number(isS.net_pnl_usd || 0).toFixed(2)} USD</span>
-                  </td>
-                  <td style="max-width:340px;font-size:11.5px;">${escapeHtml(r.verdict_th || '')}</td>
-                </tr>
-              `;
-            }).join('')}
+            ${filtered
+              .map((r) => {
+                const bc = r.best_candidate || {};
+                const oos = bc.oos_stats || {};
+                const isS = bc.is_stats || {};
+                const oosCls = Number(oos.net_pnl_usd) > 0 ? 'pos' : Number(oos.net_pnl_usd) < 0 ? 'neg' : '';
+                const isTrans = String(r.session_zone || '').includes('_TO_');
+                return `
+                  <tr>
+                    <td class="mono"><strong>${escapeHtml(r.session_zone)}</strong>${isTrans ? ' <span class="status-chip is-warn">รอยต่อ</span>' : ''}</td>
+                    <td class="mono">${escapeHtml(r.macro_regime)}</td>
+                    <td>
+                      <strong>${escapeHtml(bc.strategy_id || '—')}</strong> · <span class="mono">${escapeHtml(bc.profile || '—')}</span>
+                      <div style="font-size:11px;color:var(--text-muted);">SL ${fmtNum(bc.sl_atr, 1)} ATR · RR 1:${fmtNum(bc.rr, 1)}</div>
+                    </td>
+                    <td class="mono ${oosCls}">
+                      ${fmtInt(oos.trades)} ไม้ (${fmtInt(oos.wins)}W, ${fmtNum(oos.win_rate_pct, 1)}%)<br/>
+                      <strong>${fmtUsd(oos.net_pnl_usd)}</strong> · PF ${fmtNum(oos.profit_factor, 2)}
+                    </td>
+                    <td class="mono" style="color:var(--text-muted);">
+                      ${fmtInt(isS.trades)} ไม้ · ${fmtUsd(isS.net_pnl_usd)}
+                    </td>
+                    <td>${escapeHtml(r.verdict_th || '—')}</td>
+                  </tr>`;
+              })
+              .join('')}
           </tbody>
         </table>
-      </div>
-    `;
-  } else if (state.v5Tab === 'forensics') {
-    const cases = Array.isArray(foren.top_cases) ? foren.top_cases : [];
-    body.innerHTML = `
+      </div>`;
+
+    dom.v5SituationalBody.querySelectorAll('[data-zfilter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.v5ZoneFilter = btn.dataset.zfilter || 'ALL';
+        renderV5SituationalSection();
+      });
+    });
+    return;
+  }
+
+  if (state.v5Tab === 'forensics') {
+    const cases = blow.top_cases || [];
+    dom.v5SituationalBody.innerHTML = `
       <div class="table-scroll">
         <table class="v5-sit-table">
           <thead>
             <tr>
-              <th>STRATEGY / MODE</th>
-              <th>ENTRY ➔ WORST TIME</th>
-              <th>ZONE TRANSITION</th>
-              <th>REGIME SHIFT</th>
-              <th>MAE / PNL / SPREAD</th>
-              <th>DIAGNOSIS &amp; COUNTERMEASURE</th>
+              <th>Strategy / Mode</th>
+              <th>Side</th>
+              <th>Entry → Worst (UTC)</th>
+              <th>Zone (Entry → Worst)</th>
+              <th>MAE / PnL</th>
+              <th>Spread Worst</th>
+              <th>Diagnosis &amp; Countermeasure</th>
             </tr>
           </thead>
           <tbody>
-            ${cases.map((c) => `
+            ${cases
+              .map(
+                (c) => `
               <tr>
-                <td>
-                  <strong>${escapeHtml(c.strategy_id)}</strong>
-                  <div class="mono" style="font-size:10.5px;color:${c.sl_mode === 'ZERO_SL' ? '#f87171' : 'var(--accent-gold-text)'};">${escapeHtml(c.sl_mode)} · ${escapeHtml(c.side)}</div>
-                </td>
+                <td class="mono"><strong>${escapeHtml(c.strategy_id)}</strong><br/><span style="color:var(--text-muted);font-size:11px;">${escapeHtml(c.sl_mode || c.profile)}</span></td>
+                <td class="mono">${escapeHtml(c.side)}</td>
                 <td class="mono" style="font-size:11px;">${escapeHtml(c.entry_time)}<br/>➔ ${escapeHtml(c.worst_time)}</td>
                 <td class="mono" style="font-size:11px;">${escapeHtml(c.entry_zone)} ➔ <strong>${escapeHtml(c.worst_zone)}</strong></td>
-                <td class="mono" style="font-size:11px;">${escapeHtml(c.entry_regime)} ➔ <strong>${escapeHtml(c.worst_regime)}</strong></td>
-                <td class="mono val-neg">
-                  MAE <strong>${c.mae_atr}x ATR</strong><br/>
-                  ${Number(c.pnl_usd).toFixed(2)} USD · Spd ${c.spread_at_worst}
+                <td class="mono neg"><strong>${fmtNum(c.mae_atr, 1)} ATR</strong><br/>${fmtUsd(c.pnl_usd)}</td>
+                <td class="mono">${fmtNum(c.spread_at_worst, 3)}</td>
+                <td>
+                  <strong>${escapeHtml(c.diagnosis)}</strong>
+                  <div style="font-size:11.5px;color:var(--text-secondary);margin-top:2px;">${escapeHtml(c.recommended_countermeasure)}</div>
                 </td>
-                <td style="max-width:320px;font-size:11.5px;">
-                  <strong>${escapeHtml(c.diagnosis)}</strong><br/>
-                  <span style="color:var(--text-secondary);">${escapeHtml(c.recommended_countermeasure)}</span>
-                </td>
-              </tr>
-            `).join('')}
+              </tr>`
+              )
+              .join('')}
           </tbody>
         </table>
-      </div>
-    `;
-  } else {
-    const mem = symData.strategy_memory || {};
-    body.innerHTML = `
-      <div class="v5-mem-grid">
-        ${Object.entries(mem).map(([sid, m]) => {
-          const wins = Array.isArray(m.winning_contexts_oos) ? m.winning_contexts_oos : [];
-          const fails = Array.isArray(m.forensic_failure_hotspots) ? m.forensic_failure_hotspots : [];
-          return `
-            <article class="v5-mem-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-                <strong>${escapeHtml(sid)} · ${escapeHtml(m.name)}</strong>
-                <span class="v5-pill-stat ok" style="font-size:10px;">${escapeHtml(m.status)}</span>
-              </div>
-              <div style="font-size:11px;color:var(--text-muted);">Family: ${escapeHtml(m.family)}</div>
-              <div>
-                <div style="font-size:11px;font-weight:700;color:#4ade80;margin-bottom:3px;">✓ โซนที่ชนะใน OOS (${wins.length}):</div>
-                ${wins.length ? `<ul class="v5-mem-list">${wins.slice(0, 4).map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>` : '<span style="font-size:11px;color:var(--text-muted);">ยังไม่ผ่าน OOS ในสินทรัพย์นี้</span>'}
-              </div>
-              <div>
-                <div style="font-size:11px;font-weight:700;color:#f87171;margin-bottom:3px;">⚠ จุดเสี่ยงจาก Zero-SL Forensics:</div>
-                ${fails.length ? `<ul class="v5-mem-list">${fails.map((f) => `<li class="mono">${escapeHtml(f.context)} (${f.count}x)</li>`).join('')}</ul>` : '<span style="font-size:11px;color:var(--text-muted);">ไม่พบจุดแตก</span>'}
-              </div>
-            </article>
-          `;
-        }).join('')}
-      </div>
-    `;
+      </div>`;
+    return;
   }
+
+  const memEntries = Object.entries(mem);
+  dom.v5SituationalBody.innerHTML = `
+    <div class="v5-mem-grid">
+      ${memEntries
+        .map(([sid, m]) => {
+          const wins = m.winning_contexts_oos || [];
+          const fails = m.forensic_failure_hotspots || [];
+          return `
+            <div class="v5-mem-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                <strong class="mono">${escapeHtml(sid)} · ${escapeHtml(m.name || '')}</strong>
+                <span class="status-chip is-promoted">${escapeHtml(m.status || 'ACTIVE')}</span>
+              </div>
+              <div style="font-size:11px;color:var(--text-muted);">Family: ${escapeHtml(m.family || '—')}</div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:#22c55e;">✅ Winning Contexts (OOS):</div>
+                <ul class="v5-mem-list">
+                  ${wins.length ? wins.map((w) => `<li>${escapeHtml(w)}</li>`).join('') : '<li>ยังไม่มี Context ชนะโดดเด่น</li>'}
+                </ul>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:#f87171;">⚠️ Failure Hotspots:</div>
+                <ul class="v5-mem-list">
+                  ${fails.length ? fails.map((f) => `<li>${escapeHtml(f.context)} (${fmtInt(f.count)}x)</li>`).join('') : '<li>ไม่พบ Hotspot</li>'}
+                </ul>
+              </div>
+            </div>`;
+        })
+        .join('')}
+    </div>`;
 }
 
-/* ========================================================================
-   Contextual Info Modal & Page Interactions
-   ======================================================================== */
-
-const HELP_CONTENT = {
-  matrix: `
-    <h4>Performance Matrix · ตารางเปรียบเทียบคู่เงิน</h4>
-    <p>เปรียบเทียบประสิทธิภาพรายคู่เงินใน 3 ชุดข้อมูลจริงจาก Repository:</p>
-    <ul>
-      <li><b>Champion (L2 DOM):</b> พารามิเตอร์ที่ผ่านวิวัฒนาการล่าสุดบนข้อมูล 1-Minute Order Book (<code>champion_registry.json</code>)</li>
-      <li><b>Live Demo (#5258778):</b> ผลเทรดจริงสะสมจากบัญชี Pepperstone Demo (#5258778) รายงานตรงตามสถานการณ์จริง (V5 Situational Reporting) ควบคู่ผล Out-of-Sample จาก <code>regime_strategy_matrix.json</code></li>
-      <li><b>Backtest Engines:</b> กลยุทธ์ทั้ง 8 รุ่นในห้องทดลอง (<code>backtest_data.json</code>)</li>
-    </ul>
-    <p><b>Inline Progress Bar:</b> แถบ Win Rate มีเส้นอ้างอิงที่ <code>50%</code> และแถบ Profit Factor ใช้สเกล <code>0–4.0+</code> พร้อมเส้นจุดคุ้มทุนที่ <code>1.0x</code> · คลิกแถวใดก็ได้เพื่อกระโดดดู Heatmap ของคู่เงินนั้น</p>
-  `,
-  heatmap: `
-    <h4>Day &amp; Session Intelligence Heatmap (2D CSS Grid)</h4>
-    <p>วิเคราะห์ความได้เปรียบเชิงเวลาตลอด 5 วันทำการ (จันทร์–ศุกร์) × 3 เซสชันหลัก:</p>
-    <ul>
-      <li><b>ASIA SESSION:</b> 00:00 – 08:00 UTC (07:00 – 15:00 น. ไทย)</li>
-      <li><b>LONDON SESSION:</b> 08:00 – 16:00 UTC (15:00 – 23:00 น. ไทย)</li>
-      <li><b>NEW YORK SESSION:</b> 16:00 – 00:00 UTC (23:00 – 07:00 น. ไทย)</li>
-    </ul>
-    <p><b>No-Trade Zones (ช่องแรเงาสีส้ม):</b> ช่วงเวลาที่ค่าคาดหวังติดลบอย่างมีนัยสำคัญ, มีความเสี่ยงสเปรดถ่างช่วง Rollover (เช่น GOLD-PERP กลางคืน / ETHUSD นอก Asia), หรือเข้าเขต <b>Daily Flat Cutoff 21:45 UTC วันศุกร์</b></p>
-  `,
-  micro: `
-    <h4>Microstructure Pattern · แผนภาพแท่งเทียนเวกเตอร์ SVG ล้วน</h4>
-    <p>การ์ดทั้ง 3 ใบวาดจากแท่งเทียน M1 ของเทรดจริงใน <code>backtest_data.json</code> พร้อมแสดง Zone และจุด Entry / SL / TP:</p>
-    <ul>
-      <li><b>Absorption · Buy Side:</b> ราคาทดสอบแนวรับ/VWAP Discount ขณะ Bid Wall ดูดซับแรงขาย</li>
-      <li><b>Absorption · Sell Side:</b> ราคาพุ่งเข้าแนวต้าน/Premium Zone เกิด Ask Wall ปฏิเสธราคา</li>
-      <li><b>CHoCH (Change of Character):</b> กวาดสภาพคล่องทำ Lower Low แล้วเบรก High ก่อนหน้า (BOS/CHoCH) เปลี่ยนโครงสร้างเป็นขาขึ้น</li>
-    </ul>
-    <p><b>Interactive:</b> ชี้เมาส์หรือใช้ Tab โฟกัสที่แท่งเทียนใดก็ได้บน SVG เพื่ออ่านค่า O/H/L/C รายนาที</p>
-  `,
-};
-
-function openInfoModal(topic = 'matrix') {
-  const modal = $('infoModal');
-  const title = $('infoModalTitle');
-  const body = $('infoModalBody');
-  if (!modal || !body) return;
-  const titles = {
-    matrix: 'คำอธิบาย: Performance Matrix',
-    heatmap: 'คำอธิบาย: Day & Session Heatmap & No-Trade Zones',
-    micro: 'คำอธิบาย: Microstructure SVG Pattern Cards',
-  };
-  if (title) title.textContent = titles[topic] || titles.matrix;
-  body.innerHTML = HELP_CONTENT[topic] || HELP_CONTENT.matrix;
-  modal.hidden = false;
+function openInfoModal(topic) {
+  const info = INFO_GLOSSARY[topic];
+  if (!info || !dom.infoModal) return;
+  dom.infoModalTitle.textContent = info.title;
+  dom.infoModalBody.innerHTML = info.html;
+  dom.infoModal.hidden = false;
 }
 
-function initInteractions() {
-  document.querySelectorAll('#matrixModeTabs .seg-tab').forEach((btn) => {
+function closeInfoModal() {
+  if (dom.infoModal) dom.infoModal.hidden = true;
+}
+
+function bindEvents() {
+  dom.btnRefreshData?.addEventListener('click', () => loadAllData());
+
+  dom.matrixModeTabs?.querySelectorAll('.seg-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
-      state.matrixMode = btn.dataset.mode || 'champion';
-      state.sortKey = null;
-      document.querySelectorAll('#matrixModeTabs .seg-tab').forEach((b) => {
+      state.matrixMode = btn.dataset.mode || 'ctrader_experiments';
+      dom.matrixModeTabs.querySelectorAll('.seg-tab').forEach((b) => {
         const active = b === btn;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
@@ -1284,87 +1071,66 @@ function initInteractions() {
     });
   });
 
-  document.querySelectorAll('.sort-btn').forEach((btn) => {
+  document.querySelectorAll('#sectionMatrix .sort-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.sort;
-      if (!key) return;
-      if (state.sortKey === key) {
+      const k = btn.dataset.sort;
+      if (state.sortKey === k) {
         state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
       } else {
-        state.sortKey = key;
-        state.sortDir = key === 'symbol' ? 'asc' : 'desc';
+        state.sortKey = k;
+        state.sortDir = 'desc';
       }
       renderMatrix();
     });
   });
 
-  document.querySelectorAll('#heatmapViewPills .view-pill').forEach((btn) => {
+  dom.matrixBody?.addEventListener('click', async (ev) => {
+    const tr = ev.target.closest('tr[data-run-id]');
+    if (!tr) return;
+    const rid = tr.dataset.runId;
+    if (rid) {
+      state.selectedRunId = rid;
+      state.compareA = `CTRADER::${rid}`;
+      if (dom.compareSelectA) dom.compareSelectA.value = state.compareA;
+      if (dom.heatmapRunSelect) dom.heatmapRunSelect.value = rid;
+      state.heatmapView = 'experiment_run';
+      dom.heatmapViewPills?.querySelectorAll('.view-pill').forEach((b) => {
+        b.classList.toggle('active', b.dataset.view === 'experiment_run');
+      });
+      renderMatrix();
+      await Promise.all([renderHeatmap(), renderV5SituationalSection()]);
+    }
+  });
+
+  dom.compareSelectA?.addEventListener('change', () => {
+    state.compareA = dom.compareSelectA.value;
+    renderComparator();
+  });
+
+  dom.compareSelectB?.addEventListener('change', () => {
+    state.compareB = dom.compareSelectB.value;
+    renderComparator();
+  });
+
+  dom.heatmapViewPills?.querySelectorAll('.view-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.heatmapView = btn.dataset.view || 'xauusd_3y';
-      state.activeCellKey = null;
-      syncHeatmapPills();
+      dom.heatmapViewPills.querySelectorAll('.view-pill').forEach((b) => b.classList.toggle('active', b === btn));
       renderHeatmap();
     });
   });
 
-  const chkLevels = $('chkShowLevels');
-  if (chkLevels) {
-    chkLevels.addEventListener('change', () => {
-      state.showLevels = chkLevels.checked;
-      document.querySelectorAll('.micro-svg').forEach((svg) => {
-        svg.classList.toggle('hide-levels', !state.showLevels);
-      });
-    });
-  }
-
-  document.querySelectorAll('.intel-info-btn').forEach((btn) => {
-    btn.addEventListener('click', () => openInfoModal(btn.dataset.info || 'matrix'));
+  dom.heatmapRunSelect?.addEventListener('change', async () => {
+    state.selectedRunId = dom.heatmapRunSelect.value;
+    renderTickers();
+    renderMatrix();
+    await Promise.all([renderHeatmap(), renderV5SituationalSection()]);
   });
 
-  const infoModal = $('infoModal');
-  const btnCloseInfo = $('btnCloseInfo');
-  if (btnCloseInfo && infoModal) {
-    btnCloseInfo.addEventListener('click', () => { infoModal.hidden = true; });
-  }
-  if (infoModal) {
-    infoModal.addEventListener('click', (e) => {
-      if (e.target === infoModal) infoModal.hidden = true;
-    });
-  }
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && infoModal) infoModal.hidden = true;
-  });
-
-  const btnRefresh = $('btnRefreshData');
-  if (btnRefresh) {
-    btnRefresh.addEventListener('click', () => loadAllData(true));
-  }
-
-  // Watch shared shell data-theme attribute so SVGs adapt immediately
-  const obs = new MutationObserver((muts) => {
-    for (const m of muts) {
-      if (m.attributeName === 'data-theme') {
-        renderTickers();
-        renderMicrostructure();
-      }
-    }
-  });
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-
-  document.querySelectorAll('#v5SymbolPills .view-pill').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      state.v5Symbol = btn.dataset.v5sym || 'XAUUSD';
-      document.querySelectorAll('#v5SymbolPills .view-pill').forEach((b) => {
-        b.classList.toggle('active', b === btn);
-      });
-      renderV5SituationalSection();
-    });
-  });
-
-  document.querySelectorAll('#v5SubTabs .seg-tab').forEach((btn) => {
+  dom.v5SubTabs?.querySelectorAll('.seg-tab').forEach((btn) => {
     btn.addEventListener('click', () => {
       state.v5Tab = btn.dataset.v5tab || 'matrix';
-      document.querySelectorAll('#v5SubTabs .seg-tab').forEach((b) => {
+      dom.v5SubTabs.querySelectorAll('.seg-tab').forEach((b) => {
         const active = b === btn;
         b.classList.toggle('active', active);
         b.setAttribute('aria-selected', String(active));
@@ -1372,111 +1138,73 @@ function initInteractions() {
       renderV5SituationalSection();
     });
   });
-}
 
-/* ========================================================================
-   Data Loader & Bootstrap
-   ======================================================================== */
-
-function formatWatchdogForShell(wd) {
-  if (!wd) return null;
-  const raw = Array.isArray(wd.active_alerts) ? wd.active_alerts : [];
-  return {
-    ...wd,
-    active_alerts: raw.map((a) => (
-      typeof a === 'string'
-        ? a
-        : `${a.symbol || 'FEED'}: ${a.alert || 'STALLED'} (last: ${a.last_seen || '–'} UTC)`
-    )),
-  };
-}
-
-async function loadAllData(isManual = false) {
-  const offlineBanner = $('offlineBanner');
-  const offlineText = $('offlineBannerText');
-  const btnRefresh = $('btnRefreshData');
-  if (isManual && btnRefresh) {
-    btnRefresh.disabled = true;
-  }
-
-  const failedSources = [];
-  const tryFetch = async (url, label) => {
-    try {
-      return await fetchJson(url);
-    } catch (err) {
-      failedSources.push(label);
-      return null;
-    }
-  };
-
-  try {
-    const [summary, liveStatus, watchdog, alerts, overview, regimeMatrix] = await Promise.all([
-      tryFetch(DATA_URLS.summary, 'intelligence_summary'),
-      tryFetch(DATA_URLS.live, 'live_status'),
-      tryFetch(DATA_URLS.watchdog, 'watchdog_status'),
-      tryFetch(DATA_URLS.alerts, 'web_alerts'),
-      tryFetch(DATA_URLS.overview, 'overview_summary'),
-      tryFetch(DATA_URLS.regimeMatrix, 'regime_strategy_matrix'),
-    ]);
-
-    if (liveStatus) state.liveStatus = liveStatus;
-    if (watchdog) state.watchdog = watchdog;
-    if (alerts) state.alerts = alerts;
-    if (overview) state.overview = overview;
-    if (regimeMatrix) state.regimeMatrix = regimeMatrix;
-
-    updateShellTelemetry({
-      watchdog: formatWatchdogForShell(state.watchdog),
-      webAlerts: state.alerts,
-      liveStatus: state.liveStatus,
-      overviewSummary: state.overview,
-      failedSources,
-    });
-
-    if (!summary) {
-      throw new Error('ไม่สามารถโหลด docs/data/intelligence_summary.json ได้');
-    }
-    state.summary = summary;
-
-    const syncNote = $('syncNote');
-    const asOf = state.liveStatus?.timestamp_utc || state.summary?.meta?.data_as_of_utc;
-    if (syncNote) {
-      syncNote.textContent = `Data snapshot: ${formatUtcShort(asOf)}`;
-    }
-
-    if (offlineBanner) offlineBanner.hidden = true;
-
-    renderTickers();
-    renderMatrix();
-    syncHeatmapPills();
-    renderHeatmap();
-    renderMicrostructure();
-    renderV5SituationalSection();
-  } catch (err) {
-    console.error('Intelligence fetch error:', err);
-    if (offlineBanner && offlineText) {
-      offlineBanner.hidden = false;
-      offlineText.textContent = state.summary
-        ? `ไม่สามารถดึงข้อมูลล่าสุดได้ (${err.message}) — กำลังแสดงข้อมูลที่แคชไว้ล่าสุด`
-        : `โหลดข้อมูลไม่สำเร็จ (${err.message}) — กรุณาเปิดผ่านเว็บเซิร์ฟเวอร์ (GitHub Pages หรือ python -m http.server)`;
-    }
-  } finally {
-    if (btnRefresh) btnRefresh.disabled = false;
-  }
-}
-
-function init() {
-  mountShell({
-    activePage: 'intelligence.html',
-    onRetry: () => loadAllData(true),
+  document.querySelectorAll('.intel-info-btn').forEach((btn) => {
+    btn.addEventListener('click', () => openInfoModal(btn.dataset.info));
   });
-  initInteractions();
-  loadAllData(false);
-  state.refreshTimer = setInterval(() => loadAllData(false), 60000);
+  dom.btnCloseInfo?.addEventListener('click', closeInfoModal);
+  dom.infoModal?.addEventListener('click', (e) => {
+    if (e.target === dom.infoModal) closeInfoModal();
+  });
 }
 
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', init);
-} else {
-  init();
+async function loadAllData() {
+  const entries = Object.entries(DATA_PATHS);
+  const settled = await Promise.allSettled(entries.map(([, path]) => fetchJson(path)));
+  const data = {};
+  const failedSources = [];
+
+  settled.forEach((res, idx) => {
+    const [key, path] = entries[idx];
+    if (res.status === 'fulfilled') {
+      data[key] = res.value;
+    } else {
+      failedSources.push(path);
+    }
+  });
+
+  const allRuns = Array.isArray(data.ctraderHistory?.runs) ? data.ctraderHistory.runs : [];
+  state.ctraderRuns = allRuns.filter((r) => String(r.symbol || '').toUpperCase() === 'XAUUSD');
+  state.colabBacktest = data.colabBacktest || null;
+  state.colabAudit = data.colabAudit || null;
+  state.calibratedCosts = data.calibratedCosts || null;
+  state.summary = data.summary || null;
+  state.regimeMatrix = data.regimeMatrix || null;
+
+  if (!state.selectedRunId && state.ctraderRuns.length) {
+    state.selectedRunId = state.ctraderRuns[0].run_id;
+  }
+
+  if (dom.offlineBanner) {
+    const criticalFailed = failedSources.filter((p) => !p.includes('watchdog') && !p.includes('web_alerts'));
+    dom.offlineBanner.hidden = criticalFailed.length === 0;
+    if (criticalFailed.length && dom.offlineBannerText) {
+      dom.offlineBannerText.textContent = `โหลดข้อมูลบางไฟล์ไม่สำเร็จ (${criticalFailed.join(', ')}) — กำลังแสดงข้อมูลส่วนที่โหลดได้`;
+    }
+  }
+
+  const snapIso = data.ctraderHistory?.generated_utc || data.colabBacktest?.generated_utc || data.summary?.meta?.generated_utc;
+  if (dom.syncNote) {
+    dom.syncNote.textContent = snapIso ? `Data snapshot: ${formatRelativeTime(snapIso)} (${snapIso.slice(0, 16).replace('T', ' ')} UTC)` : 'Data snapshot: Active';
+  }
+
+  updateShellTelemetry({
+    watchdog: data.watchdog || null,
+    webAlerts: data.webAlerts || null,
+    liveStatus: data.liveStatus || null,
+    overviewSummary: data.overviewSummary || null,
+    failedSources,
+  });
+
+  populateSelectors();
+  renderTickers();
+  renderMatrix();
+  await Promise.all([renderHeatmap(), renderV5SituationalSection()]);
 }
+
+document.addEventListener('DOMContentLoaded', async () => {
+  mountShell({ activePage: 'intelligence.html', onRetry: loadAllData });
+  cacheDom();
+  bindEvents();
+  await loadAllData();
+});

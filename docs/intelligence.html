@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Antigravity Quant Intelligence — ศูนย์วิเคราะห์ผลลัพธ์คู่เงิน ตารางความร้อน Day & Session Heatmap และแผนภาพโครงสร้างราคา Microstructure (Absorption & CHoCH)" />
-  <title>Intelligence — AI Quant Backtest Lab (Page 5/8)</title>
+  <meta name="description" content="Antigravity Quant Intelligence (XAUUSD Only) — ศูนย์เปรียบเทียบผล Experiment จาก cTrader เทียบ Colab 7Y Cloud Lake, Heatmap รายวัน-ช่วงเวลา และการตรวจจับสถานการณ์ 7 โซน" />
+  <title>Intelligence (XAUUSD) — AI Quant Backtest Lab (Page 5/8)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d1424'/%3E%3Cpath d='M7 22l6-7 4 4 8-9' fill='none' stroke='%2322c55e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <script>
     (function () {
@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/shell.css" />
-  <link rel="stylesheet" href="assets/intelligence.css" />
+  <link rel="stylesheet" href="assets/intelligence.css?v=6.2.1" />
 </head>
 <body data-page="intelligence.html">
   <div id="app-shell"></div>
@@ -28,13 +28,13 @@
   <div id="page-main-template" hidden>
     <div class="intel-wrap">
       <!-- Compact Page Heading Strip -->
-      <section class="intel-header-row" aria-label="หัวข้อหน้าวิเคราะห์ผลลัพธ์และพฤติกรรมราคา">
+      <section class="intel-header-row" aria-label="หัวข้อหน้าวิเคราะห์ XAUUSD">
         <div class="intel-title-col">
           <div class="intel-breadcrumb">
-            <span class="intel-page-badge">PAGE 5 / 8</span>
-            <span class="intel-flow-trail">ภาพรวมคู่เงิน ➔ ช่วงเวลา ➔ พฤติกรรมแท่งเทียน</span>
+            <span class="intel-page-badge">PAGE 5 / 8 · XAUUSD ONLY</span>
+            <span class="intel-flow-trail">Experiment Compare ➔ Day &amp; Session Heatmap ➔ 7-Zone Forensics</span>
           </div>
-          <h1 class="intel-h1">📊 Intelligence — ศูนย์วิเคราะห์ผลลัพธ์และพฤติกรรมราคา</h1>
+          <h1 class="intel-h1">📊 Intelligence (XAUUSD) — ศูนย์เทียบผล Experiment &amp; พฤติกรรมรายช่วงเวลา</h1>
         </div>
         <div class="intel-actions">
           <span class="intel-sync-note" id="syncNote">Data snapshot: กำลังโหลด…</span>
@@ -45,28 +45,27 @@
         </div>
       </section>
 
-      <!-- Compact Live Ticker Strip with Inline SVG Sparklines -->
-      <section class="intel-ticker-strip" id="intelTickers" aria-label="ราคาล่าสุดจาก Live Feed"></section>
+      <!-- 4 Compact XAUUSD KPI Strip -->
+      <section class="intel-ticker-strip" id="intelTickers" aria-label="สรุปข้อมูลหลัก XAUUSD"></section>
 
       <!-- Offline / Fetch Fallback Banner -->
       <div class="intel-offline-banner" id="offlineBanner" hidden role="alert">
-        <span id="offlineBannerText">ไม่สามารถเชื่อมต่อข้อมูลล่าสุดได้ — กำลังแสดงสถานะสำรอง</span>
+        <span id="offlineBannerText">ไม่สามารถเชื่อมต่อข้อมูลบางส่วนได้ — กำลังแสดงข้อมูลที่โหลดสำเร็จ</span>
       </div>
 
       <!-- =============================================================== -->
-      <!-- SECTION 1: PERFORMANCE MATRIX (ภาพรวมเปรียบเทียบคู่เงิน)         -->
+      <!-- SECTION 1: XAUUSD EXPERIMENT COMPARISON MATRIX                  -->
       <!-- =============================================================== -->
       <section class="card intel-panel" id="sectionMatrix" aria-labelledby="matrixTitle">
         <div class="intel-panel-head">
           <div class="intel-title-group">
-            <h2 id="matrixTitle">Performance Matrix</h2>
-            <button type="button" class="intel-info-btn" data-info="matrix" aria-label="คำอธิบาย Performance Matrix" title="ดูสูตรและเกณฑ์วัดผล Performance Matrix">i</button>
-            <span class="intel-panel-sub" id="matrixSubtitle">ตารางเปรียบเทียบคู่เงินพร้อม Inline Progress Bar</span>
+            <h2 id="matrixTitle">XAUUSD Experiment Comparison Matrix</h2>
+            <button type="button" class="intel-info-btn" data-info="matrix" aria-label="คำอธิบาย Experiment Comparison Matrix" title="ดูวิธีเปรียบเทียบผล Experiment และ Colab 7Y Baseline">i</button>
+            <span class="intel-panel-sub" id="matrixSubtitle">ตารางเทียบผล Experiment จาก cTrader กับ Colab 7Y Empirical Baseline (XAUUSD เท่านั้น)</span>
           </div>
-          <div class="segmented-tabs" role="tablist" aria-label="เลือกชุดข้อมูลเปรียบเทียบคู่เงิน" id="matrixModeTabs">
-            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-mode="champion">Champion (L2 DOM)</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="live_forward">Live Demo (#5258778)</button>
-            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="backtest_engines">Backtest Engines</button>
+          <div class="segmented-tabs" role="tablist" aria-label="เลือกชุดข้อมูลเปรียบเทียบ XAUUSD" id="matrixModeTabs">
+            <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-mode="ctrader_experiments">cTrader Experiments (XAUUSD)</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-mode="colab_7y">Colab 7Y Baseline Stress-Test</button>
           </div>
         </div>
 
@@ -76,36 +75,53 @@
           <table class="matrix-table" aria-describedby="matrixSubtitle">
             <thead>
               <tr>
-                <th scope="col"><button type="button" class="sort-btn" data-sort="symbol">MARKET <span class="sort-ind"></span></button></th>
-                <th scope="col">TIMEFRAME</th>
+                <th scope="col"><button type="button" class="sort-btn" data-sort="name">STRATEGY / RUN <span class="sort-ind"></span></button></th>
+                <th scope="col">WINDOW / COST</th>
                 <th scope="col"><button type="button" class="sort-btn" data-sort="win_rate_pct">WIN RATE <span class="sort-ind"></span></button></th>
                 <th scope="col"><button type="button" class="sort-btn" data-sort="profit_factor">PROFIT FACTOR <span class="sort-ind"></span></button></th>
-                <th scope="col" class="num-col"><button type="button" class="sort-btn" data-sort="sharpe">SHARPE <span class="sort-ind"></span></button></th>
+                <th scope="col" class="num-col"><button type="button" class="sort-btn" data-sort="net_pnl_usd">NET PNL <span class="sort-ind"></span></button></th>
                 <th scope="col" class="num-col"><button type="button" class="sort-btn" data-sort="max_dd_usd">MAX DRAWDOWN <span class="sort-ind"></span></button></th>
                 <th scope="col" class="num-col"><button type="button" class="sort-btn" data-sort="expectancy_usd">EXPECTANCY <span class="sort-ind"></span></button></th>
                 <th scope="col" class="num-col"><button type="button" class="sort-btn" data-sort="trades">TRADES <span class="sort-ind"></span></button></th>
               </tr>
             </thead>
             <tbody id="matrixBody">
-              <tr><td colspan="8" class="empty-cell">กำลังโหลดตารางเปรียบเทียบคู่เงิน…</td></tr>
+              <tr><td colspan="8" class="empty-cell">กำลังโหลดตารางเปรียบเทียบ XAUUSD…</td></tr>
             </tbody>
           </table>
         </div>
 
+        <!-- Side-by-Side Run A vs Run B Comparator -->
+        <div class="intel-compare-strip" id="intelCompareStrip">
+          <div class="intel-compare-controls">
+            <span class="intel-compare-tag">A vs B COMPARATOR</span>
+            <label class="intel-select-label">
+              <span>Run A:</span>
+              <select id="compareSelectA" class="intel-run-select" aria-label="เลือก Run A เพื่อเปรียบเทียบ"></select>
+            </label>
+            <span class="intel-vs-pill">VS</span>
+            <label class="intel-select-label">
+              <span>Run B / Baseline:</span>
+              <select id="compareSelectB" class="intel-run-select" aria-label="เลือก Run B เพื่อเปรียบเทียบ"></select>
+            </label>
+          </div>
+          <div class="intel-compare-cards" id="compareResultCards"></div>
+        </div>
+
         <div class="matrix-footnote" id="matrixFootnote">
-          <span>คลิกที่แถวคู่เงินเพื่อเชื่อมข้อมูลไปยัง Day &amp; Session Heatmap ด้านล่าง · แถบ Win Rate อ้างอิงเส้น 50% · แถบ Profit Factor สเกล 0–4.0+ (เส้น 1.0 = จุดคุ้มทุน)</span>
+          <span>คลิกที่แถว Experiment เพื่อโหลดพฤติกรรมรายวัน-ช่วงเวลาลงใน Heatmap &amp; 7-Zone Matrix ด้านล่าง · แถบ Win Rate อ้างอิง 50% · แถบ PF สเกล 0–4.0+ (เส้น 1.0 = จุดคุ้มทุน)</span>
         </div>
       </section>
 
       <!-- =============================================================== -->
-      <!-- SECTION 2: DAY & SESSION INTELLIGENCE HEATMAP (ช่วงเวลา 2 มิติ)   -->
+      <!-- SECTION 2: XAUUSD DAY & SESSION INTELLIGENCE HEATMAP            -->
       <!-- =============================================================== -->
       <section class="card intel-panel" id="sectionHeatmap" aria-labelledby="heatmapTitle">
         <div class="intel-panel-head">
           <div class="intel-title-group">
-            <h2 id="heatmapTitle">Day &amp; Session Intelligence Heatmap</h2>
-            <button type="button" class="intel-info-btn" data-info="heatmap" aria-label="คำอธิบาย Day &amp; Session Heatmap" title="ดูเกณฑ์การจัดระดับ Edge และ No-Trade Zones">i</button>
-            <span class="intel-panel-sub" id="heatmapSubtitle">ความคาดหวังกำไรรายวัน × ช่วงเวลาตลาด (จันทร์–ศุกร์)</span>
+            <h2 id="heatmapTitle">XAUUSD Day &amp; Session Intelligence Heatmap</h2>
+            <button type="button" class="intel-info-btn" data-info="heatmap" aria-label="คำอธิบาย Day &amp; Session Heatmap" title="ดูเกณฑ์การจัดระดับ Edge และ Overlap Warning">i</button>
+            <span class="intel-panel-sub" id="heatmapSubtitle">ความคาดหวังกำไร XAUUSD รายวัน × ช่วงเวลา (จันทร์–ศุกร์)</span>
           </div>
 
           <div class="heatmap-controls">
@@ -114,19 +130,23 @@
               <span class="leg-item"><i class="leg-swatch leg-neutral"></i>Neutral / Low Edge</span>
               <span class="leg-item"><i class="leg-swatch leg-notrade"></i>No-Trade Zone</span>
             </div>
-            <div class="view-pills" role="group" aria-label="เลือกคู่เงินสำหรับ Heatmap" id="heatmapViewPills">
-              <button type="button" class="view-pill active" data-view="xauusd_3y">XAUUSD 3Y (774d)</button>
-              <button type="button" class="view-pill" data-view="XAUUSD">XAUUSD L2</button>
-              <button type="button" class="view-pill" data-view="GOLD-PERP">GOLD-PERP</button>
-              <button type="button" class="view-pill" data-view="BTCUSD">BTCUSD</button>
-              <button type="button" class="view-pill" data-view="ETHUSD">ETHUSD</button>
+            <div class="view-pills" role="group" aria-label="เลือกโหมด Heatmap XAUUSD" id="heatmapViewPills">
+              <button type="button" class="view-pill active" data-view="xauusd_3y">XAUUSD 3Y Market Baseline (774d)</button>
+              <button type="button" class="view-pill" data-view="experiment_run">Experiment Run Heatmap</button>
             </div>
+            <label class="intel-heatmap-run-wrap" id="heatmapRunWrap" hidden>
+              <span>Run:</span>
+              <select id="heatmapRunSelect" class="intel-run-select" aria-label="เลือกผล Experiment สำหรับ Heatmap"></select>
+            </label>
           </div>
         </div>
 
+        <!-- Experiment vs Baseline Overlap & Spread Warning Banner -->
+        <div class="intel-overlap-banner" id="heatmapOverlapBanner" hidden></div>
+
         <!-- Pure CSS Grid 2D Heatmap -->
         <div class="heatmap-scroll">
-          <div class="heatmap-grid" id="heatmapGrid" role="grid" aria-label="ตารางความร้อนความคาดหวังกำไร วันจันทร์ถึงศุกร์ แยกตามช่วงเวลา Asia London New York">
+          <div class="heatmap-grid" id="heatmapGrid" role="grid" aria-label="ตารางความร้อน XAUUSD วันจันทร์ถึงศุกร์ แยกตามช่วงเวลา Asia London New York">
             <!-- Populated dynamically via intelligence.js -->
           </div>
         </div>
@@ -135,8 +155,8 @@
         <div class="cell-inspector" id="cellInspector" aria-live="polite">
           <div class="inspector-main">
             <span class="inspector-badge" id="inspBadge">เลือกช่อง</span>
-            <strong id="inspTitle">คลิกหรือชี้เมาส์ที่ช่องในตาราง Heatmap เพื่อดูรายละเอียดสถิติ</strong>
-            <span class="inspector-reason" id="inspReason">ระบบคำนวณค่าคาดหวัง Z-Score, Win Rate, สเปรด และเกณฑ์ Daily Flat Cutoff 21:45 UTC</span>
+            <strong id="inspTitle">คลิกหรือชี้เมาส์ที่ช่องในตาราง Heatmap เพื่อดูรายละเอียดสถิติ XAUUSD</strong>
+            <span class="inspector-reason" id="inspReason">ระบบแสดงค่า Expectancy, Win Rate, Profit Factor, จำนวนไม้ และความทับซ้อนกับ No-Trade Zone</span>
           </div>
           <div class="inspector-stats mono" id="inspStats"></div>
         </div>
@@ -144,51 +164,26 @@
         <div class="panel-footer-formula">
           <span>
             <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/></svg>
-            Edge Score = f(Win Rate, Profit Factor, Z-Score, Sample Size &amp; 21:45 UTC Cutoff)
+            XAUUSD Edge Check = Compare Experiment Trade Timestamps (UTC) vs 3Y Baseline &amp; Hourly Spread Profile
           </span>
-          <span>Color intensity reflects statistical edge strength.</span>
+          <span>Color intensity reflects statistical edge or net PnL strength.</span>
         </div>
       </section>
 
       <!-- =============================================================== -->
-      <!-- SECTION 3: MICROSTRUCTURE PATTERN (พฤติกรรมแท่งเทียน SVG ล้วน)    -->
-      <!-- =============================================================== -->
-      <section class="card intel-panel" id="sectionMicro" aria-labelledby="microTitle">
-        <div class="intel-panel-head">
-          <div class="intel-title-group">
-            <h2 id="microTitle">Microstructure Pattern</h2>
-            <button type="button" class="intel-info-btn" data-info="micro" aria-label="คำอธิบาย Microstructure Pattern" title="ดูโครงสร้างแท่งเทียน Absorption และ CHoCH">i</button>
-            <span class="intel-panel-sub">แผนภาพเวกเตอร์ SVG ล้วนจากแท่งเทียน M1 จริง แสดงจุดเข้า-ออก (Entry / SL / TP) ชัดเจน</span>
-          </div>
-          <div class="micro-controls">
-            <label class="toggle-chip">
-              <input type="checkbox" id="chkShowLevels" checked />
-              <span>แสดงเส้น Entry / SL / TP</span>
-            </label>
-          </div>
-        </div>
-
-        <div class="micro-grid" id="microGrid">
-          <!-- 3 Visual SVG Pattern Cards rendered by intelligence.js -->
-        </div>
-      </section>
-
-      <!-- =============================================================== -->
-      <!-- SECTION 4: V5 7-ZONE SITUATIONAL ACCURACY & BLOWUP FORENSICS     -->
+      <!-- SECTION 3: V6.1 XAUUSD 7-ZONE SITUATIONAL MATRIX & FORENSICS    -->
+      <!-- (Preserves #sectionV5Situational ID for cross-page links)      -->
       <!-- =============================================================== -->
       <section class="card intel-panel" id="sectionV5Situational" aria-labelledby="v5SituationalTitle">
         <div class="intel-panel-head">
           <div class="intel-title-group">
-            <h2 id="v5SituationalTitle">V5 7-Zone Situational Matrix &amp; Blowup Forensics</h2>
-            <span class="intel-panel-sub" id="v5SitSubtitle">ความแม่นยำจริงรายโซน &amp; รอยต่อ Session (60/40 Out-of-Sample Unseen) · ไม่รอครบ 500 ไม้ · ไม่แบนกลยุทธ์ถาวร</span>
+            <h2 id="v5SituationalTitle">V6.1 XAUUSD 7-Zone Situational Matrix &amp; Blowup Forensics</h2>
+            <button type="button" class="intel-info-btn" data-info="v61" aria-label="คำอธิบาย 7-Zone Matrix" title="ดูโครงสร้าง 7 โซนเวลา UTC และ Experiment Breakdown">i</button>
+            <span class="intel-panel-sub" id="v5SitSubtitle">ความแม่นยำจริงของ XAUUSD แยกตาม 7 โซนเวลา &amp; รอยต่อ Session · เทียบจุดเข้าของ Experiment ที่เลือก</span>
           </div>
           <div class="v5-sit-controls">
-            <div class="view-pills" role="group" aria-label="เลือกสินทรัพย์ V5 Matrix" id="v5SymbolPills">
-              <button type="button" class="view-pill active" data-v5sym="XAUUSD">XAUUSD</button>
-              <button type="button" class="view-pill" data-v5sym="BTCUSD">BTCUSD</button>
-              <button type="button" class="view-pill" data-v5sym="ETHUSD">ETHUSD</button>
-            </div>
-            <div class="segmented-tabs" role="tablist" aria-label="เลือกมุมมอง V5 Situational" id="v5SubTabs">
+            <span class="intel-locked-sym-pill" title="หน้า Intelligence ปรับให้โฟกัสเฉพาะ XAUUSD ตามความต้องการ">XAUUSD LOCKED</span>
+            <div class="segmented-tabs" role="tablist" aria-label="เลือกมุมมอง V6.1 Situational" id="v5SubTabs">
               <button type="button" class="seg-tab active" role="tab" aria-selected="true" data-v5tab="matrix">🎯 Accuracy by Situation (7 Zones)</button>
               <button type="button" class="seg-tab" role="tab" aria-selected="false" data-v5tab="forensics">💥 Zero-SL Blowup Forensics</button>
               <button type="button" class="seg-tab" role="tab" aria-selected="false" data-v5tab="memory">🧬 Regime Memory (No Ban)</button>
@@ -197,8 +192,12 @@
         </div>
 
         <div class="v5-summary-bar" id="v5SummaryBar"></div>
+
+        <!-- Selected Experiment 7-Zone Trade Breakdown Strip -->
+        <div class="intel-7zone-strip" id="exp7ZoneStrip"></div>
+
         <div id="v5SituationalBody" class="v5-sit-body">
-          <div style="padding:16px;color:var(--text-muted);">กำลังโหลด V5 7-Zone Matrix &amp; Forensics...</div>
+          <div style="padding:16px;color:var(--text-muted);">กำลังโหลด V6.1 XAUUSD 7-Zone Matrix &amp; Forensics...</div>
         </div>
       </section>
     </div>
@@ -207,7 +206,7 @@
     <div class="intel-modal-backdrop" id="infoModal" hidden role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
       <div class="intel-modal-card">
         <div class="intel-modal-head">
-          <strong id="infoModalTitle">คำอธิบายตัวชี้วัด (Quant Glossary)</strong>
+          <strong id="infoModalTitle">คำอธิบายตัวชี้วัด (XAUUSD Quant Glossary)</strong>
           <button type="button" class="intel-modal-close" id="btnCloseInfo" aria-label="ปิดหน้าต่างคำอธิบาย">✕</button>
         </div>
         <div class="intel-modal-body" id="infoModalBody"></div>
@@ -215,6 +214,6 @@
     </div>
   </div>
 
-  <script type="module" src="assets/intelligence.js"></script>
+  <script type="module" src="assets/intelligence.js?v=6.2.1"></script>
 </body>
 </html>
