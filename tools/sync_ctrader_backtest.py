@@ -490,15 +490,15 @@ def _utc_session_label(ms: int) -> str:
     hm = dt.hour * 60 + dt.minute
     if 0 <= hm < 420:
         return "ASIA"
-    if 420 <= hm < 510:
+    if 420 <= hm < 480:
         return "ASIA_TO_LONDON"
-    if 510 <= hm < 780:
+    if 480 <= hm < 750:
         return "LONDON"
-    if 780 <= hm < 900:
+    if 750 <= hm < 840:
         return "LONDON_TO_NY"
-    if 900 <= hm < 1200:
+    if 840 <= hm < 1230:
         return "NY"
-    if 1200 <= hm < 1320:
+    if 1230 <= hm < 1320:
         return "NY_TO_CLOSE"
     return "OVERNIGHT"
 
@@ -516,6 +516,8 @@ def build_strategy_analysis(
     """Generate structured Thai explanation (entry/exit rules & winning vs losing periods)."""
     p1 = raw_params.get("P1", raw_params.get("MinBodyPrice", 0))
     p2 = raw_params.get("P2", raw_params.get("HoldBars", 1))
+    p3 = raw_params.get("P3", 0)
+    p4 = raw_params.get("P4", 0)
     lots = raw_params.get("Lots", 0.01)
     sl = raw_params.get("StopLossPips", 0)
     tp = raw_params.get("TakeProfitPips", 0)
@@ -529,15 +531,26 @@ def build_strategy_analysis(
             f"Time Exit: ปิดสถานะอัตโนมัติเมื่อถือครบ {p2} แท่ง ({timeframe})",
             f"Risk Protection: Stop Loss = {sl} pips ($2.00) · Take Profit = {tp} pips ($4.00)",
         ]
+    elif strategy_code == "XAU_VOL_EDGE_V1":
+        entry_rules = [
+            "Zero-Lookahead [1]: กรองแท่งปิด M1 ที่มี Volatility Expansion (Range >= 1.2x ATR(14)) และ Body/Range >= 0.45",
+            f"Breakout + Trend Alignment: ทะลุ Donchian Lookback {int(p1) if p1 else 20} แท่ง ร่วมกับ EMA(20)/EMA(50) เรียงทิศ (Cooldown {int(p4) if p4 else 15} แท่ง)",
+            "Session & 3Y No-Trade Guard: เทรด 00:00–20:30 UTC เท่านั้น (ตัด ASIA_THURSDAY, LONDON_WEDNESDAY, NY_FRIDAY, Spread > $0.35 และช่วง Rollover 20:30+ UTC)",
+        ]
+        exit_rules = [
+            f"ATR Adaptive SL/TP: StopDistance = {p2}x ATR(14) · Take Profit = {p3}R ({lots} lot)",
+            "Breakeven Lock: เลื่อน SL กันทุนที่ราคาเข้าอัตโนมัติเมื่อกำไรถึง +1.2R",
+            "Daily Session Flat: ปิดทุกออเดอร์ที่เวลา 20:30 UTC เพื่อเลี่ยง Spread Spike ช่วงรอยต่อ NY_TO_CLOSE",
+        ]
     else:
         entry_rules = [log_meta["entry"]] if log_meta.get("entry") else [f"กลยุทธ์ {strategy_code} ({symbol} {timeframe}) ขนาด {lots} lot | P1={p1}, P2={p2}"]
         exit_rules = [log_meta["exit"]] if log_meta.get("exit") else [f"SL={sl} pips · TP={tp} pips"]
 
-    wins_list = [t for t in paired_trades if t["netProfit"] > 0]
-    losses_list = [t for t in paired_trades if t["netProfit"] < 0]
+    wins_list = sorted([t for t in paired_trades if t["netProfit"] > 0], key=lambda t: t["netProfit"], reverse=True)
+    losses_list = sorted([t for t in paired_trades if t["netProfit"] < 0], key=lambda t: t["netProfit"])
 
     win_lines: List[str] = []
-    for t in wins_list:
+    for t in wins_list[:15]:
         dt_s = datetime.fromtimestamp(t["open_ms"] / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         sess = _utc_session_label(t["open_ms"])
         dur = max(0, int((t["close_ms"] - t["open_ms"]) / 1000))
@@ -545,16 +558,21 @@ def build_strategy_analysis(
             f"PID#{t['positionId']} ({dt_s} · {sess}): {t['side']} ที่ {t['entryPrice']:.2f} ➔ {t['event']} ที่ {t['closePrice']:.2f} "
             f"(กำไรสุทธิ +${t['netProfit']:.2f} · ถือ {dur} วินาที)"
         )
+    if len(wins_list) > 15:
+        win_lines.append(f"... และไม้ชนะอื่นอีก {len(wins_list) - 15} ไม้ (รวมชนะทั้งหมด {len(wins_list)} ไม้)")
 
     loss_lines: List[str] = []
-    for t in losses_list:
+    for t in losses_list[:15]:
         dt_s = datetime.fromtimestamp(t["open_ms"] / 1000.0, tz=timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         sess = _utc_session_label(t["open_ms"])
         dur = max(0, int((t["close_ms"] - t["open_ms"]) / 1000))
         loss_lines.append(
             f"PID#{t['positionId']} ({dt_s} · {sess}): {t['side']} ที่ {t['entryPrice']:.2f} ➔ {t['event']} ที่ {t['closePrice']:.2f} "
-            f"(ขาดทุน -${abs(t['netProfit']):.2f} · แพ้ภายใน {dur} วินาที)"
+            f"(ขาดทุน -${abs(t['netProfit']):.2f} · ถือ {dur} วินาที)"
         )
+    if len(losses_list) > 15:
+        be_count = sum(1 for t in losses_list if -0.25 <= t["netProfit"] < 0)
+        loss_lines.append(f"... และไม้อื่นอีก {len(losses_list) - 15} ไม้ (รวม SL/BE {len(losses_list)} ไม้ · ในนี้เป็นไม้ Breakeven/Scratch [-$0.25..$0]: {be_count} ไม้)")
 
     if not win_lines:
         win_lines.append("ยังไม่มีไม้ชนะในรอบทดสอบนี้")
@@ -567,11 +585,30 @@ def build_strategy_analysis(
         f"ทดสอบ {symbol} ({timeframe}) รวม {metrics['total_trades']} ไม้ · ชนะ {metrics['wins']} ไม้ / แพ้ {metrics['losses']} ไม้ "
         f"(Win Rate {metrics['win_rate_pct']}%, PF {metrics['profit_factor']}) กำไรสุทธิ ${metrics['net_pnl_usd']:+.2f}"
     )
-    takeaway = (
-        f"ไม้ชนะทั้งหมดเกิดขึ้นในช่วง {', '.join(win_sessions) or '-'} (จังหวะไหลลงต่อเนื่องหลังแท่งทิ้งดิ่ง ≥ ${p1} แตะ TP $4.00 ภายในไม่กี่วินาที) "
-        f"ส่วนไม้แพ้ใน {', '.join(loss_sessions) or '-'} เกิดจากราคาดีดกลับทันที (V-Shape Rebound) ชน SL $2.00 ภายใน 0–1 วินาทีหลังเปิดแท่ง "
-        f"— รอบถัดไปควรเพิ่มระยะทดสอบเป็น 2020–2026 และทดสอบกรองช่วง Volatility Rebound หรือเพิ่ม SL Buffer ตาม ATR"
-    )
+
+    if strategy_code == "XAU_VOL_EDGE_V1":
+        be_scratches = sum(1 for t in losses_list if -0.25 <= t["netProfit"] < 0)
+        zone_pnl: Dict[str, float] = {}
+        for t in paired_trades:
+            z = _utc_session_label(t["open_ms"])
+            zone_pnl[z] = zone_pnl.get(z, 0.0) + t["netProfit"]
+        zone_summary = ", ".join(f"{k}: ${v:+.2f}" for k, v in sorted(zone_pnl.items(), key=lambda x: x[1], reverse=True))
+        takeaway = (
+            f"ผลแยกตามโซน UTC: [{zone_summary}] · กลยุทธ์ใช้ Asymmetric RR 1:{p3} + Breakeven 1.2R "
+            f"(มีไม้กันทุน Breakeven/Scratch {be_scratches} ไม้จาก {metrics['losses']} ไม้ติดลบเล็กน้อยหลังหักค่าคอมฯ $0.08/0.01 lot) "
+            f"ช่วยให้ไม้ Breakout ที่วิ่งยาวทำกำไรเฉลี่ยชดเชยไม้ SL/BE ได้สุทธิ ${metrics['net_pnl_usd']:+.2f}"
+        )
+    elif strategy_code == "PREV_DOWN_SELL":
+        takeaway = (
+            f"ไม้ชนะทั้งหมดเกิดขึ้นในช่วง {', '.join(win_sessions) or '-'} (จังหวะไหลลงต่อเนื่องหลังแท่งทิ้งดิ่ง >= ${p1} แตะ TP $4.00 ภายในไม่กี่วินาที) "
+            f"ส่วนไม้แพ้ใน {', '.join(loss_sessions) or '-'} เกิดจากราคาดีดกลับทันที (V-Shape Rebound) ชน SL $2.00 ภายใน 0–1 วินาทีหลังเปิดแท่ง "
+            f"— รอบถัดไปควรเพิ่มระยะทดสอบเป็น 2020–2026 และทดสอบกรองช่วง Volatility Rebound หรือเพิ่ม SL Buffer ตาม ATR"
+        )
+    else:
+        takeaway = (
+            f"ไม้ชนะอยู่ในช่วง {', '.join(win_sessions) or '-'} และไม้แพ้อยู่ในช่วง {', '.join(loss_sessions) or '-'} "
+            f"— สรุป Net ${metrics['net_pnl_usd']:+.2f} (PF {metrics['profit_factor']}, MaxDD -${metrics['max_drawdown_usd']:.2f})"
+        )
 
     return {
         "summary": summary,

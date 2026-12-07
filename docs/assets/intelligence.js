@@ -159,7 +159,7 @@ function parseRunEvents(rawEvents, initialBalance = 1000) {
       continue;
     }
 
-    const isClose = ev.closePrice != null || (ev.event && ev.event !== 'Create Position');
+    const isClose = ev.event !== 'Create Position' && (ev.closePrice != null || ev.balance != null);
     if (!isClose) continue;
 
     const openEv = openMap.get(pid);

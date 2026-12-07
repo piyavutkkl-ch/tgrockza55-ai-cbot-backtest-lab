@@ -1,0 +1,934 @@
+Info | CBot instance [BacktestLab, XAUUSD, m1] started.
+01/11/2569 23:01:00.560 | Info | Strategy: XAUUSD Volatility Expansion Breakout + 7-Zone Edge Guard v1 — XAU_VOL_EDGE_V1
+01/11/2569 23:01:00.560 | Info | Theory: ผสาน STR-004 Volatility Expansion Breakout (แชมป์ OOS จาก 7-Zone Matrix) เข้ากับตัวกรองช่วงเวลา: หลีกเลี่ยงช่อง No-Trade ของ XAUUSD 3Y Baseline (ASIA_THURSDAY, LONDON_WEDNESDAY, NY_FRIDAY), ตัดโซน Rollover/Overnight หลัง 20:30 UTC และกัน Spread Spike > $0.35 พร้อมวาง SL ตาม ATR(14) + Breakeven 1.2R
+01/11/2569 23:01:00.560 | Info |   Lookback = 20
+01/11/2569 23:01:00.560 | Info |   SlAtrMult = 2.5
+01/11/2569 23:01:00.560 | Info |   RewardRisk = 2.5
+01/11/2569 23:01:00.560 | Info |   CooldownBars = 15
+01/11/2569 23:01:00.560 | Info |   Entry: 1. Session & Day Guard: อนุญาตเฉพาะชั่วโมง 00:00–20:30 UTC (หลีกเลี่ยง Rollover 20:30+ UTC), ตัด ASIA_THURSDAY, LONDON_WEDNESDAY และ NY_FRIDAY
+01/11/2569 23:01:00.560 | Info |   Entry: 2. Spread & Cooldown Guard: Spread ปัจจุบัน <= $0.35 และเว้นระยะ Cooldown อย่างน้อย 15 แท่ง M1
+01/11/2569 23:01:00.560 | Info |   Entry: 3. Volatility Expansion (แท่งปิด [1]): Range[1] >= 1.2 x ATR(14) และสัดส่วนเนื้อแท่ง Body[1]/Range[1] >= 0.45
+01/11/2569 23:01:00.560 | Info |   Entry: 4. Breakout + Trend Alignment: Close[1] ทะลุ HighestHigh/LowestLow ย้อนหลัง 20 แท่ง และเรียงตัวตาม EMA(20)/EMA(50)
+01/11/2569 23:01:00.560 | Info |   Exit:  ATR Adaptive SL: StopDistance = 2.5 x ATR(14) · Take Profit = 2.5R
+01/11/2569 23:01:00.560 | Info |   Exit:  Breakeven Protection: เลื่อน SL กันทุนอัตโนมัติเมื่อกำไรถึง +1.2R
+01/11/2569 23:01:00.560 | Info |   Exit:  Session Cutoff: ปิดสถานะทั้งหมดก่อนช่วง Rollover (20:30 UTC)
+02/11/2569 00:38:00.039 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 42.2, TP: 105.5)
+02/11/2569 00:38:00.039 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 42.2, TP: 105.5) SUCCEEDED, Position PID1
+02/11/2569 01:04:00.060 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 85.9, TP: 214.8)
+02/11/2569 01:04:00.060 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 85.9, TP: 214.8) SUCCEEDED, Position PID2
+02/11/2569 01:15:00.106 | Trade | Modifying position PID2 (SL: 3903.66, TP: 3925.14)
+02/11/2569 01:15:00.106 | Trade | → Modifying position PID2 (SL: 3903.66, TP: 3925.14) SUCCEEDED, Position PID2
+02/11/2569 02:53:00.149 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 61.3, TP: 153.2)
+02/11/2569 02:53:00.149 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 61.3, TP: 153.2) SUCCEEDED, Position PID3
+02/11/2569 03:40:00.066 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 36.9, TP: 92.2)
+02/11/2569 03:40:00.066 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 36.9, TP: 92.2) SUCCEEDED, Position PID4
+02/11/2569 04:09:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 38.1, TP: 95.2)
+02/11/2569 04:09:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 38.1, TP: 95.2) SUCCEEDED, Position PID5
+02/11/2569 04:36:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 31.2, TP: 78)
+02/11/2569 04:36:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 31.2, TP: 78) SUCCEEDED, Position PID6
+02/11/2569 05:30:00.083 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 35.5, TP: 88.8)
+02/11/2569 05:30:00.083 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 35.5, TP: 88.8) SUCCEEDED, Position PID7
+02/11/2569 05:37:00.129 | Trade | Modifying position PID7 (SL: 3909.58, TP: 3918.46)
+02/11/2569 05:37:00.129 | Trade | → Modifying position PID7 (SL: 3909.58, TP: 3918.46) SUCCEEDED, Position PID7
+02/11/2569 06:26:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 39.9, TP: 99.8)
+02/11/2569 06:26:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 39.9, TP: 99.8) SUCCEEDED, Position PID8
+02/11/2569 06:48:00.000 | Trade | Modifying position PID8 (SL: 3909.95, TP: 3899.97)
+02/11/2569 06:48:00.000 | Trade | → Modifying position PID8 (SL: 3909.95, TP: 3899.97) SUCCEEDED, Position PID8
+02/11/2569 07:34:00.047 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 43.4, TP: 108.5)
+02/11/2569 07:34:00.047 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 43.4, TP: 108.5) SUCCEEDED, Position PID9
+02/11/2569 08:17:00.020 | Trade | Modifying position PID9 (SL: 3902.51, TP: 3891.66)
+02/11/2569 08:17:00.020 | Trade | → Modifying position PID9 (SL: 3902.51, TP: 3891.66) SUCCEEDED, Position PID9
+02/11/2569 10:30:00.049 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.6, TP: 96.5)
+02/11/2569 10:30:00.049 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.6, TP: 96.5) SUCCEEDED, Position PID10
+02/11/2569 11:03:00.252 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 32.9, TP: 82.2)
+02/11/2569 11:03:00.252 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 32.9, TP: 82.2) SUCCEEDED, Position PID11
+02/11/2569 11:25:00.185 | Trade | Modifying position PID11 (SL: 3900.52, TP: 3908.74)
+02/11/2569 11:25:00.185 | Trade | → Modifying position PID11 (SL: 3900.52, TP: 3908.74) SUCCEEDED, Position PID11
+02/11/2569 12:04:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8)
+02/11/2569 12:04:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8) SUCCEEDED, Position PID12
+02/11/2569 12:34:00.091 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8)
+02/11/2569 12:34:00.091 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8) SUCCEEDED, Position PID13
+02/11/2569 13:02:00.108 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.6, TP: 114)
+02/11/2569 13:02:00.108 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.6, TP: 114) SUCCEEDED, Position PID14
+02/11/2569 13:38:00.080 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 73.8, TP: 184.5)
+02/11/2569 13:38:00.080 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 73.8, TP: 184.5) SUCCEEDED, Position PID15
+02/11/2569 13:40:00.235 | Trade | Modifying position PID15 (SL: 3919.97, TP: 3938.41)
+02/11/2569 13:40:00.235 | Trade | → Modifying position PID15 (SL: 3919.97, TP: 3938.41) SUCCEEDED, Position PID15
+02/11/2569 14:32:00.063 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 73.2, TP: 183)
+02/11/2569 14:32:00.063 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 73.2, TP: 183) SUCCEEDED, Position PID16
+02/11/2569 14:37:00.111 | Trade | Modifying position PID16 (SL: 3950.94, TP: 3969.24)
+02/11/2569 14:37:00.111 | Trade | → Modifying position PID16 (SL: 3950.94, TP: 3969.24) SUCCEEDED, Position PID16
+02/11/2569 16:16:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 47, TP: 117.5)
+02/11/2569 16:16:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 47, TP: 117.5) SUCCEEDED, Position PID17
+02/11/2569 16:37:00.219 | Trade | Modifying position PID17 (SL: 3962.88, TP: 3974.63)
+02/11/2569 16:37:00.219 | Trade | → Modifying position PID17 (SL: 3962.88, TP: 3974.63) SUCCEEDED, Position PID17
+02/11/2569 17:27:00.111 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8)
+02/11/2569 17:27:00.111 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8) SUCCEEDED, Position PID18
+02/11/2569 17:34:00.008 | Trade | Modifying position PID18 (SL: 3962.91, TP: 3953.83)
+02/11/2569 17:34:00.008 | Trade | → Modifying position PID18 (SL: 3962.91, TP: 3953.83) SUCCEEDED, Position PID18
+02/11/2569 18:32:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 34.2, TP: 85.5)
+02/11/2569 18:32:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 34.2, TP: 85.5) SUCCEEDED, Position PID19
+02/11/2569 18:44:00.479 | Trade | Modifying position PID19 (SL: 3958.53, TP: 3949.98)
+02/11/2569 18:44:00.479 | Trade | → Modifying position PID19 (SL: 3958.53, TP: 3949.98) SUCCEEDED, Position PID19
+02/11/2569 19:46:00.240 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 33.1, TP: 82.8)
+02/11/2569 19:46:00.240 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 33.1, TP: 82.8) SUCCEEDED, Position PID20
+03/11/2569 00:04:00.123 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 31.6, TP: 79)
+03/11/2569 00:04:00.123 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 31.6, TP: 79) SUCCEEDED, Position PID21
+03/11/2569 00:19:00.200 | Trade | Modifying position PID21 (SL: 3951.24, TP: 3959.14)
+03/11/2569 00:19:00.200 | Trade | → Modifying position PID21 (SL: 3951.24, TP: 3959.14) SUCCEEDED, Position PID21
+03/11/2569 00:38:00.124 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 48.7, TP: 121.8)
+03/11/2569 00:38:00.124 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 48.7, TP: 121.8) SUCCEEDED, Position PID22
+03/11/2569 01:36:00.138 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 66.8, TP: 167)
+03/11/2569 01:36:00.138 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 66.8, TP: 167) SUCCEEDED, Position PID23
+03/11/2569 03:16:00.000 | Trade | Modifying position PID23 (SL: 3948.68, TP: 3931.98)
+03/11/2569 03:16:00.000 | Trade | → Modifying position PID23 (SL: 3948.68, TP: 3931.98) SUCCEEDED, Position PID23
+03/11/2569 03:33:00.111 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50.2, TP: 125.5)
+03/11/2569 03:33:00.111 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50.2, TP: 125.5) SUCCEEDED, Position PID24
+03/11/2569 03:53:00.222 | Trade | Modifying position PID24 (SL: 3931.17, TP: 3918.62)
+03/11/2569 03:53:00.222 | Trade | → Modifying position PID24 (SL: 3931.17, TP: 3918.62) SUCCEEDED, Position PID24
+03/11/2569 04:37:00.124 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 35.4, TP: 88.5)
+03/11/2569 04:37:00.124 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 35.4, TP: 88.5) SUCCEEDED, Position PID25
+03/11/2569 05:30:00.015 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.6, TP: 96.5)
+03/11/2569 05:30:00.015 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.6, TP: 96.5) SUCCEEDED, Position PID26
+03/11/2569 06:46:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 52.4, TP: 131)
+03/11/2569 06:46:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 52.4, TP: 131) SUCCEEDED, Position PID27
+03/11/2569 07:14:00.093 | Trade | Modifying position PID27 (SL: 3917.02, TP: 3903.92)
+03/11/2569 07:14:00.093 | Trade | → Modifying position PID27 (SL: 3917.02, TP: 3903.92) SUCCEEDED, Position PID27
+03/11/2569 09:02:00.042 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 41.2, TP: 103)
+03/11/2569 09:02:00.042 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 41.2, TP: 103) SUCCEEDED, Position PID28
+03/11/2569 09:37:00.105 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 34, TP: 85)
+03/11/2569 09:37:00.105 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 34, TP: 85) SUCCEEDED, Position PID29
+03/11/2569 10:30:00.017 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 32.6, TP: 81.5)
+03/11/2569 10:30:00.017 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 32.6, TP: 81.5) SUCCEEDED, Position PID30
+03/11/2569 11:10:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 42.7, TP: 106.8)
+03/11/2569 11:10:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 42.7, TP: 106.8) SUCCEEDED, Position PID31
+03/11/2569 11:31:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 34.8, TP: 87)
+03/11/2569 11:31:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 34.8, TP: 87) SUCCEEDED, Position PID32
+03/11/2569 12:04:00.266 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 34.6, TP: 86.5)
+03/11/2569 12:04:00.266 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 34.6, TP: 86.5) SUCCEEDED, Position PID33
+03/11/2569 12:25:00.218 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 63.3, TP: 158.2)
+03/11/2569 12:25:00.218 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 63.3, TP: 158.2) SUCCEEDED, Position PID34
+03/11/2569 12:50:00.166 | Trade | Modifying position PID34 (SL: 3915.21, TP: 3931.03)
+03/11/2569 12:50:00.166 | Trade | → Modifying position PID34 (SL: 3915.21, TP: 3931.03) SUCCEEDED, Position PID34
+03/11/2569 13:07:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 71.5, TP: 178.8)
+03/11/2569 13:07:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 71.5, TP: 178.8) SUCCEEDED, Position PID35
+03/11/2569 13:27:00.038 | Trade | Modifying position PID35 (SL: 3935.78, TP: 3953.66)
+03/11/2569 13:27:00.038 | Trade | → Modifying position PID35 (SL: 3935.78, TP: 3953.66) SUCCEEDED, Position PID35
+03/11/2569 14:25:00.118 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 64, TP: 160)
+03/11/2569 14:25:00.118 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 64, TP: 160) SUCCEEDED, Position PID36
+03/11/2569 15:02:00.178 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 65.5, TP: 163.8)
+03/11/2569 15:02:00.178 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 65.5, TP: 163.8) SUCCEEDED, Position PID37
+03/11/2569 15:19:00.218 | Trade | Modifying position PID37 (SL: 3939.57, TP: 3923.19)
+03/11/2569 15:19:00.218 | Trade | → Modifying position PID37 (SL: 3939.57, TP: 3923.19) SUCCEEDED, Position PID37
+03/11/2569 16:34:00.148 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8)
+03/11/2569 16:34:00.148 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36.3, TP: 90.8) SUCCEEDED, Position PID38
+03/11/2569 18:40:00.332 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 32.4, TP: 81)
+03/11/2569 18:40:00.332 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 32.4, TP: 81) SUCCEEDED, Position PID39
+03/11/2569 19:22:00.168 | Trade | Modifying position PID39 (SL: 3928.2, TP: 3920.1)
+03/11/2569 19:22:00.168 | Trade | → Modifying position PID39 (SL: 3928.2, TP: 3920.1) SUCCEEDED, Position PID39
+04/11/2569 00:32:00.066 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 86.1, TP: 215.2)
+04/11/2569 00:32:00.066 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 86.1, TP: 215.2) SUCCEEDED, Position PID40
+04/11/2569 01:16:00.206 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 125.7, TP: 314.2)
+04/11/2569 01:16:00.206 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 125.7, TP: 314.2) SUCCEEDED, Position PID41
+04/11/2569 01:38:00.282 | Trade | Modifying position PID41 (SL: 3944.84, TP: 3976.26)
+04/11/2569 01:38:00.282 | Trade | → Modifying position PID41 (SL: 3944.84, TP: 3976.26) SUCCEEDED, Position PID41
+04/11/2569 02:06:00.338 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 68, TP: 170)
+04/11/2569 02:06:00.338 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 68, TP: 170) SUCCEEDED, Position PID42
+04/11/2569 03:02:00.036 | Trade | Modifying position PID42 (SL: 3939.58, TP: 3922.58)
+04/11/2569 03:02:00.036 | Trade | → Modifying position PID42 (SL: 3939.58, TP: 3922.58) SUCCEEDED, Position PID42
+04/11/2569 04:06:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 57.9, TP: 144.8)
+04/11/2569 04:06:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 57.9, TP: 144.8) SUCCEEDED, Position PID43
+04/11/2569 04:47:00.165 | Trade | Modifying position PID43 (SL: 3943.27, TP: 3957.75)
+04/11/2569 04:47:00.165 | Trade | → Modifying position PID43 (SL: 3943.27, TP: 3957.75) SUCCEEDED, Position PID43
+04/11/2569 05:31:00.048 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 80.4, TP: 201)
+04/11/2569 05:31:00.048 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 80.4, TP: 201) SUCCEEDED, Position PID44
+04/11/2569 05:36:00.000 | Trade | Modifying position PID44 (SL: 3963.95, TP: 3984.05)
+04/11/2569 05:36:00.000 | Trade | → Modifying position PID44 (SL: 3963.95, TP: 3984.05) SUCCEEDED, Position PID44
+04/11/2569 05:55:00.109 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 119.4, TP: 298.5)
+04/11/2569 05:55:00.109 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 119.4, TP: 298.5) SUCCEEDED, Position PID45
+04/11/2569 06:54:00.001 | Trade | Modifying position PID45 (SL: 4006.68, TP: 4036.53)
+04/11/2569 06:54:00.001 | Trade | → Modifying position PID45 (SL: 4006.68, TP: 4036.53) SUCCEEDED, Position PID45
+04/11/2569 16:35:00.127 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 49.1, TP: 122.8)
+04/11/2569 16:35:00.127 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 49.1, TP: 122.8) SUCCEEDED, Position PID46
+04/11/2569 16:40:00.038 | Trade | Modifying position PID46 (SL: 4048.41, TP: 4060.69)
+04/11/2569 16:40:00.038 | Trade | → Modifying position PID46 (SL: 4048.41, TP: 4060.69) SUCCEEDED, Position PID46
+04/11/2569 17:33:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 40.2, TP: 100.5)
+04/11/2569 17:33:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 40.2, TP: 100.5) SUCCEEDED, Position PID47
+04/11/2569 18:39:00.169 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 41.6, TP: 104)
+04/11/2569 18:39:00.169 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 41.6, TP: 104) SUCCEEDED, Position PID48
+04/11/2569 19:34:00.036 | Trade | Modifying position PID48 (SL: 4061.65, TP: 4051.25)
+04/11/2569 19:34:00.036 | Trade | → Modifying position PID48 (SL: 4061.65, TP: 4051.25) SUCCEEDED, Position PID48
+05/11/2569 08:09:00.212 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 56.5, TP: 141.2)
+05/11/2569 08:09:00.212 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 56.5, TP: 141.2) SUCCEEDED, Position PID49
+05/11/2569 08:53:00.640 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 40.2, TP: 100.5)
+05/11/2569 08:53:00.640 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 40.2, TP: 100.5) SUCCEEDED, Position PID50
+05/11/2569 09:44:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 47.1, TP: 117.8)
+05/11/2569 09:44:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 47.1, TP: 117.8) SUCCEEDED, Position PID51
+05/11/2569 10:53:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 38.8, TP: 97)
+05/11/2569 10:53:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 38.8, TP: 97) SUCCEEDED, Position PID52
+05/11/2569 11:16:00.158 | Trade | Modifying position PID52 (SL: 4130.07, TP: 4139.76)
+05/11/2569 11:16:00.158 | Trade | → Modifying position PID52 (SL: 4130.07, TP: 4139.76) SUCCEEDED, Position PID52
+05/11/2569 12:02:00.197 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 49.7, TP: 124.2)
+05/11/2569 12:02:00.197 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 49.7, TP: 124.2) SUCCEEDED, Position PID53
+05/11/2569 12:30:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 42.5, TP: 106.2)
+05/11/2569 12:30:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 42.5, TP: 106.2) SUCCEEDED, Position PID54
+05/11/2569 12:37:00.073 | Trade | Modifying position PID54 (SL: 4124.25, TP: 4113.63)
+05/11/2569 12:37:00.073 | Trade | → Modifying position PID54 (SL: 4124.25, TP: 4113.63) SUCCEEDED, Position PID54
+05/11/2569 13:48:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 66.6, TP: 166.5)
+05/11/2569 13:48:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 66.6, TP: 166.5) SUCCEEDED, Position PID55
+05/11/2569 14:34:00.069 | Trade | Modifying position PID55 (SL: 4124.83, TP: 4141.47)
+05/11/2569 14:34:00.069 | Trade | → Modifying position PID55 (SL: 4124.83, TP: 4141.47) SUCCEEDED, Position PID55
+05/11/2569 15:53:00.159 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 113.6, TP: 284)
+05/11/2569 15:53:00.159 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 113.6, TP: 284) SUCCEEDED, Position PID56
+05/11/2569 15:55:00.065 | Trade | Modifying position PID56 (SL: 4095.81, TP: 4067.41)
+05/11/2569 15:55:00.065 | Trade | → Modifying position PID56 (SL: 4095.81, TP: 4067.41) SUCCEEDED, Position PID56
+05/11/2569 16:36:00.082 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 91.1, TP: 227.8)
+05/11/2569 16:36:00.082 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 91.1, TP: 227.8) SUCCEEDED, Position PID57
+05/11/2569 16:54:00.043 | Trade | Modifying position PID57 (SL: 4116.24, TP: 4139.01)
+05/11/2569 16:54:00.043 | Trade | → Modifying position PID57 (SL: 4116.24, TP: 4139.01) SUCCEEDED, Position PID57
+05/11/2569 17:32:00.217 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 55.5, TP: 138.8)
+05/11/2569 17:32:00.217 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 55.5, TP: 138.8) SUCCEEDED, Position PID58
+05/11/2569 18:01:00.102 | Trade | Modifying position PID58 (SL: 4108.32, TP: 4094.43)
+05/11/2569 18:01:00.102 | Trade | → Modifying position PID58 (SL: 4108.32, TP: 4094.43) SUCCEEDED, Position PID58
+05/11/2569 19:45:00.040 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 71.2, TP: 178)
+05/11/2569 19:45:00.040 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 71.2, TP: 178) SUCCEEDED, Position PID59
+06/11/2569 01:18:00.232 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 108.8, TP: 272)
+06/11/2569 01:18:00.232 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 108.8, TP: 272) SUCCEEDED, Position PID60
+06/11/2569 01:28:00.000 | Trade | Modifying position PID60 (SL: 4084.77, TP: 4057.57)
+06/11/2569 01:28:00.000 | Trade | → Modifying position PID60 (SL: 4084.77, TP: 4057.57) SUCCEEDED, Position PID60
+06/11/2569 03:09:00.189 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 92.6, TP: 231.5)
+06/11/2569 03:09:00.189 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 92.6, TP: 231.5) SUCCEEDED, Position PID61
+06/11/2569 03:41:00.001 | Trade | Modifying position PID61 (SL: 4054.04, TP: 4030.89)
+06/11/2569 03:41:00.001 | Trade | → Modifying position PID61 (SL: 4054.04, TP: 4030.89) SUCCEEDED, Position PID61
+06/11/2569 07:55:00.133 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 68.3, TP: 170.8)
+06/11/2569 07:55:00.133 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 68.3, TP: 170.8) SUCCEEDED, Position PID62
+06/11/2569 08:18:00.240 | Trade | Modifying position PID62 (SL: 4054.52, TP: 4071.6)
+06/11/2569 08:18:00.240 | Trade | → Modifying position PID62 (SL: 4054.52, TP: 4071.6) SUCCEEDED, Position PID62
+06/11/2569 08:51:00.572 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 45.9, TP: 114.8)
+06/11/2569 08:51:00.572 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 45.9, TP: 114.8) SUCCEEDED, Position PID63
+06/11/2569 10:03:00.103 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.6, TP: 96.5)
+06/11/2569 10:03:00.103 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.6, TP: 96.5) SUCCEEDED, Position PID64
+06/11/2569 10:25:00.151 | Trade | Modifying position PID64 (SL: 4070.65, TP: 4061)
+06/11/2569 10:25:00.151 | Trade | → Modifying position PID64 (SL: 4070.65, TP: 4061) SUCCEEDED, Position PID64
+06/11/2569 10:51:00.122 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 37.7, TP: 94.2)
+06/11/2569 10:51:00.122 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 37.7, TP: 94.2) SUCCEEDED, Position PID65
+06/11/2569 12:01:00.125 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50.7, TP: 126.8)
+06/11/2569 12:01:00.125 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50.7, TP: 126.8) SUCCEEDED, Position PID66
+06/11/2569 12:24:00.198 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 50.7, TP: 126.8)
+06/11/2569 12:24:00.198 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 50.7, TP: 126.8) SUCCEEDED, Position PID67
+06/11/2569 12:46:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 57.6, TP: 144)
+06/11/2569 12:46:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 57.6, TP: 144) SUCCEEDED, Position PID68
+06/11/2569 13:31:00.148 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 143.1, TP: 357.8)
+06/11/2569 13:31:00.148 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 143.1, TP: 357.8) SUCCEEDED, Position PID69
+06/11/2569 14:06:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 86.9, TP: 217.2)
+06/11/2569 14:06:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 86.9, TP: 217.2) SUCCEEDED, Position PID70
+06/11/2569 15:11:00.172 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 80.1, TP: 200.2)
+06/11/2569 15:11:00.172 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 80.1, TP: 200.2) SUCCEEDED, Position PID71
+09/11/2569 00:11:00.112 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 81.6, TP: 204)
+09/11/2569 00:11:00.112 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 81.6, TP: 204) SUCCEEDED, Position PID72
+09/11/2569 00:33:00.189 | Trade | Modifying position PID72 (SL: 4071.29, TP: 4091.69)
+09/11/2569 00:33:00.189 | Trade | → Modifying position PID72 (SL: 4071.29, TP: 4091.69) SUCCEEDED, Position PID72
+09/11/2569 01:41:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 92.3, TP: 230.8)
+09/11/2569 01:41:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 92.3, TP: 230.8) SUCCEEDED, Position PID73
+09/11/2569 02:07:00.359 | Trade | Modifying position PID73 (SL: 4117.86, TP: 4140.93)
+09/11/2569 02:07:00.359 | Trade | → Modifying position PID73 (SL: 4117.86, TP: 4140.93) SUCCEEDED, Position PID73
+09/11/2569 03:05:00.124 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50.5, TP: 126.2)
+09/11/2569 03:05:00.124 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50.5, TP: 126.2) SUCCEEDED, Position PID74
+09/11/2569 03:56:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.2, TP: 113)
+09/11/2569 03:56:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.2, TP: 113) SUCCEEDED, Position PID75
+09/11/2569 04:19:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 34.8, TP: 87)
+09/11/2569 04:19:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 34.8, TP: 87) SUCCEEDED, Position PID76
+09/11/2569 04:31:00.167 | Trade | Modifying position PID76 (SL: 4121.3, TP: 4130)
+09/11/2569 04:31:00.167 | Trade | → Modifying position PID76 (SL: 4121.3, TP: 4130) SUCCEEDED, Position PID76
+09/11/2569 06:30:00.049 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 51.9, TP: 129.8)
+09/11/2569 06:30:00.049 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 51.9, TP: 129.8) SUCCEEDED, Position PID77
+09/11/2569 07:05:00.138 | Trade | Modifying position PID77 (SL: 4112.57, TP: 4099.59)
+09/11/2569 07:05:00.138 | Trade | → Modifying position PID77 (SL: 4112.57, TP: 4099.59) SUCCEEDED, Position PID77
+09/11/2569 07:34:00.400 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 57.8, TP: 144.5)
+09/11/2569 07:34:00.400 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 57.8, TP: 144.5) SUCCEEDED, Position PID78
+09/11/2569 07:48:00.001 | Trade | Modifying position PID78 (SL: 4095.81, TP: 4081.36)
+09/11/2569 07:48:00.001 | Trade | → Modifying position PID78 (SL: 4095.81, TP: 4081.36) SUCCEEDED, Position PID78
+09/11/2569 08:35:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44.8, TP: 112)
+09/11/2569 08:35:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44.8, TP: 112) SUCCEEDED, Position PID79
+09/11/2569 11:03:00.049 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 32.8, TP: 82)
+09/11/2569 11:03:00.049 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 32.8, TP: 82) SUCCEEDED, Position PID80
+09/11/2569 11:18:00.127 | Trade | Modifying position PID80 (SL: 4101.11, TP: 4109.3)
+09/11/2569 11:18:00.127 | Trade | → Modifying position PID80 (SL: 4101.11, TP: 4109.3) SUCCEEDED, Position PID80
+09/11/2569 11:40:00.078 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44.4, TP: 111)
+09/11/2569 11:40:00.078 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44.4, TP: 111) SUCCEEDED, Position PID81
+09/11/2569 12:19:00.653 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 36.2, TP: 90.5)
+09/11/2569 12:19:00.653 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 36.2, TP: 90.5) SUCCEEDED, Position PID82
+09/11/2569 12:38:00.209 | Trade | Modifying position PID82 (SL: 4111.47, TP: 4120.52)
+09/11/2569 12:38:00.209 | Trade | → Modifying position PID82 (SL: 4111.47, TP: 4120.52) SUCCEEDED, Position PID82
+09/11/2569 13:19:00.132 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 66.4, TP: 166)
+09/11/2569 13:19:00.132 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 66.4, TP: 166) SUCCEEDED, Position PID83
+09/11/2569 16:12:00.002 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 51.1, TP: 127.8)
+09/11/2569 16:12:00.002 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 51.1, TP: 127.8) SUCCEEDED, Position PID84
+09/11/2569 16:46:00.039 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 41.6, TP: 104)
+09/11/2569 16:46:00.039 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 41.6, TP: 104) SUCCEEDED, Position PID85
+09/11/2569 16:51:00.000 | Trade | Modifying position PID85 (SL: 4112.04, TP: 4101.64)
+09/11/2569 16:51:00.000 | Trade | → Modifying position PID85 (SL: 4112.04, TP: 4101.64) SUCCEEDED, Position PID85
+09/11/2569 17:16:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 35.5, TP: 88.8)
+09/11/2569 17:16:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 35.5, TP: 88.8) SUCCEEDED, Position PID86
+09/11/2569 19:43:00.049 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 106.8, TP: 267)
+09/11/2569 19:43:00.049 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 106.8, TP: 267) SUCCEEDED, Position PID87
+09/11/2569 20:15:00.132 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 69, TP: 172.5)
+09/11/2569 20:15:00.132 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 69, TP: 172.5) SUCCEEDED, Position PID88
+09/11/2569 20:30:00.163 | Trade | Closing position PID88 (Volume: 1)
+09/11/2569 20:30:00.163 | Trade | → Closing position PID88 (Volume: 1) SUCCEEDED
+10/11/2569 00:02:00.083 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 33.1, TP: 82.8)
+10/11/2569 00:02:00.083 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 33.1, TP: 82.8) SUCCEEDED, Position PID89
+10/11/2569 00:18:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.4, TP: 113.5)
+10/11/2569 00:18:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.4, TP: 113.5) SUCCEEDED, Position PID90
+10/11/2569 00:33:00.085 | Trade | Modifying position PID90 (SL: 4130.62, TP: 4119.26)
+10/11/2569 00:33:00.085 | Trade | → Modifying position PID90 (SL: 4130.62, TP: 4119.26) SUCCEEDED, Position PID90
+10/11/2569 01:28:00.069 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 76.5, TP: 191.2)
+10/11/2569 01:28:00.069 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 76.5, TP: 191.2) SUCCEEDED, Position PID91
+10/11/2569 01:50:00.114 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 69.1, TP: 172.8)
+10/11/2569 01:50:00.114 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 69.1, TP: 172.8) SUCCEEDED, Position PID92
+10/11/2569 02:34:00.000 | Trade | Modifying position PID92 (SL: 4126.7, TP: 4109.42)
+10/11/2569 02:34:00.000 | Trade | → Modifying position PID92 (SL: 4126.7, TP: 4109.42) SUCCEEDED, Position PID92
+10/11/2569 05:22:00.182 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 37.8, TP: 94.5)
+10/11/2569 05:22:00.182 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 37.8, TP: 94.5) SUCCEEDED, Position PID93
+10/11/2569 05:30:00.214 | Trade | Modifying position PID93 (SL: 4119.14, TP: 4128.59)
+10/11/2569 05:30:00.214 | Trade | → Modifying position PID93 (SL: 4119.14, TP: 4128.59) SUCCEEDED, Position PID93
+10/11/2569 05:44:00.134 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 66.3, TP: 165.8)
+10/11/2569 05:44:00.134 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 66.3, TP: 165.8) SUCCEEDED, Position PID94
+10/11/2569 08:16:00.149 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44.4, TP: 111)
+10/11/2569 08:16:00.149 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44.4, TP: 111) SUCCEEDED, Position PID95
+10/11/2569 09:01:00.131 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 66.8, TP: 167)
+10/11/2569 09:01:00.131 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 66.8, TP: 167) SUCCEEDED, Position PID96
+10/11/2569 09:11:00.168 | Trade | Modifying position PID96 (SL: 4102.72, TP: 4086.02)
+10/11/2569 09:11:00.168 | Trade | → Modifying position PID96 (SL: 4102.72, TP: 4086.02) SUCCEEDED, Position PID96
+10/11/2569 10:21:00.227 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.3, TP: 113.2)
+10/11/2569 10:21:00.227 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.3, TP: 113.2) SUCCEEDED, Position PID97
+10/11/2569 11:02:00.034 | Trade | Modifying position PID97 (SL: 4078.64, TP: 4067.32)
+10/11/2569 11:02:00.034 | Trade | → Modifying position PID97 (SL: 4078.64, TP: 4067.32) SUCCEEDED, Position PID97
+10/11/2569 13:25:00.177 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 58.2, TP: 145.5)
+10/11/2569 13:25:00.177 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 58.2, TP: 145.5) SUCCEEDED, Position PID98
+10/11/2569 14:28:00.106 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 73.1, TP: 182.8)
+10/11/2569 14:28:00.106 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 73.1, TP: 182.8) SUCCEEDED, Position PID99
+10/11/2569 14:43:00.062 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 88.8, TP: 222)
+10/11/2569 14:43:00.062 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 88.8, TP: 222) SUCCEEDED, Position PID100
+10/11/2569 15:33:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 53.6, TP: 134)
+10/11/2569 15:33:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 53.6, TP: 134) SUCCEEDED, Position PID101
+10/11/2569 15:51:00.338 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 60.6, TP: 151.5)
+10/11/2569 15:51:00.338 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 60.6, TP: 151.5) SUCCEEDED, Position PID102
+10/11/2569 16:21:00.109 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 59.3, TP: 148.2)
+10/11/2569 16:21:00.109 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 59.3, TP: 148.2) SUCCEEDED, Position PID103
+10/11/2569 16:40:00.172 | Trade | Modifying position PID103 (SL: 4029.22, TP: 4014.39)
+10/11/2569 16:40:00.172 | Trade | → Modifying position PID103 (SL: 4029.22, TP: 4014.39) SUCCEEDED, Position PID103
+10/11/2569 16:49:00.098 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 62.3, TP: 155.8)
+10/11/2569 16:49:00.098 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 62.3, TP: 155.8) SUCCEEDED, Position PID104
+10/11/2569 17:38:00.073 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 41.4, TP: 103.5)
+10/11/2569 17:38:00.073 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 41.4, TP: 103.5) SUCCEEDED, Position PID105
+10/11/2569 18:02:00.336 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36, TP: 90)
+10/11/2569 18:02:00.336 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36, TP: 90) SUCCEEDED, Position PID106
+10/11/2569 18:30:00.085 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 34.6, TP: 86.5)
+10/11/2569 18:30:00.085 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 34.6, TP: 86.5) SUCCEEDED, Position PID107
+10/11/2569 18:37:00.001 | Trade | Modifying position PID107 (SL: 4023.16, TP: 4031.81)
+10/11/2569 18:37:00.001 | Trade | → Modifying position PID107 (SL: 4023.16, TP: 4031.81) SUCCEEDED, Position PID107
+10/11/2569 19:10:00.076 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 34, TP: 85)
+10/11/2569 19:10:00.076 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 34, TP: 85) SUCCEEDED, Position PID108
+10/11/2569 20:26:00.274 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 32.3, TP: 80.8)
+10/11/2569 20:26:00.274 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 32.3, TP: 80.8) SUCCEEDED, Position PID109
+10/11/2569 20:30:00.000 | Trade | Closing position PID109 (Volume: 1)
+10/11/2569 20:30:00.000 | Trade | → Closing position PID109 (Volume: 1) SUCCEEDED
+11/11/2569 00:14:00.124 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 34.8, TP: 87)
+11/11/2569 00:14:00.124 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 34.8, TP: 87) SUCCEEDED, Position PID110
+11/11/2569 01:15:00.100 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 85.1, TP: 212.8)
+11/11/2569 01:15:00.100 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 85.1, TP: 212.8) SUCCEEDED, Position PID111
+11/11/2569 01:31:00.395 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 81.9, TP: 204.8)
+11/11/2569 01:31:00.395 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 81.9, TP: 204.8) SUCCEEDED, Position PID112
+11/11/2569 01:43:00.000 | Trade | Modifying position PID112 (SL: 4039.63, TP: 4060.11)
+11/11/2569 01:43:00.000 | Trade | → Modifying position PID112 (SL: 4039.63, TP: 4060.11) SUCCEEDED, Position PID112
+11/11/2569 02:35:00.124 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 39.7, TP: 99.2)
+11/11/2569 02:35:00.124 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 39.7, TP: 99.2) SUCCEEDED, Position PID113
+11/11/2569 03:05:00.444 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44.3, TP: 110.8)
+11/11/2569 03:05:00.444 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44.3, TP: 110.8) SUCCEEDED, Position PID114
+11/11/2569 04:37:00.106 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36.4, TP: 91)
+11/11/2569 04:37:00.106 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36.4, TP: 91) SUCCEEDED, Position PID115
+11/11/2569 05:05:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 36.4, TP: 91)
+11/11/2569 05:05:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 36.4, TP: 91) SUCCEEDED, Position PID116
+11/11/2569 05:16:00.002 | Trade | Modifying position PID116 (SL: 4050.02, TP: 4059.12)
+11/11/2569 05:16:00.002 | Trade | → Modifying position PID116 (SL: 4050.02, TP: 4059.12) SUCCEEDED, Position PID116
+11/11/2569 06:22:00.009 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 38.2, TP: 95.5)
+11/11/2569 06:22:00.009 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 38.2, TP: 95.5) SUCCEEDED, Position PID117
+11/11/2569 07:02:00.072 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 47.9, TP: 119.8)
+11/11/2569 07:02:00.072 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 47.9, TP: 119.8) SUCCEEDED, Position PID118
+11/11/2569 16:40:00.062 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 42.5, TP: 106.2)
+11/11/2569 16:40:00.062 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 42.5, TP: 106.2) SUCCEEDED, Position PID119
+11/11/2569 17:51:00.236 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 33, TP: 82.5)
+11/11/2569 17:51:00.236 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 33, TP: 82.5) SUCCEEDED, Position PID120
+11/11/2569 17:59:00.123 | Trade | Modifying position PID120 (SL: 3997.93, TP: 3989.68)
+11/11/2569 17:59:00.123 | Trade | → Modifying position PID120 (SL: 3997.93, TP: 3989.68) SUCCEEDED, Position PID120
+11/11/2569 18:46:00.099 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 32.5, TP: 81.2)
+11/11/2569 18:46:00.099 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 32.5, TP: 81.2) SUCCEEDED, Position PID121
+11/11/2569 19:10:00.000 | Trade | Modifying position PID121 (SL: 3989.45, TP: 3981.33)
+11/11/2569 19:10:00.000 | Trade | → Modifying position PID121 (SL: 3989.45, TP: 3981.33) SUCCEEDED, Position PID121
+11/11/2569 20:01:00.072 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 31.9, TP: 79.8)
+11/11/2569 20:01:00.072 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 31.9, TP: 79.8) SUCCEEDED, Position PID122
+11/11/2569 20:30:00.050 | Trade | Closing position PID122 (Volume: 1)
+11/11/2569 20:30:00.050 | Trade | → Closing position PID122 (Volume: 1) SUCCEEDED
+12/11/2569 08:22:00.159 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 49, TP: 122.5)
+12/11/2569 08:22:00.159 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 49, TP: 122.5) SUCCEEDED, Position PID123
+12/11/2569 08:29:00.045 | Trade | Modifying position PID123 (SL: 3952.16, TP: 3939.91)
+12/11/2569 08:29:00.045 | Trade | → Modifying position PID123 (SL: 3952.16, TP: 3939.91) SUCCEEDED, Position PID123
+12/11/2569 08:44:00.149 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 65, TP: 162.5)
+12/11/2569 08:44:00.149 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 65, TP: 162.5) SUCCEEDED, Position PID124
+12/11/2569 08:56:00.194 | Trade | Modifying position PID124 (SL: 3941.71, TP: 3925.46)
+12/11/2569 08:56:00.194 | Trade | → Modifying position PID124 (SL: 3941.71, TP: 3925.46) SUCCEEDED, Position PID124
+12/11/2569 10:11:00.024 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 37.1, TP: 92.8)
+12/11/2569 10:11:00.024 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 37.1, TP: 92.8) SUCCEEDED, Position PID125
+12/11/2569 10:41:00.088 | Trade | Modifying position PID125 (SL: 3946.63, TP: 3955.91)
+12/11/2569 10:41:00.088 | Trade | → Modifying position PID125 (SL: 3946.63, TP: 3955.91) SUCCEEDED, Position PID125
+12/11/2569 11:35:00.088 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 31.6, TP: 79)
+12/11/2569 11:35:00.088 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 31.6, TP: 79) SUCCEEDED, Position PID126
+12/11/2569 11:55:00.275 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 35.1, TP: 87.8)
+12/11/2569 11:55:00.275 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 35.1, TP: 87.8) SUCCEEDED, Position PID127
+12/11/2569 12:31:00.159 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 37.5, TP: 93.8)
+12/11/2569 12:31:00.159 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 37.5, TP: 93.8) SUCCEEDED, Position PID128
+12/11/2569 12:41:00.228 | Trade | Modifying position PID128 (SL: 3939.02, TP: 3929.64)
+12/11/2569 12:41:00.228 | Trade | → Modifying position PID128 (SL: 3939.02, TP: 3929.64) SUCCEEDED, Position PID128
+12/11/2569 13:10:00.155 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 93.4, TP: 233.5)
+12/11/2569 13:10:00.155 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 93.4, TP: 233.5) SUCCEEDED, Position PID129
+12/11/2569 13:25:00.210 | Trade | Modifying position PID129 (SL: 3929.81, TP: 3906.46)
+12/11/2569 13:25:00.210 | Trade | → Modifying position PID129 (SL: 3929.81, TP: 3906.46) SUCCEEDED, Position PID129
+12/11/2569 13:46:00.259 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 125.9, TP: 314.8)
+12/11/2569 13:46:00.259 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 125.9, TP: 314.8) SUCCEEDED, Position PID130
+12/11/2569 14:37:00.130 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 86, TP: 215)
+12/11/2569 14:37:00.130 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 86, TP: 215) SUCCEEDED, Position PID131
+12/11/2569 14:48:00.090 | Trade | Modifying position PID131 (SL: 3892.64, TP: 3871.14)
+12/11/2569 14:48:00.090 | Trade | → Modifying position PID131 (SL: 3892.64, TP: 3871.14) SUCCEEDED, Position PID131
+12/11/2569 14:57:00.237 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 107.4, TP: 268.5)
+12/11/2569 14:57:00.237 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 107.4, TP: 268.5) SUCCEEDED, Position PID132
+12/11/2569 15:15:00.149 | Trade | Modifying position PID132 (SL: 3869.74, TP: 3842.89)
+12/11/2569 15:15:00.149 | Trade | → Modifying position PID132 (SL: 3869.74, TP: 3842.89) SUCCEEDED, Position PID132
+12/11/2569 16:07:00.109 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 61.2, TP: 153)
+12/11/2569 16:07:00.109 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 61.2, TP: 153) SUCCEEDED, Position PID133
+12/11/2569 16:48:00.034 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 56.8, TP: 142)
+12/11/2569 16:48:00.034 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 56.8, TP: 142) SUCCEEDED, Position PID134
+12/11/2569 18:13:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 46.2, TP: 115.5)
+12/11/2569 18:13:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 46.2, TP: 115.5) SUCCEEDED, Position PID135
+12/11/2569 18:36:00.247 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44.5, TP: 111.2)
+12/11/2569 18:36:00.247 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44.5, TP: 111.2) SUCCEEDED, Position PID136
+12/11/2569 19:40:00.220 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 41.5, TP: 103.8)
+12/11/2569 19:40:00.220 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 41.5, TP: 103.8) SUCCEEDED, Position PID137
+12/11/2569 20:30:00.000 | Trade | Closing position PID137 (Volume: 1)
+12/11/2569 20:30:00.000 | Trade | → Closing position PID137 (Volume: 1) SUCCEEDED
+13/11/2569 00:05:00.291 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 59.7, TP: 149.2)
+13/11/2569 00:05:00.291 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 59.7, TP: 149.2) SUCCEEDED, Position PID138
+13/11/2569 00:49:00.209 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 48.1, TP: 120.2)
+13/11/2569 00:49:00.209 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 48.1, TP: 120.2) SUCCEEDED, Position PID139
+13/11/2569 01:16:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 80.4, TP: 201)
+13/11/2569 01:16:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 80.4, TP: 201) SUCCEEDED, Position PID140
+13/11/2569 01:21:00.118 | Trade | Modifying position PID140 (SL: 3894.09, TP: 3914.19)
+13/11/2569 01:21:00.118 | Trade | → Modifying position PID140 (SL: 3894.09, TP: 3914.19) SUCCEEDED, Position PID140
+13/11/2569 02:35:00.174 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 60.9, TP: 152.2)
+13/11/2569 02:35:00.174 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 60.9, TP: 152.2) SUCCEEDED, Position PID141
+13/11/2569 03:11:00.136 | Trade | Modifying position PID141 (SL: 3912.61, TP: 3927.83)
+13/11/2569 03:11:00.136 | Trade | → Modifying position PID141 (SL: 3912.61, TP: 3927.83) SUCCEEDED, Position PID141
+13/11/2569 04:18:00.086 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 44.1, TP: 110.2)
+13/11/2569 04:18:00.086 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 44.1, TP: 110.2) SUCCEEDED, Position PID142
+13/11/2569 05:18:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 52, TP: 130)
+13/11/2569 05:18:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 52, TP: 130) SUCCEEDED, Position PID143
+13/11/2569 05:41:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 71.9, TP: 179.8)
+13/11/2569 05:41:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 71.9, TP: 179.8) SUCCEEDED, Position PID144
+13/11/2569 05:47:00.034 | Trade | Modifying position PID144 (SL: 3909.53, TP: 3891.55)
+13/11/2569 05:47:00.034 | Trade | → Modifying position PID144 (SL: 3909.53, TP: 3891.55) SUCCEEDED, Position PID144
+13/11/2569 06:43:00.088 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 60.6, TP: 151.5)
+13/11/2569 06:43:00.088 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 60.6, TP: 151.5) SUCCEEDED, Position PID145
+13/11/2569 08:22:00.169 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 51.7, TP: 129.2)
+13/11/2569 08:22:00.169 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 51.7, TP: 129.2) SUCCEEDED, Position PID146
+13/11/2569 09:04:00.127 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 40.9, TP: 102.2)
+13/11/2569 09:04:00.127 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 40.9, TP: 102.2) SUCCEEDED, Position PID147
+13/11/2569 09:38:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 39.5, TP: 98.8)
+13/11/2569 09:38:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 39.5, TP: 98.8) SUCCEEDED, Position PID148
+13/11/2569 10:02:00.172 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 40.3, TP: 100.8)
+13/11/2569 10:02:00.172 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 40.3, TP: 100.8) SUCCEEDED, Position PID149
+13/11/2569 10:33:00.077 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 33.8, TP: 84.5)
+13/11/2569 10:33:00.077 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 33.8, TP: 84.5) SUCCEEDED, Position PID150
+13/11/2569 10:47:00.213 | Trade | Modifying position PID150 (SL: 3896.72, TP: 3888.27)
+13/11/2569 10:47:00.213 | Trade | → Modifying position PID150 (SL: 3896.72, TP: 3888.27) SUCCEEDED, Position PID150
+13/11/2569 11:54:00.383 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 40.6, TP: 101.5)
+13/11/2569 11:54:00.383 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 40.6, TP: 101.5) SUCCEEDED, Position PID151
+13/11/2569 12:37:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 34.5, TP: 86.2)
+13/11/2569 12:37:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 34.5, TP: 86.2) SUCCEEDED, Position PID152
+13/11/2569 13:17:00.137 | Trade | Modifying position PID152 (SL: 3889.84, TP: 3881.22)
+13/11/2569 13:17:00.137 | Trade | → Modifying position PID152 (SL: 3889.84, TP: 3881.22) SUCCEEDED, Position PID152
+13/11/2569 13:51:00.214 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 123.1, TP: 307.8)
+13/11/2569 13:51:00.214 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 123.1, TP: 307.8) SUCCEEDED, Position PID153
+13/11/2569 14:37:00.187 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 81.8, TP: 204.5)
+13/11/2569 14:37:00.187 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 81.8, TP: 204.5) SUCCEEDED, Position PID154
+13/11/2569 15:09:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 72.9, TP: 182.2)
+13/11/2569 15:09:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 72.9, TP: 182.2) SUCCEEDED, Position PID155
+16/11/2569 00:29:00.206 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 51.4, TP: 128.5)
+16/11/2569 00:29:00.206 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 51.4, TP: 128.5) SUCCEEDED, Position PID156
+16/11/2569 00:55:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 48.3, TP: 120.8)
+16/11/2569 00:55:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 48.3, TP: 120.8) SUCCEEDED, Position PID157
+16/11/2569 02:01:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 88.6, TP: 221.5)
+16/11/2569 02:01:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 88.6, TP: 221.5) SUCCEEDED, Position PID158
+16/11/2569 02:50:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 82.7, TP: 206.8)
+16/11/2569 02:50:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 82.7, TP: 206.8) SUCCEEDED, Position PID159
+16/11/2569 03:36:00.035 | Trade | Modifying position PID159 (SL: 3873.29, TP: 3852.61)
+16/11/2569 03:36:00.035 | Trade | → Modifying position PID159 (SL: 3873.29, TP: 3852.61) SUCCEEDED, Position PID159
+16/11/2569 04:01:00.117 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 43.8, TP: 109.5)
+16/11/2569 04:01:00.117 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 43.8, TP: 109.5) SUCCEEDED, Position PID160
+16/11/2569 04:22:00.471 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 43.3, TP: 108.2)
+16/11/2569 04:22:00.471 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 43.3, TP: 108.2) SUCCEEDED, Position PID161
+16/11/2569 04:53:00.102 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 43.8, TP: 109.5)
+16/11/2569 04:53:00.102 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 43.8, TP: 109.5) SUCCEEDED, Position PID162
+16/11/2569 05:22:00.088 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 62.4, TP: 156)
+16/11/2569 05:22:00.088 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 62.4, TP: 156) SUCCEEDED, Position PID163
+16/11/2569 05:47:00.177 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 86, TP: 215)
+16/11/2569 05:47:00.177 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 86, TP: 215) SUCCEEDED, Position PID164
+16/11/2569 05:51:00.162 | Trade | Modifying position PID164 (SL: 3852.93, TP: 3831.43)
+16/11/2569 05:51:00.162 | Trade | → Modifying position PID164 (SL: 3852.93, TP: 3831.43) SUCCEEDED, Position PID164
+16/11/2569 06:39:00.002 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 63.5, TP: 158.8)
+16/11/2569 06:39:00.002 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 63.5, TP: 158.8) SUCCEEDED, Position PID165
+16/11/2569 07:29:00.044 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 61.1, TP: 152.8)
+16/11/2569 07:29:00.044 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 61.1, TP: 152.8) SUCCEEDED, Position PID166
+16/11/2569 08:17:00.110 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 56.5, TP: 141.2)
+16/11/2569 08:17:00.110 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 56.5, TP: 141.2) SUCCEEDED, Position PID167
+16/11/2569 10:10:00.228 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 50.1, TP: 125.2)
+16/11/2569 10:10:00.228 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 50.1, TP: 125.2) SUCCEEDED, Position PID168
+16/11/2569 10:42:00.069 | Trade | Modifying position PID168 (SL: 3863.06, TP: 3875.58)
+16/11/2569 10:42:00.069 | Trade | → Modifying position PID168 (SL: 3863.06, TP: 3875.58) SUCCEEDED, Position PID168
+16/11/2569 12:10:00.673 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 40.4, TP: 101)
+16/11/2569 12:10:00.673 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 40.4, TP: 101) SUCCEEDED, Position PID169
+16/11/2569 12:34:00.127 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 52.1, TP: 130.2)
+16/11/2569 12:34:00.127 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 52.1, TP: 130.2) SUCCEEDED, Position PID170
+16/11/2569 13:58:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 59.3, TP: 148.2)
+16/11/2569 13:58:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 59.3, TP: 148.2) SUCCEEDED, Position PID171
+16/11/2569 14:36:00.112 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 89.4, TP: 223.5)
+16/11/2569 14:36:00.112 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 89.4, TP: 223.5) SUCCEEDED, Position PID172
+16/11/2569 15:21:00.164 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 64.9, TP: 162.2)
+16/11/2569 15:21:00.164 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 64.9, TP: 162.2) SUCCEEDED, Position PID173
+16/11/2569 15:59:00.000 | Trade | Modifying position PID173 (SL: 3868.43, TP: 3852.21)
+16/11/2569 15:59:00.000 | Trade | → Modifying position PID173 (SL: 3868.43, TP: 3852.21) SUCCEEDED, Position PID173
+16/11/2569 17:49:00.193 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.3, TP: 95.8)
+16/11/2569 17:49:00.193 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.3, TP: 95.8) SUCCEEDED, Position PID174
+16/11/2569 18:02:00.000 | Trade | Modifying position PID174 (SL: 3858.69, TP: 3849.11)
+16/11/2569 18:02:00.000 | Trade | → Modifying position PID174 (SL: 3858.69, TP: 3849.11) SUCCEEDED, Position PID174
+16/11/2569 18:57:00.174 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44, TP: 110)
+16/11/2569 18:57:00.174 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44, TP: 110) SUCCEEDED, Position PID175
+16/11/2569 19:19:00.065 | Trade | Modifying position PID175 (SL: 3855.52, TP: 3866.52)
+16/11/2569 19:19:00.065 | Trade | → Modifying position PID175 (SL: 3855.52, TP: 3866.52) SUCCEEDED, Position PID175
+16/11/2569 20:21:00.071 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 34.1, TP: 85.2)
+16/11/2569 20:21:00.071 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 34.1, TP: 85.2) SUCCEEDED, Position PID176
+16/11/2569 20:30:00.217 | Trade | Closing position PID176 (Volume: 1)
+16/11/2569 20:30:00.217 | Trade | → Closing position PID176 (Volume: 1) SUCCEEDED
+17/11/2569 00:42:00.040 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 49.1, TP: 122.8)
+17/11/2569 00:42:00.040 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 49.1, TP: 122.8) SUCCEEDED, Position PID177
+17/11/2569 01:04:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 69.6, TP: 174)
+17/11/2569 01:04:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 69.6, TP: 174) SUCCEEDED, Position PID178
+17/11/2569 01:41:00.183 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 85.3, TP: 213.2)
+17/11/2569 01:41:00.183 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 85.3, TP: 213.2) SUCCEEDED, Position PID179
+17/11/2569 03:07:00.174 | Trade | Modifying position PID179 (SL: 3863.13, TP: 3884.45)
+17/11/2569 03:07:00.174 | Trade | → Modifying position PID179 (SL: 3863.13, TP: 3884.45) SUCCEEDED, Position PID179
+17/11/2569 06:16:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 42.2, TP: 105.5)
+17/11/2569 06:16:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 42.2, TP: 105.5) SUCCEEDED, Position PID180
+17/11/2569 07:44:00.279 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 39.9, TP: 99.8)
+17/11/2569 07:44:00.279 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 39.9, TP: 99.8) SUCCEEDED, Position PID181
+17/11/2569 08:06:00.201 | Trade | Modifying position PID181 (SL: 3872.01, TP: 3862.03)
+17/11/2569 08:06:00.201 | Trade | → Modifying position PID181 (SL: 3872.01, TP: 3862.03) SUCCEEDED, Position PID181
+17/11/2569 08:53:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 40.6, TP: 101.5)
+17/11/2569 08:53:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 40.6, TP: 101.5) SUCCEEDED, Position PID182
+17/11/2569 09:15:00.178 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.3, TP: 95.8)
+17/11/2569 09:15:00.178 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.3, TP: 95.8) SUCCEEDED, Position PID183
+17/11/2569 09:17:00.000 | Trade | Modifying position PID183 (SL: 3865.41, TP: 3855.83)
+17/11/2569 09:17:00.000 | Trade | → Modifying position PID183 (SL: 3865.41, TP: 3855.83) SUCCEEDED, Position PID183
+17/11/2569 10:03:00.003 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 33.8, TP: 84.5)
+17/11/2569 10:03:00.003 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 33.8, TP: 84.5) SUCCEEDED, Position PID184
+17/11/2569 10:12:00.027 | Trade | Modifying position PID184 (SL: 3861.21, TP: 3852.76)
+17/11/2569 10:12:00.027 | Trade | → Modifying position PID184 (SL: 3861.21, TP: 3852.76) SUCCEEDED, Position PID184
+17/11/2569 11:33:00.041 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 35.3, TP: 88.2)
+17/11/2569 11:33:00.041 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 35.3, TP: 88.2) SUCCEEDED, Position PID185
+17/11/2569 11:46:00.149 | Trade | Modifying position PID185 (SL: 3862.05, TP: 3870.87)
+17/11/2569 11:46:00.149 | Trade | → Modifying position PID185 (SL: 3862.05, TP: 3870.87) SUCCEEDED, Position PID185
+17/11/2569 12:29:00.015 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.1, TP: 95.2)
+17/11/2569 12:29:00.015 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.1, TP: 95.2) SUCCEEDED, Position PID186
+17/11/2569 12:34:00.001 | Trade | Modifying position PID186 (SL: 3860.42, TP: 3850.9)
+17/11/2569 12:34:00.001 | Trade | → Modifying position PID186 (SL: 3860.42, TP: 3850.9) SUCCEEDED, Position PID186
+17/11/2569 13:21:00.202 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50.7, TP: 126.8)
+17/11/2569 13:21:00.202 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50.7, TP: 126.8) SUCCEEDED, Position PID187
+17/11/2569 13:39:00.050 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 82.7, TP: 206.8)
+17/11/2569 13:39:00.050 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 82.7, TP: 206.8) SUCCEEDED, Position PID188
+17/11/2569 14:22:00.112 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 57.1, TP: 142.8)
+17/11/2569 14:22:00.112 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 57.1, TP: 142.8) SUCCEEDED, Position PID189
+17/11/2569 14:36:00.227 | Trade | Modifying position PID189 (SL: 3862.87, TP: 3877.15)
+17/11/2569 14:36:00.227 | Trade | → Modifying position PID189 (SL: 3862.87, TP: 3877.15) SUCCEEDED, Position PID189
+17/11/2569 15:35:00.198 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 82.4, TP: 206)
+17/11/2569 15:35:00.198 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 82.4, TP: 206) SUCCEEDED, Position PID190
+17/11/2569 15:43:00.148 | Trade | Modifying position PID190 (SL: 3873.71, TP: 3894.31)
+17/11/2569 15:43:00.148 | Trade | → Modifying position PID190 (SL: 3873.71, TP: 3894.31) SUCCEEDED, Position PID190
+17/11/2569 16:21:00.159 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 58.2, TP: 145.5)
+17/11/2569 16:21:00.159 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 58.2, TP: 145.5) SUCCEEDED, Position PID191
+17/11/2569 16:52:00.074 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 48.3, TP: 120.8)
+17/11/2569 16:52:00.074 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 48.3, TP: 120.8) SUCCEEDED, Position PID192
+17/11/2569 18:10:00.201 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38, TP: 95)
+17/11/2569 18:10:00.201 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38, TP: 95) SUCCEEDED, Position PID193
+17/11/2569 18:47:00.048 | Trade | Modifying position PID193 (SL: 3861, TP: 3851.5)
+17/11/2569 18:47:00.048 | Trade | → Modifying position PID193 (SL: 3861, TP: 3851.5) SUCCEEDED, Position PID193
+17/11/2569 19:26:00.228 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.4, TP: 113.5)
+17/11/2569 19:26:00.228 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.4, TP: 113.5) SUCCEEDED, Position PID194
+17/11/2569 19:41:00.107 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 39.1, TP: 97.8)
+17/11/2569 19:41:00.107 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 39.1, TP: 97.8) SUCCEEDED, Position PID195
+17/11/2569 20:01:00.111 | Trade | Modifying position PID195 (SL: 3848.77, TP: 3838.99)
+17/11/2569 20:01:00.111 | Trade | → Modifying position PID195 (SL: 3848.77, TP: 3838.99) SUCCEEDED, Position PID195
+18/11/2569 00:02:00.133 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 54.5, TP: 136.2)
+18/11/2569 00:02:00.133 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 54.5, TP: 136.2) SUCCEEDED, Position PID196
+18/11/2569 00:24:00.044 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 63, TP: 157.5)
+18/11/2569 00:24:00.044 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 63, TP: 157.5) SUCCEEDED, Position PID197
+18/11/2569 00:33:00.055 | Trade | Modifying position PID197 (SL: 3831.59, TP: 3815.84)
+18/11/2569 00:33:00.055 | Trade | → Modifying position PID197 (SL: 3831.59, TP: 3815.84) SUCCEEDED, Position PID197
+18/11/2569 01:01:00.348 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 77.3, TP: 193.2)
+18/11/2569 01:01:00.348 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 77.3, TP: 193.2) SUCCEEDED, Position PID198
+18/11/2569 01:41:00.171 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 91.3, TP: 228.2)
+18/11/2569 01:41:00.171 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 91.3, TP: 228.2) SUCCEEDED, Position PID199
+18/11/2569 02:07:00.100 | Trade | Modifying position PID199 (SL: 3811.68, TP: 3788.85)
+18/11/2569 02:07:00.100 | Trade | → Modifying position PID199 (SL: 3811.68, TP: 3788.85) SUCCEEDED, Position PID199
+18/11/2569 04:07:00.183 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50, TP: 125)
+18/11/2569 04:07:00.183 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50, TP: 125) SUCCEEDED, Position PID200
+18/11/2569 05:05:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 52.4, TP: 131)
+18/11/2569 05:05:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 52.4, TP: 131) SUCCEEDED, Position PID201
+18/11/2569 05:20:00.118 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 59.6, TP: 149)
+18/11/2569 05:20:00.118 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 59.6, TP: 149) SUCCEEDED, Position PID202
+18/11/2569 06:19:00.071 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 69.3, TP: 173.2)
+18/11/2569 06:19:00.071 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 69.3, TP: 173.2) SUCCEEDED, Position PID203
+18/11/2569 07:37:00.000 | Trade | Modifying position PID203 (SL: 3777.97, TP: 3760.64)
+18/11/2569 07:37:00.000 | Trade | → Modifying position PID203 (SL: 3777.97, TP: 3760.64) SUCCEEDED, Position PID203
+18/11/2569 16:21:00.151 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 66.6, TP: 166.5)
+18/11/2569 16:21:00.151 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 66.6, TP: 166.5) SUCCEEDED, Position PID204
+18/11/2569 17:41:00.197 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 52.7, TP: 131.8)
+18/11/2569 17:41:00.197 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 52.7, TP: 131.8) SUCCEEDED, Position PID205
+18/11/2569 17:52:00.183 | Trade | Modifying position PID205 (SL: 3740.22, TP: 3727.04)
+18/11/2569 17:52:00.183 | Trade | → Modifying position PID205 (SL: 3740.22, TP: 3727.04) SUCCEEDED, Position PID205
+18/11/2569 19:01:00.203 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 44.5, TP: 111.2)
+18/11/2569 19:01:00.203 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 44.5, TP: 111.2) SUCCEEDED, Position PID206
+18/11/2569 19:32:00.036 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 47.8, TP: 119.5)
+18/11/2569 19:32:00.036 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 47.8, TP: 119.5) SUCCEEDED, Position PID207
+19/11/2569 08:03:00.063 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 49.9, TP: 124.8)
+19/11/2569 08:03:00.063 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 49.9, TP: 124.8) SUCCEEDED, Position PID208
+19/11/2569 08:44:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 47.2, TP: 118)
+19/11/2569 08:44:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 47.2, TP: 118) SUCCEEDED, Position PID209
+19/11/2569 09:22:00.166 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 59.1, TP: 147.8)
+19/11/2569 09:22:00.166 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 59.1, TP: 147.8) SUCCEEDED, Position PID210
+19/11/2569 09:57:00.098 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 43.6, TP: 109)
+19/11/2569 09:57:00.098 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 43.6, TP: 109) SUCCEEDED, Position PID211
+19/11/2569 10:31:00.226 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 37.5, TP: 93.8)
+19/11/2569 10:31:00.226 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 37.5, TP: 93.8) SUCCEEDED, Position PID212
+19/11/2569 11:21:00.121 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 34.7, TP: 86.8)
+19/11/2569 11:21:00.121 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 34.7, TP: 86.8) SUCCEEDED, Position PID213
+19/11/2569 11:56:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 38.8, TP: 97)
+19/11/2569 11:56:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 38.8, TP: 97) SUCCEEDED, Position PID214
+19/11/2569 12:12:00.000 | Trade | Modifying position PID214 (SL: 3723.09, TP: 3713.39)
+19/11/2569 12:12:00.000 | Trade | → Modifying position PID214 (SL: 3723.09, TP: 3713.39) SUCCEEDED, Position PID214
+19/11/2569 12:42:00.167 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 46.1, TP: 115.2)
+19/11/2569 12:42:00.167 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 46.1, TP: 115.2) SUCCEEDED, Position PID215
+19/11/2569 14:13:00.142 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 60, TP: 150)
+19/11/2569 14:13:00.142 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 60, TP: 150) SUCCEEDED, Position PID216
+19/11/2569 15:15:00.002 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 83.7, TP: 209.2)
+19/11/2569 15:15:00.002 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 83.7, TP: 209.2) SUCCEEDED, Position PID217
+19/11/2569 15:30:00.153 | Trade | Modifying position PID217 (SL: 3702.88, TP: 3681.96)
+19/11/2569 15:30:00.153 | Trade | → Modifying position PID217 (SL: 3702.88, TP: 3681.96) SUCCEEDED, Position PID217
+19/11/2569 15:57:00.079 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 80.7, TP: 201.8)
+19/11/2569 15:57:00.079 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 80.7, TP: 201.8) SUCCEEDED, Position PID218
+19/11/2569 17:06:00.068 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 84.7, TP: 211.8)
+19/11/2569 17:06:00.068 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 84.7, TP: 211.8) SUCCEEDED, Position PID219
+19/11/2569 17:33:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 75.4, TP: 188.5)
+19/11/2569 17:33:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 75.4, TP: 188.5) SUCCEEDED, Position PID220
+19/11/2569 19:05:00.155 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.7, TP: 114.2)
+19/11/2569 19:05:00.155 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.7, TP: 114.2) SUCCEEDED, Position PID221
+19/11/2569 19:51:00.067 | Trade | Modifying position PID221 (SL: 3676.04, TP: 3664.62)
+19/11/2569 19:51:00.067 | Trade | → Modifying position PID221 (SL: 3676.04, TP: 3664.62) SUCCEEDED, Position PID221
+20/11/2569 00:36:00.165 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 73.2, TP: 183)
+20/11/2569 00:36:00.165 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 73.2, TP: 183) SUCCEEDED, Position PID222
+20/11/2569 00:43:00.109 | Trade | Modifying position PID222 (SL: 3606.9, TP: 3588.6)
+20/11/2569 00:43:00.109 | Trade | → Modifying position PID222 (SL: 3606.9, TP: 3588.6) SUCCEEDED, Position PID222
+20/11/2569 01:23:00.147 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 156.8, TP: 392)
+20/11/2569 01:23:00.147 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 156.8, TP: 392) SUCCEEDED, Position PID223
+20/11/2569 01:54:00.033 | Trade | Modifying position PID223 (SL: 3581.39, TP: 3542.19)
+20/11/2569 01:54:00.033 | Trade | → Modifying position PID223 (SL: 3581.39, TP: 3542.19) SUCCEEDED, Position PID223
+20/11/2569 03:12:00.113 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 125.3, TP: 313.2)
+20/11/2569 03:12:00.113 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 125.3, TP: 313.2) SUCCEEDED, Position PID224
+20/11/2569 03:44:00.057 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 143.4, TP: 358.5)
+20/11/2569 03:44:00.057 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 143.4, TP: 358.5) SUCCEEDED, Position PID225
+20/11/2569 04:34:00.138 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 75.6, TP: 189)
+20/11/2569 04:34:00.138 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 75.6, TP: 189) SUCCEEDED, Position PID226
+20/11/2569 05:14:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 93.9, TP: 234.8)
+20/11/2569 05:14:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 93.9, TP: 234.8) SUCCEEDED, Position PID227
+20/11/2569 06:09:00.200 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 139.9, TP: 349.8)
+20/11/2569 06:09:00.200 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 139.9, TP: 349.8) SUCCEEDED, Position PID228
+20/11/2569 07:35:00.031 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 74.9, TP: 187.2)
+20/11/2569 07:35:00.031 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 74.9, TP: 187.2) SUCCEEDED, Position PID229
+20/11/2569 07:52:00.224 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 118.4, TP: 296)
+20/11/2569 07:52:00.224 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 118.4, TP: 296) SUCCEEDED, Position PID230
+20/11/2569 08:29:00.201 | Trade | Modifying position PID230 (SL: 3571.36, TP: 3600.96)
+20/11/2569 08:29:00.201 | Trade | → Modifying position PID230 (SL: 3571.36, TP: 3600.96) SUCCEEDED, Position PID230
+20/11/2569 10:18:00.061 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 62.5, TP: 156.2)
+20/11/2569 10:18:00.061 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 62.5, TP: 156.2) SUCCEEDED, Position PID231
+20/11/2569 10:36:00.109 | Trade | Modifying position PID231 (SL: 3578.67, TP: 3594.29)
+20/11/2569 10:36:00.109 | Trade | → Modifying position PID231 (SL: 3578.67, TP: 3594.29) SUCCEEDED, Position PID231
+20/11/2569 11:44:00.038 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 43.3, TP: 108.2)
+20/11/2569 11:44:00.038 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 43.3, TP: 108.2) SUCCEEDED, Position PID232
+20/11/2569 11:58:00.081 | Trade | Modifying position PID232 (SL: 3583.43, TP: 3572.6)
+20/11/2569 11:58:00.081 | Trade | → Modifying position PID232 (SL: 3583.43, TP: 3572.6) SUCCEEDED, Position PID232
+20/11/2569 12:49:00.333 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 55.1, TP: 137.8)
+20/11/2569 12:49:00.333 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 55.1, TP: 137.8) SUCCEEDED, Position PID233
+20/11/2569 13:23:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 98.5, TP: 246.2)
+20/11/2569 13:23:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 98.5, TP: 246.2) SUCCEEDED, Position PID234
+20/11/2569 14:11:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 95.9, TP: 239.8)
+20/11/2569 14:11:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 95.9, TP: 239.8) SUCCEEDED, Position PID235
+20/11/2569 15:01:00.034 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 113.6, TP: 284)
+20/11/2569 15:01:00.034 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 113.6, TP: 284) SUCCEEDED, Position PID236
+20/11/2569 15:18:00.184 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 112.3, TP: 280.8)
+20/11/2569 15:18:00.184 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 112.3, TP: 280.8) SUCCEEDED, Position PID237
+20/11/2569 15:25:00.005 | Trade | Modifying position PID237 (SL: 3550, TP: 3521.92)
+20/11/2569 15:25:00.005 | Trade | → Modifying position PID237 (SL: 3550, TP: 3521.92) SUCCEEDED, Position PID237
+23/11/2569 01:05:00.048 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 114.1, TP: 285.2)
+23/11/2569 01:05:00.048 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 114.1, TP: 285.2) SUCCEEDED, Position PID238
+23/11/2569 01:09:00.206 | Trade | Modifying position PID238 (SL: 3586.41, TP: 3614.93)
+23/11/2569 01:09:00.206 | Trade | → Modifying position PID238 (SL: 3586.41, TP: 3614.93) SUCCEEDED, Position PID238
+23/11/2569 02:07:00.041 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 99.8, TP: 249.5)
+23/11/2569 02:07:00.041 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 99.8, TP: 249.5) SUCCEEDED, Position PID239
+23/11/2569 02:31:00.126 | Trade | Modifying position PID239 (SL: 3590.99, TP: 3566.04)
+23/11/2569 02:31:00.126 | Trade | → Modifying position PID239 (SL: 3590.99, TP: 3566.04) SUCCEEDED, Position PID239
+23/11/2569 03:12:00.090 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 89.6, TP: 224)
+23/11/2569 03:12:00.090 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 89.6, TP: 224) SUCCEEDED, Position PID240
+23/11/2569 05:26:00.070 | Trade | Modifying position PID240 (SL: 3604.51, TP: 3626.91)
+23/11/2569 05:26:00.070 | Trade | → Modifying position PID240 (SL: 3604.51, TP: 3626.91) SUCCEEDED, Position PID240
+23/11/2569 07:13:00.099 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 78.6, TP: 196.5)
+23/11/2569 07:13:00.099 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 78.6, TP: 196.5) SUCCEEDED, Position PID241
+23/11/2569 08:00:00.120 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.2, TP: 113)
+23/11/2569 08:00:00.120 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.2, TP: 113) SUCCEEDED, Position PID242
+23/11/2569 08:05:00.039 | Trade | Modifying position PID242 (SL: 3618.21, TP: 3606.91)
+23/11/2569 08:05:00.039 | Trade | → Modifying position PID242 (SL: 3618.21, TP: 3606.91) SUCCEEDED, Position PID242
+23/11/2569 09:13:00.220 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 45.9, TP: 114.8)
+23/11/2569 09:13:00.220 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 45.9, TP: 114.8) SUCCEEDED, Position PID243
+23/11/2569 09:17:00.179 | Trade | Modifying position PID243 (SL: 3616.47, TP: 3627.95)
+23/11/2569 09:17:00.179 | Trade | → Modifying position PID243 (SL: 3616.47, TP: 3627.95) SUCCEEDED, Position PID243
+23/11/2569 10:48:00.190 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 41, TP: 102.5)
+23/11/2569 10:48:00.190 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 41, TP: 102.5) SUCCEEDED, Position PID244
+23/11/2569 11:56:00.049 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 31.1, TP: 77.8)
+23/11/2569 11:56:00.049 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 31.1, TP: 77.8) SUCCEEDED, Position PID245
+23/11/2569 12:14:00.000 | Trade | Modifying position PID245 (SL: 3619.21, TP: 3611.43)
+23/11/2569 12:14:00.000 | Trade | → Modifying position PID245 (SL: 3619.21, TP: 3611.43) SUCCEEDED, Position PID245
+23/11/2569 13:48:00.236 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 70.6, TP: 176.5)
+23/11/2569 13:48:00.236 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 70.6, TP: 176.5) SUCCEEDED, Position PID246
+23/11/2569 14:17:00.201 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 147.4, TP: 368.5)
+23/11/2569 14:17:00.201 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 147.4, TP: 368.5) SUCCEEDED, Position PID247
+23/11/2569 14:30:00.110 | Trade | Modifying position PID247 (SL: 3670.71, TP: 3707.56)
+23/11/2569 14:30:00.110 | Trade | → Modifying position PID247 (SL: 3670.71, TP: 3707.56) SUCCEEDED, Position PID247
+23/11/2569 16:05:00.094 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 79.4, TP: 198.5)
+23/11/2569 16:05:00.094 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 79.4, TP: 198.5) SUCCEEDED, Position PID248
+23/11/2569 17:39:00.201 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 44.8, TP: 112)
+23/11/2569 17:39:00.201 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 44.8, TP: 112) SUCCEEDED, Position PID249
+23/11/2569 17:45:00.097 | Trade | Modifying position PID249 (SL: 3660.03, TP: 3648.83)
+23/11/2569 17:45:00.097 | Trade | → Modifying position PID249 (SL: 3660.03, TP: 3648.83) SUCCEEDED, Position PID249
+23/11/2569 18:22:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.9, TP: 114.8)
+23/11/2569 18:22:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.9, TP: 114.8) SUCCEEDED, Position PID250
+23/11/2569 18:41:00.133 | Trade | Modifying position PID250 (SL: 3652.41, TP: 3640.93)
+23/11/2569 18:41:00.133 | Trade | → Modifying position PID250 (SL: 3652.41, TP: 3640.93) SUCCEEDED, Position PID250
+23/11/2569 19:37:00.146 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 42, TP: 105)
+23/11/2569 19:37:00.146 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 42, TP: 105) SUCCEEDED, Position PID251
+23/11/2569 19:43:00.000 | Trade | Modifying position PID251 (SL: 3645.76, TP: 3635.26)
+23/11/2569 19:43:00.000 | Trade | → Modifying position PID251 (SL: 3645.76, TP: 3635.26) SUCCEEDED, Position PID251
+24/11/2569 00:22:00.252 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 90.5, TP: 226.2)
+24/11/2569 00:22:00.252 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 90.5, TP: 226.2) SUCCEEDED, Position PID252
+24/11/2569 00:32:00.173 | Trade | Modifying position PID252 (SL: 3640.96, TP: 3663.58)
+24/11/2569 00:32:00.173 | Trade | → Modifying position PID252 (SL: 3640.96, TP: 3663.58) SUCCEEDED, Position PID252
+24/11/2569 00:49:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 84.2, TP: 210.5)
+24/11/2569 00:49:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 84.2, TP: 210.5) SUCCEEDED, Position PID253
+24/11/2569 01:36:00.088 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 103.8, TP: 259.5)
+24/11/2569 01:36:00.088 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 103.8, TP: 259.5) SUCCEEDED, Position PID254
+24/11/2569 02:01:00.085 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 86, TP: 215)
+24/11/2569 02:01:00.085 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 86, TP: 215) SUCCEEDED, Position PID255
+24/11/2569 02:47:00.001 | Trade | Modifying position PID255 (SL: 3653.56, TP: 3632.06)
+24/11/2569 02:47:00.001 | Trade | → Modifying position PID255 (SL: 3653.56, TP: 3632.06) SUCCEEDED, Position PID255
+24/11/2569 05:03:00.050 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 56.1, TP: 140.2)
+24/11/2569 05:03:00.050 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 56.1, TP: 140.2) SUCCEEDED, Position PID256
+24/11/2569 06:03:00.157 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 83.7, TP: 209.2)
+24/11/2569 06:03:00.157 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 83.7, TP: 209.2) SUCCEEDED, Position PID257
+24/11/2569 08:27:00.089 | Trade | Modifying position PID257 (SL: 3624.95, TP: 3604.03)
+24/11/2569 08:27:00.089 | Trade | → Modifying position PID257 (SL: 3624.95, TP: 3604.03) SUCCEEDED, Position PID257
+24/11/2569 11:00:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 49.9, TP: 124.8)
+24/11/2569 11:00:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 49.9, TP: 124.8) SUCCEEDED, Position PID258
+24/11/2569 11:43:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 54.5, TP: 136.2)
+24/11/2569 11:43:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 54.5, TP: 136.2) SUCCEEDED, Position PID259
+24/11/2569 12:38:00.171 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 56.9, TP: 142.2)
+24/11/2569 12:38:00.171 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 56.9, TP: 142.2) SUCCEEDED, Position PID260
+24/11/2569 12:50:00.164 | Trade | Modifying position PID260 (SL: 3637.12, TP: 3651.33)
+24/11/2569 12:50:00.164 | Trade | → Modifying position PID260 (SL: 3637.12, TP: 3651.33) SUCCEEDED, Position PID260
+24/11/2569 13:34:00.079 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 84.4, TP: 211)
+24/11/2569 13:34:00.079 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 84.4, TP: 211) SUCCEEDED, Position PID261
+24/11/2569 15:08:00.172 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 106.5, TP: 266.2)
+24/11/2569 15:08:00.172 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 106.5, TP: 266.2) SUCCEEDED, Position PID262
+24/11/2569 15:17:00.157 | Trade | Modifying position PID262 (SL: 3606.04, TP: 3579.42)
+24/11/2569 15:17:00.157 | Trade | → Modifying position PID262 (SL: 3606.04, TP: 3579.42) SUCCEEDED, Position PID262
+24/11/2569 15:55:00.212 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 105.3, TP: 263.2)
+24/11/2569 15:55:00.212 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 105.3, TP: 263.2) SUCCEEDED, Position PID263
+24/11/2569 16:20:00.113 | Trade | Modifying position PID263 (SL: 3572.42, TP: 3546.1)
+24/11/2569 16:20:00.113 | Trade | → Modifying position PID263 (SL: 3572.42, TP: 3546.1) SUCCEEDED, Position PID263
+24/11/2569 17:27:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 60.5, TP: 151.2)
+24/11/2569 17:27:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 60.5, TP: 151.2) SUCCEEDED, Position PID264
+24/11/2569 18:39:00.282 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 51.1, TP: 127.8)
+24/11/2569 18:39:00.282 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 51.1, TP: 127.8) SUCCEEDED, Position PID265
+24/11/2569 20:02:00.008 | Trade | Modifying position PID265 (SL: 3560.1, TP: 3547.32)
+24/11/2569 20:02:00.008 | Trade | → Modifying position PID265 (SL: 3560.1, TP: 3547.32) SUCCEEDED, Position PID265
+24/11/2569 20:30:00.217 | Trade | Closing position PID265 (Volume: 1)
+24/11/2569 20:30:00.217 | Trade | → Closing position PID265 (Volume: 1) SUCCEEDED
+25/11/2569 00:19:00.137 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 81.9, TP: 204.8)
+25/11/2569 00:19:00.137 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 81.9, TP: 204.8) SUCCEEDED, Position PID266
+25/11/2569 01:17:00.078 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 105.6, TP: 264)
+25/11/2569 01:17:00.078 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 105.6, TP: 264) SUCCEEDED, Position PID267
+25/11/2569 02:07:00.041 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 101.5, TP: 253.8)
+25/11/2569 02:07:00.041 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 101.5, TP: 253.8) SUCCEEDED, Position PID268
+25/11/2569 02:28:00.124 | Trade | Modifying position PID268 (SL: 3555.57, TP: 3580.95)
+25/11/2569 02:28:00.124 | Trade | → Modifying position PID268 (SL: 3555.57, TP: 3580.95) SUCCEEDED, Position PID268
+25/11/2569 03:02:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 73, TP: 182.5)
+25/11/2569 03:02:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 73, TP: 182.5) SUCCEEDED, Position PID269
+25/11/2569 04:04:00.127 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 44.3, TP: 110.8)
+25/11/2569 04:04:00.127 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 44.3, TP: 110.8) SUCCEEDED, Position PID270
+25/11/2569 04:41:00.340 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 46.8, TP: 117)
+25/11/2569 04:41:00.340 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 46.8, TP: 117) SUCCEEDED, Position PID271
+25/11/2569 05:28:00.217 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 51.2, TP: 128)
+25/11/2569 05:28:00.217 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 51.2, TP: 128) SUCCEEDED, Position PID272
+25/11/2569 05:31:00.199 | Trade | Modifying position PID272 (SL: 3542.57, TP: 3529.77)
+25/11/2569 05:31:00.199 | Trade | → Modifying position PID272 (SL: 3542.57, TP: 3529.77) SUCCEEDED, Position PID272
+25/11/2569 05:48:00.059 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 76.4, TP: 191)
+25/11/2569 05:48:00.059 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 76.4, TP: 191) SUCCEEDED, Position PID273
+25/11/2569 06:01:00.002 | Trade | Modifying position PID273 (SL: 3528.96, TP: 3509.86)
+25/11/2569 06:01:00.002 | Trade | → Modifying position PID273 (SL: 3528.96, TP: 3509.86) SUCCEEDED, Position PID273
+25/11/2569 06:56:00.082 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 63, TP: 157.5)
+25/11/2569 06:56:00.082 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 63, TP: 157.5) SUCCEEDED, Position PID274
+25/11/2569 07:47:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 70.4, TP: 176)
+25/11/2569 07:47:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 70.4, TP: 176) SUCCEEDED, Position PID275
+25/11/2569 16:26:00.212 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 101.6, TP: 254)
+25/11/2569 16:26:00.212 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 101.6, TP: 254) SUCCEEDED, Position PID276
+25/11/2569 16:58:00.174 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 107.1, TP: 267.8)
+25/11/2569 16:58:00.174 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 107.1, TP: 267.8) SUCCEEDED, Position PID277
+25/11/2569 17:06:00.001 | Trade | Modifying position PID277 (SL: 3464.45, TP: 3491.23)
+25/11/2569 17:06:00.001 | Trade | → Modifying position PID277 (SL: 3464.45, TP: 3491.23) SUCCEEDED, Position PID277
+25/11/2569 17:14:00.121 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 144, TP: 360)
+25/11/2569 17:14:00.121 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 144, TP: 360) SUCCEEDED, Position PID278
+25/11/2569 17:22:00.096 | Trade | Modifying position PID278 (SL: 3494.94, TP: 3530.94)
+25/11/2569 17:22:00.096 | Trade | → Modifying position PID278 (SL: 3494.94, TP: 3530.94) SUCCEEDED, Position PID278
+25/11/2569 18:46:00.171 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 113.5, TP: 283.8)
+25/11/2569 18:46:00.171 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 113.5, TP: 283.8) SUCCEEDED, Position PID279
+25/11/2569 20:08:00.186 | Trade | Modifying position PID279 (SL: 3545.72, TP: 3574.1)
+25/11/2569 20:08:00.186 | Trade | → Modifying position PID279 (SL: 3545.72, TP: 3574.1) SUCCEEDED, Position PID279
+25/11/2569 20:23:00.113 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 106.2, TP: 265.5)
+25/11/2569 20:23:00.113 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 106.2, TP: 265.5) SUCCEEDED, Position PID280
+25/11/2569 20:30:00.080 | Trade | Closing position PID280 (Volume: 1)
+25/11/2569 20:30:00.080 | Trade | → Closing position PID280 (Volume: 1) SUCCEEDED
+26/11/2569 08:47:00.145 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 49.9, TP: 124.8)
+26/11/2569 08:47:00.145 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 49.9, TP: 124.8) SUCCEEDED, Position PID281
+26/11/2569 10:36:00.280 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 55.6, TP: 139)
+26/11/2569 10:36:00.280 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 55.6, TP: 139) SUCCEEDED, Position PID282
+26/11/2569 11:14:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 50.3, TP: 125.8)
+26/11/2569 11:14:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 50.3, TP: 125.8) SUCCEEDED, Position PID283
+26/11/2569 12:42:00.394 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 48.2, TP: 120.5)
+26/11/2569 12:42:00.394 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 48.2, TP: 120.5) SUCCEEDED, Position PID284
+26/11/2569 14:05:00.001 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 58.7, TP: 146.8)
+26/11/2569 14:05:00.001 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 58.7, TP: 146.8) SUCCEEDED, Position PID285
+26/11/2569 14:34:00.047 | Trade | Modifying position PID285 (SL: 3574.71, TP: 3589.39)
+26/11/2569 14:34:00.047 | Trade | → Modifying position PID285 (SL: 3574.71, TP: 3589.39) SUCCEEDED, Position PID285
+26/11/2569 17:13:00.421 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 28.6, TP: 71.5)
+26/11/2569 17:13:00.421 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 28.6, TP: 71.5) SUCCEEDED, Position PID286
+26/11/2569 17:39:00.172 | Trade | Modifying position PID286 (SL: 3570.61, TP: 3563.46)
+26/11/2569 17:39:00.172 | Trade | → Modifying position PID286 (SL: 3570.61, TP: 3563.46) SUCCEEDED, Position PID286
+26/11/2569 23:01:00.547 | Trade | Closing position PID286 (Volume: 1)
+26/11/2569 23:01:00.547 | Trade | → Closing position PID286 (Volume: 1) SUCCEEDED
+27/11/2569 00:01:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 39.3, TP: 98.2)
+27/11/2569 00:01:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 39.3, TP: 98.2) SUCCEEDED, Position PID287
+27/11/2569 00:52:00.100 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50.8, TP: 127)
+27/11/2569 00:52:00.100 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50.8, TP: 127) SUCCEEDED, Position PID288
+27/11/2569 01:26:00.071 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 89.1, TP: 222.8)
+27/11/2569 01:26:00.071 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 89.1, TP: 222.8) SUCCEEDED, Position PID289
+27/11/2569 01:58:00.001 | Trade | Modifying position PID289 (SL: 3575.04, TP: 3597.32)
+27/11/2569 01:58:00.001 | Trade | → Modifying position PID289 (SL: 3575.04, TP: 3597.32) SUCCEEDED, Position PID289
+27/11/2569 02:11:00.172 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 145.2, TP: 363)
+27/11/2569 02:11:00.172 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 145.2, TP: 363) SUCCEEDED, Position PID290
+27/11/2569 05:21:00.277 | Trade | Modifying position PID290 (SL: 3623.66, TP: 3659.96)
+27/11/2569 05:21:00.277 | Trade | → Modifying position PID290 (SL: 3623.66, TP: 3659.96) SUCCEEDED, Position PID290
+27/11/2569 06:28:00.395 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 53.9, TP: 134.8)
+27/11/2569 06:28:00.395 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 53.9, TP: 134.8) SUCCEEDED, Position PID291
+27/11/2569 07:01:00.299 | Trade | Modifying position PID291 (SL: 3649.09, TP: 3662.57)
+27/11/2569 07:01:00.299 | Trade | → Modifying position PID291 (SL: 3649.09, TP: 3662.57) SUCCEEDED, Position PID291
+27/11/2569 07:32:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 44.4, TP: 111)
+27/11/2569 07:32:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 44.4, TP: 111) SUCCEEDED, Position PID292
+27/11/2569 08:01:00.167 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 70.5, TP: 176.2)
+27/11/2569 08:01:00.167 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 70.5, TP: 176.2) SUCCEEDED, Position PID293
+27/11/2569 08:20:00.105 | Trade | Modifying position PID293 (SL: 3666.39, TP: 3684.01)
+27/11/2569 08:20:00.105 | Trade | → Modifying position PID293 (SL: 3666.39, TP: 3684.01) SUCCEEDED, Position PID293
+27/11/2569 09:56:00.040 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 49, TP: 122.5)
+27/11/2569 09:56:00.040 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 49, TP: 122.5) SUCCEEDED, Position PID294
+27/11/2569 11:47:00.221 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 46.9, TP: 117.2)
+27/11/2569 11:47:00.221 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 46.9, TP: 117.2) SUCCEEDED, Position PID295
+27/11/2569 13:13:00.488 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 81.4, TP: 203.5)
+27/11/2569 13:13:00.488 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 81.4, TP: 203.5) SUCCEEDED, Position PID296
+27/11/2569 13:18:00.134 | Trade | Modifying position PID296 (SL: 3662.1, TP: 3641.75)
+27/11/2569 13:18:00.134 | Trade | → Modifying position PID296 (SL: 3662.1, TP: 3641.75) SUCCEEDED, Position PID296
+27/11/2569 14:08:00.180 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 76.4, TP: 191)
+27/11/2569 14:08:00.180 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 76.4, TP: 191) SUCCEEDED, Position PID297
+27/11/2569 15:10:00.085 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 100.8, TP: 252)
+27/11/2569 15:10:00.085 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 100.8, TP: 252) SUCCEEDED, Position PID298
+30/11/2569 00:32:00.213 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 84.6, TP: 211.5)
+30/11/2569 00:32:00.213 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 84.6, TP: 211.5) SUCCEEDED, Position PID299
+30/11/2569 03:16:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 65.7, TP: 164.2)
+30/11/2569 03:16:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 65.7, TP: 164.2) SUCCEEDED, Position PID300
+30/11/2569 04:33:00.000 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 42.6, TP: 106.5)
+30/11/2569 04:33:00.000 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 42.6, TP: 106.5) SUCCEEDED, Position PID301
+30/11/2569 05:16:00.124 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 57.8, TP: 144.5)
+30/11/2569 05:16:00.124 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 57.8, TP: 144.5) SUCCEEDED, Position PID302
+30/11/2569 05:31:00.035 | Trade | Modifying position PID302 (SL: 3665.85, TP: 3651.4)
+30/11/2569 05:31:00.035 | Trade | → Modifying position PID302 (SL: 3665.85, TP: 3651.4) SUCCEEDED, Position PID302
+30/11/2569 06:07:00.136 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 80.3, TP: 200.8)
+30/11/2569 06:07:00.136 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 80.3, TP: 200.8) SUCCEEDED, Position PID303
+30/11/2569 06:35:00.096 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 58.5, TP: 146.2)
+30/11/2569 06:35:00.096 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 58.5, TP: 146.2) SUCCEEDED, Position PID304
+30/11/2569 07:17:00.273 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 56.4, TP: 141)
+30/11/2569 07:17:00.273 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 56.4, TP: 141) SUCCEEDED, Position PID305
+30/11/2569 07:39:00.123 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 45.4, TP: 113.5)
+30/11/2569 07:39:00.123 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 45.4, TP: 113.5) SUCCEEDED, Position PID306
+30/11/2569 08:40:00.252 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 73.3, TP: 183.2)
+30/11/2569 08:40:00.252 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 73.3, TP: 183.2) SUCCEEDED, Position PID307
+30/11/2569 09:56:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 46.9, TP: 117.2)
+30/11/2569 09:56:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 46.9, TP: 117.2) SUCCEEDED, Position PID308
+30/11/2569 10:38:00.168 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 39.3, TP: 98.2)
+30/11/2569 10:38:00.168 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 39.3, TP: 98.2) SUCCEEDED, Position PID309
+30/11/2569 11:02:00.041 | Trade | Modifying position PID309 (SL: 3659.53, TP: 3669.35)
+30/11/2569 11:02:00.041 | Trade | → Modifying position PID309 (SL: 3659.53, TP: 3669.35) SUCCEEDED, Position PID309
+30/11/2569 11:56:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 36.7, TP: 91.8)
+30/11/2569 11:56:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 36.7, TP: 91.8) SUCCEEDED, Position PID310
+30/11/2569 12:06:00.064 | Trade | Modifying position PID310 (SL: 3653.24, TP: 3644.06)
+30/11/2569 12:06:00.064 | Trade | → Modifying position PID310 (SL: 3653.24, TP: 3644.06) SUCCEEDED, Position PID310
+30/11/2569 12:44:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 50.7, TP: 126.8)
+30/11/2569 12:44:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 50.7, TP: 126.8) SUCCEEDED, Position PID311
+30/11/2569 13:00:00.136 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 44.5, TP: 111.2)
+30/11/2569 13:00:00.136 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 44.5, TP: 111.2) SUCCEEDED, Position PID312
+30/11/2569 13:25:00.001 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 58.4, TP: 146)
+30/11/2569 13:25:00.001 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 58.4, TP: 146) SUCCEEDED, Position PID313
+30/11/2569 13:33:00.001 | Trade | Modifying position PID313 (SL: 3639.16, TP: 3624.56)
+30/11/2569 13:33:00.001 | Trade | → Modifying position PID313 (SL: 3639.16, TP: 3624.56) SUCCEEDED, Position PID313
+30/11/2569 14:03:00.130 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 72.4, TP: 181)
+30/11/2569 14:03:00.130 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 72.4, TP: 181) SUCCEEDED, Position PID314
+30/11/2569 14:18:00.000 | Trade | Modifying position PID314 (SL: 3620.55, TP: 3602.45)
+30/11/2569 14:18:00.000 | Trade | → Modifying position PID314 (SL: 3620.55, TP: 3602.45) SUCCEEDED, Position PID314
+30/11/2569 14:54:00.171 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 73.2, TP: 183)
+30/11/2569 14:54:00.171 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 73.2, TP: 183) SUCCEEDED, Position PID315
+30/11/2569 16:23:00.139 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 58.1, TP: 145.2)
+30/11/2569 16:23:00.139 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 58.1, TP: 145.2) SUCCEEDED, Position PID316
+30/11/2569 16:28:00.147 | Trade | Modifying position PID316 (SL: 3634.4, TP: 3619.88)
+30/11/2569 16:28:00.147 | Trade | → Modifying position PID316 (SL: 3634.4, TP: 3619.88) SUCCEEDED, Position PID316
+30/11/2569 17:52:00.074 | Trade | Executing Market Order to Buy 1 XAUUSD (SL: 42.8, TP: 107)
+30/11/2569 17:52:00.074 | Trade | → Executing Market Order to Buy 1 XAUUSD (SL: 42.8, TP: 107) SUCCEEDED, Position PID317
+30/11/2569 19:08:00.000 | Trade | Executing Market Order to Sell 1 XAUUSD (SL: 41.8, TP: 104.5)
+30/11/2569 19:08:00.000 | Trade | → Executing Market Order to Sell 1 XAUUSD (SL: 41.8, TP: 104.5) SUCCEEDED, Position PID318
+30/11/2569 20:08:00.146 | Trade | Modifying position PID318 (SL: 3632.25, TP: 3621.8)
+30/11/2569 20:08:00.146 | Trade | → Modifying position PID318 (SL: 3632.25, TP: 3621.8) SUCCEEDED, Position PID318
+30/11/2569 20:30:00.158 | Trade | Closing position PID318 (Volume: 1)
+30/11/2569 20:30:00.158 | Trade | → Closing position PID318 (Volume: 1) SUCCEEDED
+30/11/2569 23:59:59.863 | Info | Saved local copy: C:\Users\Strong Baesus PC1\OneDrive\เอกสาร\BacktestLab\local\XAU_VOL_EDGE_V1-XAUUSD-Minute.json
+Info | CBot instance [BacktestLab, XAUUSD, m1] stopped.
