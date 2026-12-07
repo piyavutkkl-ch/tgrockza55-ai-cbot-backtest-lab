@@ -5,8 +5,6 @@ base_url = 'https://piyavutkkl-ch.github.io/tgrockza55-ai-cbot-backtest-lab/'
 
 html_pages = [
     'index.html',
-    'data-center.html',
-    'research-lab.html',
     'experiment-lab.html',
     'intelligence.html',
     'improvement-audit.html',

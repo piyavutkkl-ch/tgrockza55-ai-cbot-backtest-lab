@@ -3,7 +3,7 @@
    ES Module integrated cleanly with shared shell.js & shell.css
    ========================================================================== */
 
-import { mountShell, updateShellTelemetry, escapeHtml } from './shell.js';
+import { mountShell, updateShellTelemetry, escapeHtml } from './shell.js?v=6.2.2';
 
 const STORAGE_TICKETS_KEY = 'agq_feedback_tasks';
 

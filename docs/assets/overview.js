@@ -1,4 +1,4 @@
-import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime } from './shell.js?v=6.1.3';
+import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime } from './shell.js?v=6.2.2';
 
 const REFRESH_INTERVAL_MS = 45000;
 
@@ -937,7 +937,7 @@ function renderQuickAccess() {
 
   const tiles = [
     { href: 'experiment-lab.html', icon: '▶️', bg: 'rgba(56,189,248,0.16)', fg: '#38bdf8', title: 'Backtest Studio', sub: 'Experiment Lab' },
-    { href: 'research-lab.html', icon: '🧠', bg: 'rgba(168,85,247,0.16)', fg: '#c084fc', title: 'Strategy Library', sub: 'Research Lab' },
+    { href: 'intelligence.html#sectionV5Situational', icon: '🎯', bg: 'rgba(168,85,247,0.16)', fg: '#c084fc', title: '7-Zone Forensics', sub: 'XAUUSD Situational' },
     { href: 'intelligence.html', icon: '📊', bg: 'rgba(34,197,94,0.16)', fg: '#4ade80', title: 'Analytics Pro', sub: 'Intelligence' },
     { href: 'intelligence.html#reports', icon: '📑', bg: 'rgba(245,179,1,0.16)', fg: '#fbbf24', title: 'Reports Center', sub: 'Day Study & Charts' },
     { href: 'experiment-lab.html#el-ctrader-history-card', icon: '📦', bg: 'rgba(6,182,212,0.16)', fg: '#22d3ee', title: 'cTrader Archive', sub: 'Report ดั้งเดิมจาก cTrader', tip: 'เปิดดูไฟล์ report.html ต้นฉบับจาก cTrader' },
@@ -1006,12 +1006,12 @@ function renderV5Loop(v5Pipeline, demoDeploy, patternState) {
       pages: 'Database (Google Drive 7Y Cloud Lake)',
     },
     {
-      href: 'research-lab.html#patterns',
+      href: 'intelligence.html#sectionV5Situational',
       step: 'STAGE 2 · RESEARCH',
       badge: patTotal > 0 ? `R${patRound} LIBRARY` : (a2.status || 'RESEARCH'),
       title: 'Research & Matching',
       metric: stage2Metric,
-      pages: 'Research Lab · Train 2020–2023 & 7-Zone Playbook',
+      pages: 'Intelligence (XAUUSD 7-Zone & Experiment Compare)',
     },
     {
       href: 'experiment-lab.html',

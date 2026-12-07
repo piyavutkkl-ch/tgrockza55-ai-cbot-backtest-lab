@@ -21,7 +21,6 @@ DOCS = ROOT / "docs"
 
 PAGES = [
     "index.html",
-    "research-lab.html",
     "experiment-lab.html",
     "intelligence.html",
     "improvement-audit.html",
@@ -48,6 +47,7 @@ def main() -> int:
         ("docs/app.js removed", not (DOCS / "app.js").exists()),
         ("docs/old-web removed", not (DOCS / "old-web").exists()),
         ("docs/data-center.html removed", not (DOCS / "data-center.html").exists()),
+        ("docs/research-lab.html removed", not (DOCS / "research-lab.html").exists()),
         ("supabase/ directory removed", not (ROOT / "supabase").exists()),
     ]
     for label, ok in forbidden:
@@ -84,6 +84,9 @@ def main() -> int:
 
         if "data-center.html" in txt.lower():
             dead_refs.append(f"{rel_fp} -> DELETED:data-center.html")
+
+        if "research-lab.html" in txt.lower():
+            dead_refs.append(f"{rel_fp} -> DELETED:research-lab.html")
 
     print(f"[{'✅ PASS' if not dead_refs else '❌ FAIL'}] Asset/Data/Old-Web Link Integrity ({len(dead_refs)} issues)")
     if dead_refs:

@@ -3,7 +3,7 @@ import {
   updateShellTelemetry,
   escapeHtml,
   formatRelativeTime,
-} from './shell.js?v=6.2.1';
+} from './shell.js?v=6.2.2';
 
 const DATA_PATHS = {
   ctraderHistory: 'data/ctrader_backtest_history.json',

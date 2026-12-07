@@ -3,7 +3,7 @@
    Integrates cleanly with shared ES Module shell.js & docs/data/*.json
    ========================================================================== */
 
-import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime, classifySessionZoneUtc } from './shell.js';
+import { mountShell, updateShellTelemetry, escapeHtml, formatRelativeTime, classifySessionZoneUtc } from './shell.js?v=6.2.2';
 
 const state = {
   auditSummary: null,

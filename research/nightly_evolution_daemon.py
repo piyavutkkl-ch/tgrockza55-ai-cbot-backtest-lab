@@ -46,8 +46,6 @@ def main():
     # Step 5: Dashboard Build & Verification
     for label, script in [
         ("Rebuild Page 1 Overview Summary", "tools/build_overview_summary.py"),
-        ("Rebuild Page 2 Data Center Feeds", "tools/build_data_center.py"),
-        ("Rebuild Page 3 Research Lab", "tools/build_research_lab.py"),
         ("Rebuild Page 5 Intelligence Summary", "tools/build_intelligence_summary.py"),
         ("Rebuild Page 6 Audit Summary", "tools/build_audit_summary.py"),
         ("Rebuild Page 7 Archive Summary", "tools/build_archive_system_data.py"),

@@ -3,7 +3,7 @@
    ES Module integrated cleanly with shared shell.js & shell.css
    ========================================================================== */
 
-import { mountShell, updateShellTelemetry, escapeHtml } from './shell.js';
+import { mountShell, updateShellTelemetry, escapeHtml } from './shell.js?v=6.2.2';
 
 const DEFAULT_FILE = 'backtest_data.json';
 const ARRAY_PAGE_SIZE = 60;

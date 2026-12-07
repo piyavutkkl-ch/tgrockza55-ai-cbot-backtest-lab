@@ -113,7 +113,6 @@ CORE_FOLDER_MAP: dict[str, tuple[str, str, str]] = {
 
 SECONDARY_DESCRIPTIONS: dict[str, tuple[str, str]] = {
     "overview_summary.json": ("ui_cache_p1", "Pre-computed compact summary feed for Page 1 Overview"),
-    "research_lab_summary.json": ("ui_cache_p3", "Unified research bundle for Page 3 Research Lab"),
     "intelligence_summary.json": ("ui_cache_p5", "Aggregated performance matrix & microstructure bundle for Page 5 Intelligence"),
     "audit_summary.json": ("ui_cache_p6", "Aggregated governance & audit payload for Page 6 Improvement & Audit"),
     "archive_system_summary.json": ("ui_cache_p7", "Archive transcript & legacy summary for Page 7 Archive / System"),
