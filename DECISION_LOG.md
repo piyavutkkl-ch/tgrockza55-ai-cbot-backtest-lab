@@ -18,6 +18,8 @@
 | **DEC-V6-004** | ลบหน้า `research-lab.html` และปรับ Navigation เป็น 6-Page Portal | ✅ APPROVED (HUMAN DIRECTIVE) | ลบ `docs/research-lab.html`, `docs/assets/research-lab.*`, `docs/data/research_lab_summary.json`, และ `tools/build_research_lab.py` / `tools/research_lab/` ออกทั้งหมด ปรับ `shell.js` เป็น 6-Page Hub และเชื่อมทางลัดไปยัง `intelligence.html#sectionV5Situational` | อนุมัติโดย Human ("ลบหน้า research lab ออก" · 7 ธ.ค. 2026) |
 | **DEC-V6-005** | Minimal 5-Page XAUUSD Portal: รวม Audit + Archive เป็นหน้าเดียว, ปรับ Overview ใหม่, และลบ Orphan Assets | ✅ APPROVED (HUMAN DIRECTIVE) | ลบ `archive-system.html`, `pattern-library-tab.js`, `lightweight-charts.standalone.production.js` ปรับ Overview (`index.html`/`overview.js`) ให้แสดงเฉพาะ Latest cTrader XAUUSD + 7Y Cloud Lake และรวม Audit + Legacy + Transcript เข้าหน้า `improvement-audit.html` แบบ Minimal 3 แท็บ | อนุมัติโดย Human ("ทำ 1 2 3 ได้เลย และรวมหน้า Audit กับ Archive และทำให้ คลีน minimal มากที่สุด" · 7 ธ.ค. 2026) |
 
+| **DEC-V6-006** | ปลดล็อกกฎ Rule 1.4 ชั่วคราว (Human Override): ปรับกลยุทธ์ `XAU_DAILY_EDGE_V2` บน ม.ค.–พ.ย. 2026 เพื่อเพิ่ม % วันบวกสูงสุด (ยังคง SL ทุกไม้) | ⚠️ HUMAN OVERRIDE | Human อนุมัติปลดล็อก Locked OOS Vault (`2026+`) ชั่วคราวเพื่อพัฒนา `XAU_DAILY_EDGE_V2` บน Tick จริง ม.ค.–พ.ย. 2026 โดยยังคงบังคับ SL คุมความเสี่ยงทุกไม้ (ไม่ใช้ Martingale/Zero-SL) และระบุคำเตือน Overfit Risk ชัดเจน | อนุมัติโดย Human (เลือก Human Override · 8 ธ.ค. 2026) |
+
 ---
 
 ## 2. Parallel Demo A/B Comparison (`#5258778` Live Forward)

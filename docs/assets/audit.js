@@ -19,6 +19,7 @@ const HUMAN_DECISIONS = [
   { id: 'DEC-V6-003', topic: 'ลบหน้า Data Center เก่าและเชื่อม cTrader Native Archive', status: 'APPROVED', note: 'แสดง report.html + events.json จริงจาก cTrader' },
   { id: 'DEC-V6-004', topic: 'ลบหน้า Research Lab', status: 'APPROVED', note: 'ย้ายจุดเข้าดู 7-Zone Matrix ไปหน้า Intelligence' },
   { id: 'DEC-V6-005', topic: 'Minimal 5-Page Portal & รวม Audit + Archive เป็นหน้าเดียว', status: 'APPROVED', note: 'ตัดไฟล์กำพร้าออกและโฟกัส XAUUSD Cloud + cTrader 100%' },
+  { id: 'DEC-V6-006', topic: 'Human Override (Rule 1.4): ปรับ XAU_DAILY_EDGE_V2 บน ม.ค.–พ.ย. 2026 เพิ่ม % วันบวก', status: 'OVERRIDE', note: 'ปลดล็อก Vault ชั่วคราวโดยยังคง SL ทุกไม้ (ต้องระบุ Overfit Risk)' },
 ];
 
 const state = {

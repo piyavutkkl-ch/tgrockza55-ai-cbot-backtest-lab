@@ -542,6 +542,17 @@ def build_strategy_analysis(
             "Breakeven Lock: เลื่อน SL กันทุนที่ราคาเข้าอัตโนมัติเมื่อกำไรถึง +1.2R",
             "Daily Session Flat: ปิดทุกออเดอร์ที่เวลา 20:30 UTC เพื่อเลี่ยง Spread Spike ช่วงรอยต่อ NY_TO_CLOSE",
         ]
+    elif strategy_code == "XAU_DAILY_EDGE_V2":
+        entry_rules = [
+            "1. Session & Macro Window: เทรดเฉพาะช่วง ASIA (00:00–07:00 UTC) วันจันทร์–ศุกร์ ร่วมกับ Macro Trend EMA(200)",
+            f"2. Daily Profit Lock (${p4}/วัน): หยุดเปิดออเดอร์ใหม่ของวันทันทีเมื่อกำไรสะสมวันนี้ >= ${p4}",
+            f"3. Volatility Expansion + Breakout: Range[1] >= 1.2x ATR(14), Body/Range >= 0.45 ทะลุ Donchian {int(p1) if p1 else 20} แท่ง + EMA(20)/EMA(50) (Spread <= $0.35, Cooldown 15 แท่ง)",
+        ]
+        exit_rules = [
+            f"ATR Adaptive SL/TP: StopDistance = {p2}x ATR(14) · Take Profit = {p3}R ({lots} lot · มี SL ทุกไม้)",
+            "Breakeven 1.5R: เลื่อน SL กันทุนที่ราคาเข้าเมื่อกำไรถึง +1.5R",
+            "ASIA Session Flat: ปิดสถานะทั้งหมดอัตโนมัติเวลา 07:00 UTC",
+        ]
     else:
         entry_rules = [log_meta["entry"]] if log_meta.get("entry") else [f"กลยุทธ์ {strategy_code} ({symbol} {timeframe}) ขนาด {lots} lot | P1={p1}, P2={p2}"]
         exit_rules = [log_meta["exit"]] if log_meta.get("exit") else [f"SL={sl} pips · TP={tp} pips"]
@@ -586,19 +597,36 @@ def build_strategy_analysis(
         f"(Win Rate {metrics['win_rate_pct']}%, PF {metrics['profit_factor']}) กำไรสุทธิ ${metrics['net_pnl_usd']:+.2f}"
     )
 
+    daily_pnl: Dict[str, float] = {}
     monthly_pnl: Dict[str, Dict[str, Any]] = {}
     for t in paired_trades:
-        ym = datetime.fromtimestamp(t["open_ms"] / 1000.0, tz=timezone.utc).strftime("%Y-%m")
+        dt_open = datetime.fromtimestamp(t["open_ms"] / 1000.0, tz=timezone.utc)
+        yd = dt_open.strftime("%Y-%m-%d")
+        ym = dt_open.strftime("%Y-%m")
+        daily_pnl[yd] = round(daily_pnl.get(yd, 0.0) + t["netProfit"], 2)
         slot = monthly_pnl.setdefault(ym, {"trades": 0, "net_pnl_usd": 0.0})
         slot["trades"] += 1
         slot["net_pnl_usd"] = round(slot["net_pnl_usd"] + t["netProfit"], 2)
 
+    green_days = sum(1 for v in daily_pnl.values() if v > 0)
+    red_days = sum(1 for v in daily_pnl.values() if v < 0)
+    total_days = len(daily_pnl)
+    daily_wr = round(100.0 * green_days / total_days, 1) if total_days > 0 else 0.0
+    green_months = sum(1 for v in monthly_pnl.values() if v["net_pnl_usd"] > 0)
+
     monthly_str = ""
     if len(monthly_pnl) > 1:
         parts = [f"{ym}: ${v['net_pnl_usd']:+.2f} ({v['trades']} ไม้)" for ym, v in sorted(monthly_pnl.items())]
-        monthly_str = f" · ผลรายเดือน: [{', '.join(parts)}]"
+        monthly_str = f" · ผลรายเดือน ({green_months}/{len(monthly_pnl)} เดือนบวก): [{', '.join(parts)}]"
 
-    if strategy_code == "XAU_VOL_EDGE_V1":
+    if strategy_code == "XAU_DAILY_EDGE_V2":
+        be_scratches = sum(1 for t in losses_list if -0.25 <= t["netProfit"] < 0)
+        takeaway = (
+            f"ความสม่ำเสมอรายวัน: บวก {green_days}/{total_days} วัน ({daily_wr}%) · แพ้ {red_days} วัน"
+            f"{monthly_str} · สุทธิ ${metrics['net_pnl_usd']:+.2f} (PF {metrics['profit_factor']}, MaxDD -${metrics['max_drawdown_usd']:.2f}, BE Scratches {be_scratches} ไม้). "
+            f"[หมายเหตุ DEC-V6-006 Overfit Risk]: พารามิเตอร์ชุดนี้ผ่านการเลือก/ปรับบนข้อมูล ม.ค.–พ.ย. 2026 ตามคำสั่ง Human Override (ยังคง SL ทุกไม้) ควรเฝ้าระวัง Out-of-Sample เดือนใหม่ต่อเนื่อง"
+        )
+    elif strategy_code == "XAU_VOL_EDGE_V1":
         be_scratches = sum(1 for t in losses_list if -0.25 <= t["netProfit"] < 0)
         zone_pnl: Dict[str, float] = {}
         for t in paired_trades:
@@ -638,6 +666,15 @@ def build_strategy_analysis(
     }
     if monthly_pnl:
         out_analysis["monthly_pnl"] = {ym: monthly_pnl[ym] for ym in sorted(monthly_pnl.keys())}
+    if total_days > 0:
+        out_analysis["daily_consistency"] = {
+            "green_days": green_days,
+            "red_days": red_days,
+            "active_days": total_days,
+            "daily_win_rate_pct": daily_wr,
+            "green_months": green_months,
+            "total_months": len(monthly_pnl),
+        }
     return out_analysis
 
 
