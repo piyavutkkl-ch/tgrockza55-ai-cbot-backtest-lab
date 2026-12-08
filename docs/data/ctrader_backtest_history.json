@@ -1,8 +1,158 @@
 {
   "schema_version": "1.1.0-CTRADER-BACKTEST-HISTORY",
-  "updated_at_utc": "2026-12-07T12:56:48Z",
-  "total_runs": 2,
+  "updated_at_utc": "2026-12-08T10:50:19Z",
+  "total_runs": 3,
   "runs": [
+    {
+      "run_id": "20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1",
+      "uploaded_at_utc": "2026-12-08T10:50:19Z",
+      "source_mtime_utc": "2026-12-08T10:49:43Z",
+      "bot_name": "BacktestLab",
+      "strategy_code": "XAU_VOL_EDGE_V1",
+      "symbol": "XAUUSD",
+      "timeframe": "m1",
+      "period_start_utc": "2026-01-02T00:46:00Z",
+      "period_end_utc": "2026-11-30T20:30:00Z",
+      "parameters": {
+        "StrategyCode": "XAU_VOL_EDGE_V1",
+        "P1": "20",
+        "P2": "2.5",
+        "P3": "2.5",
+        "P4": "15",
+        "Lots": "0.01",
+        "StopLossPips": "20",
+        "TakeProfitPips": "40"
+      },
+      "metrics": {
+        "initial_balance_usd": 1000.0,
+        "final_balance_usd": 375.92,
+        "total_trades": 3726,
+        "wins": 905,
+        "losses": 2821,
+        "win_rate_pct": 24.29,
+        "net_pnl_usd": -624.08,
+        "gross_profit_usd": -400.03,
+        "profit_factor": 0.959,
+        "max_drawdown_usd": 1404.8
+      },
+      "files": {
+        "report_html": "reports/20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1/report.html",
+        "events_json": "reports/20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1/events.json",
+        "parameters_cbotset": "reports/20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1/parameters.cbotset",
+        "log_txt": "reports/20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1/log.txt"
+      },
+      "report_size_kb": 10067.5,
+      "note": "Jan-Nov 2026 (11M) Full Real Ticks Backtest — XAU_VOL_EDGE_V1",
+      "source_hash": "a0fd2ef849ee",
+      "analysis": {
+        "summary": "ทดสอบ XAUUSD (m1) รวม 3726 ไม้ · ชนะ 905 ไม้ / แพ้ 2821 ไม้ (Win Rate 24.29%, PF 0.959) กำไรสุทธิ $-624.08",
+        "entry_rules": [
+          "Zero-Lookahead [1]: กรองแท่งปิด M1 ที่มี Volatility Expansion (Range >= 1.2x ATR(14)) และ Body/Range >= 0.45",
+          "Breakout + Trend Alignment: ทะลุ Donchian Lookback 20 แท่ง ร่วมกับ EMA(20)/EMA(50) เรียงทิศ (Cooldown 15 แท่ง)",
+          "Session & 3Y No-Trade Guard: เทรด 00:00–20:30 UTC เท่านั้น (ตัด ASIA_THURSDAY, LONDON_WEDNESDAY, NY_FRIDAY, Spread > $0.35 และช่วง Rollover 20:30+ UTC)"
+        ],
+        "exit_rules": [
+          "ATR Adaptive SL/TP: StopDistance = 2.5x ATR(14) · Take Profit = 2.5R (0.01 lot)",
+          "Breakeven Lock: เลื่อน SL กันทุนที่ราคาเข้าอัตโนมัติเมื่อกำไรถึง +1.2R",
+          "Daily Session Flat: ปิดทุกออเดอร์ที่เวลา 20:30 UTC เพื่อเลี่ยง Spread Spike ช่วงรอยต่อ NY_TO_CLOSE"
+        ],
+        "winning_periods": [
+          "PID#310 (2026-01-30 09:07 UTC · LONDON): Sell ที่ 5089.82 ➔ Take Profit Hit ที่ 5013.44 (กำไรสุทธิ +$76.32 · ถือ 2120 วินาที)",
+          "PID#297 (2026-01-29 14:48 UTC · NY): Sell ที่ 5494.53 ➔ Take Profit Hit ที่ 5421.31 (กำไรสุทธิ +$73.16 · ถือ 1241 วินาที)",
+          "PID#317 (2026-02-02 00:57 UTC · ASIA): Sell ที่ 4765.85 ➔ Take Profit Hit ที่ 4693.72 (กำไรสุทธิ +$72.07 · ถือ 667 วินาที)",
+          "PID#318 (2026-02-02 02:58 UTC · ASIA): Sell ที่ 4704.16 ➔ Take Profit Hit ที่ 4632.98 (กำไรสุทธิ +$71.12 · ถือ 2584 วินาที)",
+          "PID#312 (2026-01-30 10:38 UTC · LONDON): Buy ที่ 5080.23 ➔ Take Profit Hit ที่ 5143.75 (กำไรสุทธิ +$63.46 · ถือ 4803 วินาที)",
+          "PID#860 (2026-03-23 06:29 UTC · ASIA): Sell ที่ 4251.53 ➔ Take Profit Hit ที่ 4189.02 (กำไรสุทธิ +$62.45 · ถือ 953 วินาที)",
+          "PID#309 (2026-01-30 08:33 UTC · LONDON): Sell ที่ 5127.85 ➔ Take Profit Hit ที่ 5066.03 (กำไรสุทธิ +$61.76 · ถือ 57 วินาที)",
+          "PID#319 (2026-02-02 05:31 UTC · ASIA): Sell ที่ 4636.02 ➔ Take Profit Hit ที่ 4574.84 (กำไรสุทธิ +$61.12 · ถือ 816 วินาที)",
+          "PID#868 (2026-03-23 12:34 UTC · LONDON_TO_NY): Buy ที่ 4405.65 ➔ Take Profit Hit ที่ 4465.99 (กำไรสุทธิ +$60.28 · ถือ 966 วินาที)",
+          "PID#303 (2026-01-30 01:46 UTC · ASIA): Sell ที่ 5338.62 ➔ Take Profit Hit ที่ 5280.92 (กำไรสุทธิ +$57.64 · ถือ 872 วินาที)",
+          "PID#853 (2026-03-23 00:35 UTC · ASIA): Sell ที่ 4400.94 ➔ Take Profit Hit ที่ 4343.50 (กำไรสุทธิ +$57.38 · ถือ 102 วินาที)",
+          "PID#866 (2026-03-23 11:01 UTC · LONDON): Buy ที่ 4286.08 ➔ Take Profit Hit ที่ 4342.84 (กำไรสุทธิ +$56.70 · ถือ 301 วินาที)",
+          "PID#1872 (2026-06-17 18:59 UTC · NY): Sell ที่ 4279.48 ➔ Take Profit Hit ที่ 4222.82 (กำไรสุทธิ +$56.60 · ถือ 1870 วินาที)",
+          "PID#363 (2026-02-06 01:47 UTC · ASIA): Buy ที่ 4750.16 ➔ Take Profit Hit ที่ 4806.53 (กำไรสุทธิ +$56.31 · ถือ 2498 วินาที)",
+          "PID#302 (2026-01-30 00:42 UTC · ASIA): Sell ที่ 5407.12 ➔ Take Profit Hit ที่ 5351.44 (กำไรสุทธิ +$55.62 · ถือ 1766 วินาที)",
+          "... และไม้ชนะอื่นอีก 890 ไม้ (รวมชนะทั้งหมด 905 ไม้)"
+        ],
+        "losing_periods": [
+          "PID#889 (2026-03-24 10:56 UTC · LONDON): Buy ที่ 4435.21 ➔ Stop Loss Hit ที่ 4400.00 (ขาดทุน -$35.27 · ถือ 336 วินาที)",
+          "PID#298 (2026-01-29 16:31 UTC · NY): Buy ที่ 5304.28 ➔ Stop Loss Hit ที่ 5269.55 (ขาดทุน -$34.79 · ถือ 266 วินาที)",
+          "PID#2771 (2026-09-04 12:29 UTC · LONDON): Buy ที่ 4472.90 ➔ Stop Loss Hit ที่ 4441.43 (ขาดทุน -$31.53 · ถือ 62 วินาที)",
+          "PID#2844 (2026-09-11 12:30 UTC · LONDON_TO_NY): Buy ที่ 4341.90 ➔ Stop Loss Hit ที่ 4310.76 (ขาดทุน -$31.20 · ถือ 1 วินาที)",
+          "PID#638 (2026-03-03 11:33 UTC · LONDON): Sell ที่ 5079.88 ➔ Stop Loss Hit ที่ 5110.50 (ขาดทุน -$30.68 · ถือ 101 วินาที)",
+          "PID#354 (2026-02-05 14:41 UTC · NY): Buy ที่ 4862.34 ➔ Stop Loss Hit ที่ 4831.87 (ขาดทุน -$30.53 · ถือ 1256 วินาที)",
+          "PID#325 (2026-02-02 14:35 UTC · NY): Buy ที่ 4759.81 ➔ Stop Loss Hit ที่ 4729.50 (ขาดทุน -$30.37 · ถือ 860 วินาที)",
+          "PID#311 (2026-01-30 09:43 UTC · LONDON): Sell ที่ 4996.94 ➔ Stop Loss Hit ที่ 5026.94 (ขาดทุน -$30.06 · ถือ 898 วินาที)",
+          "PID#314 (2026-01-30 13:24 UTC · LONDON_TO_NY): Sell ที่ 5028.96 ➔ Stop Loss Hit ที่ 5058.92 (ขาดทุน -$30.02 · ถือ 2359 วินาที)",
+          "PID#315 (2026-01-30 15:36 UTC · NY): Buy ที่ 5061.81 ➔ Stop Loss Hit ที่ 5032.55 (ขาดทุน -$29.32 · ถือ 1625 วินาที)",
+          "PID#343 (2026-02-04 16:03 UTC · NY): Sell ที่ 4902.79 ➔ Stop Loss Hit ที่ 4932.01 (ขาดทุน -$29.28 · ถือ 566 วินาที)",
+          "PID#823 (2026-03-19 13:57 UTC · LONDON_TO_NY): Buy ที่ 4614.97 ➔ Stop Loss Hit ที่ 4586.93 (ขาดทุน -$28.10 · ถือ 1884 วินาที)",
+          "PID#855 (2026-03-23 01:16 UTC · ASIA): Buy ที่ 4424.43 ➔ Stop Loss Hit ที่ 4396.39 (ขาดทุน -$28.10 · ถือ 2474 วินาที)",
+          "PID#870 (2026-03-23 14:16 UTC · NY): Buy ที่ 4481.75 ➔ Stop Loss Hit ที่ 4453.98 (ขาดทุน -$27.83 · ถือ 3641 วินาที)",
+          "PID#320 (2026-02-02 07:26 UTC · ASIA_TO_LONDON): Buy ที่ 4570.88 ➔ Stop Loss Hit ที่ 4543.16 (ขาดทุน -$27.78 · ถือ 353 วินาที)",
+          "... และไม้อื่นอีก 2806 ไม้ (รวม SL/BE 2821 ไม้ · ในนี้เป็นไม้ Breakeven/Scratch [-$0.25..$0]: 489 ไม้)"
+        ],
+        "takeaway": "ผลแยกตามโซน UTC: [ASIA: $+870.13, LONDON_TO_NY: $+123.13, ASIA_TO_LONDON: $-143.66, NY: $-682.04, LONDON: $-791.64] · ผลรายเดือน: [2026-01: $+308.61 (315 ไม้), 2026-02: $-603.55 (304 ไม้), 2026-03: $-247.18 (374 ไม้), 2026-04: $-51.90 (315 ไม้), 2026-05: $-133.71 (340 ไม้), 2026-06: $+78.73 (377 ไม้), 2026-07: $-92.01 (363 ไม้), 2026-08: $+184.41 (330 ไม้), 2026-09: $+5.41 (339 ไม้), 2026-10: $-255.16 (351 ไม้), 2026-11: $+182.27 (318 ไม้)] · กลยุทธ์ใช้ Asymmetric RR 1:2.5 + Breakeven 1.2R (มีไม้กันทุน Breakeven/Scratch 489 ไม้จาก 2821 ไม้ติดลบเล็กน้อยหลังหักค่าคอมฯ $0.08/0.01 lot) — ผลรวมสุทธิ $-624.08 (กำไรในโซนบวกยังไม่พอชดเชยช่วงขาดทุนตลอดทั้งช่วง — ควรคัดกรองโซน/เดือนที่ติดลบหนัก)",
+        "charts": [
+          {
+            "title": "ตัวอย่างไม้ชนะจริง (PID#310 · +$76.32)",
+            "caption": "Sell @ 5089.82 ➔ 5013.44 (Take Profit Hit) | 2026-01-30 09:07 UTC",
+            "image": "reports/20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1/chart_win.png"
+          },
+          {
+            "title": "ตัวอย่างไม้แพ้ SL จริง (PID#889 · -$35.27)",
+            "caption": "Buy @ 4435.21 ➔ 4400.00 (Stop Loss Hit) | 2026-03-24 10:56 UTC",
+            "image": "reports/20261208_104943_XAU_VOL_EDGE_V1_XAUUSD_m1/chart_loss.png"
+          }
+        ],
+        "monthly_pnl": {
+          "2026-01": {
+            "trades": 315,
+            "net_pnl_usd": 308.61
+          },
+          "2026-02": {
+            "trades": 304,
+            "net_pnl_usd": -603.55
+          },
+          "2026-03": {
+            "trades": 374,
+            "net_pnl_usd": -247.18
+          },
+          "2026-04": {
+            "trades": 315,
+            "net_pnl_usd": -51.9
+          },
+          "2026-05": {
+            "trades": 340,
+            "net_pnl_usd": -133.71
+          },
+          "2026-06": {
+            "trades": 377,
+            "net_pnl_usd": 78.73
+          },
+          "2026-07": {
+            "trades": 363,
+            "net_pnl_usd": -92.01
+          },
+          "2026-08": {
+            "trades": 330,
+            "net_pnl_usd": 184.41
+          },
+          "2026-09": {
+            "trades": 339,
+            "net_pnl_usd": 5.41
+          },
+          "2026-10": {
+            "trades": 351,
+            "net_pnl_usd": -255.16
+          },
+          "2026-11": {
+            "trades": 318,
+            "net_pnl_usd": 182.27
+          }
+        }
+      }
+    },
     {
       "run_id": "20261207_125555_XAU_VOL_EDGE_V1_XAUUSD_m1",
       "uploaded_at_utc": "2026-12-07T12:56:48Z",

@@ -586,6 +586,18 @@ def build_strategy_analysis(
         f"(Win Rate {metrics['win_rate_pct']}%, PF {metrics['profit_factor']}) กำไรสุทธิ ${metrics['net_pnl_usd']:+.2f}"
     )
 
+    monthly_pnl: Dict[str, Dict[str, Any]] = {}
+    for t in paired_trades:
+        ym = datetime.fromtimestamp(t["open_ms"] / 1000.0, tz=timezone.utc).strftime("%Y-%m")
+        slot = monthly_pnl.setdefault(ym, {"trades": 0, "net_pnl_usd": 0.0})
+        slot["trades"] += 1
+        slot["net_pnl_usd"] = round(slot["net_pnl_usd"] + t["netProfit"], 2)
+
+    monthly_str = ""
+    if len(monthly_pnl) > 1:
+        parts = [f"{ym}: ${v['net_pnl_usd']:+.2f} ({v['trades']} ไม้)" for ym, v in sorted(monthly_pnl.items())]
+        monthly_str = f" · ผลรายเดือน: [{', '.join(parts)}]"
+
     if strategy_code == "XAU_VOL_EDGE_V1":
         be_scratches = sum(1 for t in losses_list if -0.25 <= t["netProfit"] < 0)
         zone_pnl: Dict[str, float] = {}
@@ -593,10 +605,15 @@ def build_strategy_analysis(
             z = _utc_session_label(t["open_ms"])
             zone_pnl[z] = zone_pnl.get(z, 0.0) + t["netProfit"]
         zone_summary = ", ".join(f"{k}: ${v:+.2f}" for k, v in sorted(zone_pnl.items(), key=lambda x: x[1], reverse=True))
-        takeaway = (
-            f"ผลแยกตามโซน UTC: [{zone_summary}] · กลยุทธ์ใช้ Asymmetric RR 1:{p3} + Breakeven 1.2R "
-            f"(มีไม้กันทุน Breakeven/Scratch {be_scratches} ไม้จาก {metrics['losses']} ไม้ติดลบเล็กน้อยหลังหักค่าคอมฯ $0.08/0.01 lot) "
+        verdict_phrase = (
             f"ช่วยให้ไม้ Breakout ที่วิ่งยาวทำกำไรเฉลี่ยชดเชยไม้ SL/BE ได้สุทธิ ${metrics['net_pnl_usd']:+.2f}"
+            if metrics["net_pnl_usd"] >= 0
+            else f"ผลรวมสุทธิ ${metrics['net_pnl_usd']:+.2f} (กำไรในโซนบวกยังไม่พอชดเชยช่วงขาดทุนตลอดทั้งช่วง — ควรคัดกรองโซน/เดือนที่ติดลบหนัก)"
+        )
+        takeaway = (
+            f"ผลแยกตามโซน UTC: [{zone_summary}]{monthly_str} · กลยุทธ์ใช้ Asymmetric RR 1:{p3} + Breakeven 1.2R "
+            f"(มีไม้กันทุน Breakeven/Scratch {be_scratches} ไม้จาก {metrics['losses']} ไม้ติดลบเล็กน้อยหลังหักค่าคอมฯ $0.08/0.01 lot) "
+            f"— {verdict_phrase}"
         )
     elif strategy_code == "PREV_DOWN_SELL":
         takeaway = (
@@ -606,11 +623,11 @@ def build_strategy_analysis(
         )
     else:
         takeaway = (
-            f"ไม้ชนะอยู่ในช่วง {', '.join(win_sessions) or '-'} และไม้แพ้อยู่ในช่วง {', '.join(loss_sessions) or '-'} "
+            f"ไม้ชนะอยู่ในช่วง {', '.join(win_sessions) or '-'} และไม้แพ้อยู่ในช่วง {', '.join(loss_sessions) or '-'}{monthly_str} "
             f"— สรุป Net ${metrics['net_pnl_usd']:+.2f} (PF {metrics['profit_factor']}, MaxDD -${metrics['max_drawdown_usd']:.2f})"
         )
 
-    return {
+    out_analysis: Dict[str, Any] = {
         "summary": summary,
         "entry_rules": entry_rules,
         "exit_rules": exit_rules,
@@ -619,6 +636,9 @@ def build_strategy_analysis(
         "takeaway": takeaway,
         "charts": charts,
     }
+    if monthly_pnl:
+        out_analysis["monthly_pnl"] = {ym: monthly_pnl[ym] for ym in sorted(monthly_pnl.keys())}
+    return out_analysis
 
 
 def archive_backtest_run(
